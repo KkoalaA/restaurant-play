@@ -218,6 +218,9 @@ body {
   color: #d6f5e6;
   font-weight: 800;
   line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .topbar-title h1 {
@@ -1799,4 +1802,321 @@ body {
 @keyframes boltFade {
   0% { opacity: 1; stroke-dashoffset: 0; }
   100% { opacity: 0; }
+}
+
+/* ---------- Onboarding, Clarity Cues & Illustrated Tutorial ---------- */
+.line-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.line-dot {
+  font-size: 9px;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 999px;
+  border: 1.6px dashed rgba(31, 27, 22, 0.45);
+  background: rgba(255, 250, 240, 0.6);
+  color: rgba(31, 27, 22, 0.55);
+  line-height: 1.25;
+}
+
+.line-dot.on {
+  border-style: solid;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.line-dot.on.tea { background: var(--matcha); }
+.line-dot.on.milk { background: var(--caramel); }
+.line-dot.on.fruit { background: var(--berry); color: #fff; }
+
+.mat-head-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.carry-pill {
+  background: #d0f2ff;
+  border: 1.8px solid var(--ink);
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-size: 9px;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.btn-wrap-badge {
+  position: relative;
+  display: inline-flex;
+}
+
+.btn-count-dot {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--coral);
+  color: #fff;
+  border: 1.8px solid var(--ink);
+  font-size: 9px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.shop-stat-tag {
+  display: inline-block;
+  margin-top: 1px;
+  background: #efe3c8;
+  border: 1.4px solid var(--ink);
+  border-radius: 6px;
+  padding: 0 4px;
+  font-size: 8px;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.mini-tag.clickable {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.mini-tag.clickable:active {
+  transform: scale(0.95);
+}
+
+.order-token {
+  gap: 3px;
+  padding: 1px 5px 1px 2px;
+}
+
+.order-token.q-perfect {
+  background: #fff8be;
+  border-color: var(--ink);
+}
+
+.order-token.q-satisfied {
+  background: #e6fceb;
+}
+
+.order-token.q-normal {
+  background: #f5eee0;
+}
+
+.order-q-dot {
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.order-q-dot.ok { color: #1b7f4b; }
+.order-q-dot.mid { color: #c77700; }
+.order-q-dot.low { color: #c92a2a; }
+
+.order-flavor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 900;
+  border: 1px solid var(--ink);
+  line-height: 1.2;
+}
+
+.order-flavor.milk { background: var(--caramel-soft); color: var(--caramel-deep); }
+.order-flavor.fresh { background: var(--matcha-soft); color: var(--matcha-deep); }
+
+.receipt-item {
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--cream-2);
+  overflow: hidden;
+}
+
+.receipt-toggle {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 7px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+
+.receipt-detail {
+  border-top: 1.8px dashed rgba(31, 27, 22, 0.35);
+  background: #fff7e0;
+  padding: 6px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+}
+
+.metric-box small.metric-sub {
+  font-size: 8.5px;
+  color: var(--forest-dark);
+  opacity: 0.9;
+}
+
+.metric-box.warn-box {
+  background: #ffe8e3;
+}
+
+.help-link-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.kw-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kw-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--cream-2);
+  padding: 6px 8px;
+}
+
+.kw-badge {
+  flex-shrink: 0;
+  min-width: 44px;
+  text-align: center;
+  border: 1.8px solid var(--ink);
+  border-radius: 7px;
+  padding: 2px 5px;
+  font-size: 11px;
+  font-weight: 900;
+  background: var(--gold);
+}
+
+.kw-badge.blue { background: var(--sky-soft); }
+.kw-badge.green { background: var(--matcha-soft); }
+.kw-badge.purple { background: var(--berry-soft); }
+.kw-badge.coral { background: var(--rose-soft); }
+
+.kw-card div {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Illustrated Tutorial Modal */
+.guide-shot-wrap {
+  width: 100%;
+  background: #231e19;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.guide-shot-img {
+  width: auto;
+  max-width: 100%;
+  max-height: 280px;
+  border-radius: 8px;
+  border: 2px solid var(--cream);
+  display: block;
+}
+
+.guide-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.guide-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: var(--cream-2);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.guide-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--coral);
+  color: #fff;
+  border: 1.8px solid var(--ink);
+  font-size: 11px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.guide-num.g { background: var(--forest); }
+.guide-num.y { background: var(--gold); color: var(--ink); }
+.guide-num.b { background: var(--sky); color: var(--ink); }
+.guide-num.p { background: var(--berry); }
+
+.guide-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 2px 0;
+}
+
+.guide-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(31, 27, 22, 0.25);
+  border: 1.5px solid var(--ink);
+}
+
+.guide-dot.on {
+  width: 22px;
+  background: var(--coral);
+}
+
+.rule-formula {
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 8px 9px;
+  background: #fff8dc;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.45;
 }

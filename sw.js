@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE_NAME = 'street-tea-pwa-v1';
+var CACHE_NAME = 'street-tea-pwa-v2';
 var PRECACHE_URLS = [
   './',
   './index.html',
@@ -12,6 +12,9 @@ var PRECACHE_URLS = [
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './assets/guide/guide-prep.webp',
+  './assets/guide/guide-business.webp',
+  './assets/guide/guide-settlement.webp',
   './assets/art/batch-concept-v2.webp',
   './assets/art/brown-concept.webp',
   './assets/art/cooler-concept.webp',

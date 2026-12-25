@@ -21,6 +21,7 @@
   var tab = 'base';
   var filter = '饮品';
   var kinds = ['饮品', '员工', '设备'];
+  var expandedReceipt = -1;
 
   var rafId = null;
   var lastFrame = 0;
@@ -28,13 +29,20 @@
   var lastSaveAt = 0;
   var toastTimer = null;
 
-  var bizDay = 0;
   var seenReceipts = 0;
-  var seenEventsKey = '';
   var seenEventCount = 0;
   var lastProcAt = {};
   var bizMountedDay = 0;
   var bizOrderSig = {};
+
+  function onceTip(key, message) {
+    var k = 'tea-pwa-tip-' + key;
+    try {
+      if (global.localStorage && global.localStorage.getItem(k) === '1') return;
+      if (global.localStorage) global.localStorage.setItem(k, '1');
+    } catch (e) {}
+    showToast(message);
+  }
 
   function E(v) {
     return String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -97,7 +105,7 @@
     toastNode.textContent = text;
     toastNode.className = 'toast show';
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastNode.className = 'toast'; }, 2400);
+    toastTimer = setTimeout(function () { toastNode.className = 'toast'; }, 2800);
   }
 
   function sfxBtn() {
@@ -122,6 +130,28 @@
     );
   }
 
+  function shopStatLabel(c, nextLv) {
+    var idx = Math.max(0, Math.min(8, nextLv - 1));
+    var val = c.ordinary_growth[idx];
+    if (c.kind === '饮品') return '¥' + val + '/' + c.seconds + 's';
+    if (c.kind === '员工') return '时长+' + val + 's';
+    return '效率+' + Math.round(val * 100) + '%';
+  }
+
+  function coveredLinesHtml() {
+    var cov = state.covered_lines || { '纯茶': false, '奶茶': false, '果茶': false };
+    var meta = [
+      { key: '纯茶', cls: 'tea' },
+      { key: '奶茶', cls: 'milk' },
+      { key: '果茶', cls: 'fruit' }
+    ];
+    return '<span class="line-dots" title="已上阵饮品覆盖品类">' +
+      meta.map(function (m) {
+        return '<span class="line-dot ' + m.cls + (cov[m.key] ? ' on' : '') + '">' + m.key[0] + '</span>';
+      }).join('') +
+    '</span>';
+  }
+
   function headerHtml(subtitle, showSpeed) {
     var isBiz = state.phase === 'business';
     return (
@@ -133,6 +163,7 @@
         (isBiz && showSpeed
           ? '<button type="button" class="speed-btn ' + (speedMult === 2 ? 'fast' : '') + '" data-action="toggleSpeed">' + speedMult + '×</button>'
           : '<div class="coin-badge"><span class="coin-dot">¥</span>' + Number(state.cash || 0).toLocaleString('zh-CN', { maximumFractionDigits: 1 }) + '</div>') +
+        (!isBiz ? btn('?', 'help', {}, 'icon-btn quiet') : '') +
         sfxBtn() +
         btn('☰', 'menu', {}, 'icon-btn quiet') +
       '</header>'
@@ -144,9 +175,13 @@
     if (!list.length) return '';
     return '<div class="relic-strip">' +
       list.map(function (r) {
+        var extra = '';
+        if (r.id === 'refresh_gold' && state.refreshTotal > 0) {
+          extra = ' +¥' + (state.refreshTotal * 0.5).toFixed(1).replace(/\.0$/, '');
+        }
         return '<button type="button" class="relic-chip" style="background:' + E(r.color || '#ffd452') +
           '" data-action="relicDetail" data-arg="' + E(JSON.stringify({ id: r.id })) + '">' +
-          E(r.icon) + ' ' + E(r.name) + '</button>';
+          E(r.icon) + ' ' + E(r.name) + E(extra) + '</button>';
       }).join('') +
     '</div>';
   }
@@ -163,8 +198,10 @@
     return (
       '<div class="banner-strip">' +
         '<div class="news-bar ' + (bossToday ? 'boss-today' : '') + '">' +
-          '<span>' + (bossToday ? '🔥 今日房租大考 ' + money(rents[due]) : '📅 ' + left + '天后交租 ' + money(rents[due])) + '</span>' +
-          '<span class="news-pill">' + E(focusName) + '热卖</span>' +
+          '<span>' + (bossToday ? '🔥 今日房租大考 ' + money(rents[due]) : '📅 ' + left + '天后交租 ' + money(rents[due])) +
+            (state.carry > 0 ? ' <span class="carry-pill">含继承+' + state.carry + 's</span>' : '') +
+          '</span>' +
+          '<button type="button" class="news-pill" data-action="focusDetail">' + E(focusName) + '热卖</button>' +
         '</div>' +
         '<div class="event-row">' +
           (ev ? '<button type="button" class="event-sticker ' + E(ev.tone || 'good') + '" data-action="eventDetail" data-arg="' + E(JSON.stringify({ kind: 'day' })) + '">' +
@@ -221,7 +258,7 @@
             '<div class="title-row">' +
               (progress ? btn('重新开局', 'reset', {}, 'amber') : btn('镇店之宝', 'relicBook', {}, 'amber')) +
               btn('全卡图鉴', 'collection', {}, 'quiet') +
-              btn('玩法说明', 'help', {}, 'quiet') +
+              btn('图文教程', 'help', {}, 'quiet') +
             '</div>' +
           '</div>' +
           '<div class="title-foot">23 张卡牌 · 12 件镇店之宝 · 离线可玩 PWA</div>' +
@@ -232,6 +269,7 @@
 
   function renderPrep() {
     var drinks = state.active['饮品'] || [];
+    var benchCount = Number(state.bench_count || 0);
     var drinksHtml = drinks.length
       ? drinks.map(function (id) {
           var c = card(id);
@@ -268,6 +306,7 @@
             '<div class="shop-meta">' +
               '<b>' + E(c.name) + '</b>' +
               '<small class="' + (own ? 'upg' : '') + '">' + (own ? 'Lv.' + own + '→' + Math.min(9, nextLv) : E(c.line || c.kind)) + '</small>' +
+              '<span class="shop-stat-tag">' + E(shopStatLabel(c, Math.min(9, nextLv))) + '</span>' +
             '</div>' +
           '</button>' +
           '<div class="shop-acts">' +
@@ -289,9 +328,15 @@
         eventStripHtml() +
         '<section class="counter-mat">' +
           '<div class="mat-head">' +
-            '<div class="mat-title">我的茶铺 <small>Lv.' + state.store + '</small></div>' +
+            '<div class="mat-head-left">' +
+              '<div class="mat-title">我的茶铺 <small>Lv.' + state.store + '</small></div>' +
+              coveredLinesHtml() +
+            '</div>' +
             '<div class="mat-actions">' +
-              btn('阵容', 'roster', {}, 'quiet') +
+              '<span class="btn-wrap-badge">' +
+                btn('阵容', 'roster', {}, 'quiet') +
+                (benchCount > 0 ? '<span class="btn-count-dot">' + benchCount + '</span>' : '') +
+              '</span>' +
               btn(state.expand ? '扩店 ¥' + state.expand : '已满级', 'expansion', {}, 'quiet', !state.expand) +
             '</div>' +
           '</div>' +
@@ -303,7 +348,7 @@
         '</section>' +
         '<section class="shop-shelf">' +
           '<div class="shelf-head">' +
-            '<span class="shelf-title">今日货架</span>' +
+            '<span class="shelf-title">今日货架 · 同名自动升级</span>' +
             ((state.relics || []).indexOf('bargain_badge') >= 0 ? '<span class="news-pill">贵宾折扣生效</span>' : '') +
           '</div>' +
           '<div class="shelf-grid">' + shelfHtml + '</div>' +
@@ -318,11 +363,28 @@
 
   function orderTokenHtml(o) {
     var left = Math.max(0, o.cups - (o.done || 0));
-    var arg = { id: o.id, cups: o.cups, done: o.done || 0, student: o.student, milk: o.milk, grade: o.grade };
+    var q = o.estQuality || 'normal';
+    var qDot = q === 'perfect' ? '<span class="order-q-dot ok">★</span>' : q === 'satisfied' ? '<span class="order-q-dot mid">✓</span>' : '<span class="order-q-dot low">!</span>';
+    var arg = {
+      id: o.id,
+      drink: o.drink,
+      cups: o.cups,
+      done: o.done || 0,
+      student: o.student,
+      milk: o.milk,
+      grade: o.grade,
+      lineLevel: o.lineLevel,
+      effGrade: o.effGrade,
+      gradeOk: o.gradeOk,
+      flavorOk: o.flavorOk,
+      estQuality: q
+    };
     return (
-      '<button type="button" class="order-token" data-action="order" data-arg="' + E(JSON.stringify(arg)) + '">' +
+      '<button type="button" class="order-token q-' + E(q) + '" data-action="order" data-arg="' + E(JSON.stringify(arg)) + '">' +
         '<span class="order-avatar ' + (o.student ? 'student' : '') + '">' + (o.student ? '学' : '客') + '</span>' +
-        left + '杯·' + (o.milk ? '奶' : '清') + 'L' + o.grade +
+        '<b>' + left + '杯</b>' +
+        '<span class="order-flavor ' + (o.milk ? 'milk' : 'fresh') + '">' + (o.milk ? '奶' : '清') + '</span>' +
+        'L' + o.grade + qDot +
       '</button>'
     );
   }
@@ -373,9 +435,7 @@
       '</div>';
 
     bizMountedDay = state.day;
-    bizDay = state.day;
     seenReceipts = (b.receipts || []).length;
-    seenEventsKey = state.day + ':';
     seenEventCount = (b.events || []).length;
     bizOrderSig = {};
     lastProcAt = {};
@@ -475,8 +535,8 @@
     if (billCnt) billCnt.textContent = String((b.receipts || []).length);
     if (bizNote) {
       bizNote.textContent = b.overtime
-        ? '🌙 加班中 · 仅做已接订单'
-        : (state.event_info ? state.event_info.icon + ' ' + state.event_info.name : '全自动制作中…');
+        ? '🌙 加班中 · 仅做已接订单，完成照常结算'
+        : (state.event_info ? state.event_info.icon + ' ' + state.event_info.name + ' · 点顾客/备料可看说明' : '全自动制作中…');
     }
 
     Object.keys(b.lines || {}).forEach(function (id) {
@@ -497,15 +557,23 @@
       if (tagsEl) {
         var c = card(id);
         var tags = [];
-        if (l.haste > 0 && orders.length > 0) tags.push('<span class="mini-tag haste">↑' + l.haste.toFixed(1) + 's</span>');
-        if (c && c.line === '果茶') tags.push('<span class="mini-tag prep">备料' + l.prep + '/' + (l.prepCap || 3) + '</span>');
-        if (id === 'brown' && l.sugar > 0) tags.push('<span class="mini-tag sugar">糖浆' + l.sugar + '</span>');
-        tagsEl.innerHTML = tags.join('');
+        if (l.haste > 0 && orders.length > 0) {
+          tags.push('<button type="button" class="mini-tag haste clickable" data-action="kwTip" data-arg=\'{"k":"加速"}\'>↑' + l.haste.toFixed(1) + 's</button>');
+        }
+        if (c && c.line === '果茶') {
+          var pctTxt = l.prep > 0 ? ' (-' + l.prepReductionPct + '%)' : '';
+          tags.push('<button type="button" class="mini-tag prep clickable" data-action="kwTip" data-arg=\'{"k":"备料"}\'>备料' + l.prep + '/' + (l.prepCap || 3) + pctTxt + '</button>');
+        }
+        if (id === 'brown' && l.sugar > 0) {
+          tags.push('<button type="button" class="mini-tag sugar clickable" data-action="kwTip" data-arg=\'{"k":"糖浆"}\'>糖浆×' + l.sugar + '</button>');
+        }
+        var nextTagHtml = tags.join('');
+        if (tagsEl.innerHTML !== nextTagHtml) tagsEl.innerHTML = nextTagHtml;
       }
 
       var ordersEl = laneEl.querySelector('[data-orders="' + id + '"]');
       if (ordersEl) {
-        var sig = orders.map(function (o) { return o.id + ':' + (o.cups - o.done); }).join('|') + ':' + (b.waiting === 0 ? '0' : '1');
+        var sig = orders.map(function (o) { return o.id + ':' + (o.cups - o.done) + ':' + o.estQuality; }).join('|') + ':' + (b.waiting === 0 ? '0' : '1');
         if (bizOrderSig[id] !== sig) {
           bizOrderSig[id] = sig;
           ordersEl.innerHTML = orders.length
@@ -515,7 +583,6 @@
       }
     });
 
-    // Spawn new receipt pops & sounds
     var receipts = b.receipts || [];
     if (receipts.length > seenReceipts) {
       var freshR = receipts.slice(seenReceipts);
@@ -528,7 +595,6 @@
       });
     }
 
-    // Spawn new trigger arcs & pop tags (capped to avoid noise)
     var evs = b.events || [];
     var nowMs = Date.now();
     if (evs.length > seenEventCount) {
@@ -552,6 +618,19 @@
   function renderSettlement() {
     var r = state.history[state.history.length - 1];
     var isRentDay = state.day % 4 === 0;
+    var cov = state.covered_lines || {};
+    var missingNames = ['纯茶', '奶茶', '果茶'].filter(function (k) { return !cov[k]; });
+    var carrySub = r.left > 0
+      ? '余' + Number(r.left).toFixed(1).replace(/\.0$/, '') + 's × 50%'
+      : '未清场无继承';
+    var failSub = r.failed > 0 && missingNames.length
+      ? '缺' + missingNames.join('/')
+      : '无缺品';
+
+    if (r.carry > 0) {
+      onceTip('carry', '提前清场！剩余正常时间的 50% 已继承至明日');
+    }
+
     app.innerHTML =
       '<div class="app-shell">' +
         headerHtml('第 ' + state.day + ' 天 · 打烊', false) +
@@ -560,17 +639,20 @@
           '<div class="sub">今日营业收入</div>' +
           '<h2>' + money(r.income) + '</h2>' +
           (r.boss_bonus > 0 ? '<span class="bonus-pill">🔥 大考达标奖金 +' + money(r.boss_bonus) + '</span>' : '') +
-          '<p class="sub">' + (r.failed + r.unprocessed + r.timed_out > 0 ? '还有部分顾客没来得及服务，明天可以再调整搭配！' : '今日全员清场，干得漂亮！') + '</p>' +
+          '<p class="sub">' + (r.failed + r.unprocessed + r.timed_out > 0
+            ? (r.failed > 0 ? '有顾客想喝的品类未上阵（缺' + missingNames.join('、') + '）；' : '') +
+              (r.unprocessed + r.timed_out > 0 ? '节奏略慢，可升级/加设备提速。' : '')
+            : '今日全员提前清场，剩余时间已按 50% 继承！') + '</p>' +
           '<div class="metrics-grid">' +
-            '<div class="metric-box"><small>完成订单</small><b>' + r.orders + '单</b></div>' +
-            '<div class="metric-box"><small>出杯数</small><b>' + r.cups + '杯</b></div>' +
-            '<div class="metric-box"><small>明日继承</small><b>+' + Math.round(r.carry || 0) + '秒</b></div>' +
-            '<div class="metric-box"><small>未完成</small><b>' + (r.timed_out || 0) + '单</b></div>' +
-            '<div class="metric-box"><small>未接顾客</small><b>' + (r.unprocessed || 0) + '人</b></div>' +
-            '<div class="metric-box"><small>缺品流失</small><b>' + (r.failed || 0) + '人</b></div>' +
+            '<div class="metric-box"><small>完成订单</small><b>' + r.orders + '单</b><small class="metric-sub">已结账</small></div>' +
+            '<div class="metric-box"><small>出杯数</small><b>' + r.cups + '杯</b><small class="metric-sub">总销量</small></div>' +
+            '<div class="metric-box"><small>明日继承</small><b>+' + Math.round(r.carry || 0) + '秒</b><small class="metric-sub">' + carrySub + '</small></div>' +
+            '<div class="metric-box"><small>未完成</small><b>' + (r.timed_out || 0) + '单</b><small class="metric-sub">超时未交</small></div>' +
+            '<div class="metric-box"><small>未接顾客</small><b>' + (r.unprocessed || 0) + '人</b><small class="metric-sub">未进店</small></div>' +
+            '<div class="metric-box ' + (r.failed > 0 ? 'warn-box' : '') + '"><small>缺品流失</small><b>' + (r.failed || 0) + '人</b><small class="metric-sub">' + E(failSub) + '</small></div>' +
           '</div>' +
           '<div class="tabs" style="width:100%">' +
-            btn('查看账单', 'bill', {}, 'quiet') +
+            btn('查看账单明细', 'bill', {}, 'quiet') +
             btn('经营记录', 'history', {}, 'quiet') +
           '</div>' +
         '</section>' +
@@ -719,6 +801,111 @@
     );
   }
 
+  var KEYWORDS = [
+    { k: '开张', cls: '', desc: '每天开始营业瞬间触发一次（如「门口红人」多拉新客）。' },
+    { k: '出杯', cls: 'green', desc: '每做好 1 杯饮品时触发（同一单买 3 杯会触发 3 次）。' },
+    { k: '交单', cls: 'coral', desc: '每位顾客的整单全部做好并结账时触发，并揭晓评价。' },
+    { k: '空闲', cls: '', desc: '饮品当前没有任何待做订单。空闲时存不住普通充能与加速，进入空闲会清空剩余加速。' },
+    { k: '充能', cls: 'y', desc: '让进度条立刻往前推进对应秒数的正常制作进度（不是延长营业时间）。' },
+    { k: '加速', cls: 'blue', desc: '接下来指定秒数内制作速度提高 +50%，重复触发只延长时长。' },
+    { k: '备料', cls: 'purple', desc: '果茶每出 1 杯获得 1 份（最多 3 份，有「鲜果冷库」为 5 份）。每份减少 10% 基础制作时间，下杯生效，默认每日清空。' },
+    { k: '糖浆', cls: 'coral', desc: '「三熬黑糖」专属：每做 3 杯攒 1 份糖浆，让后续饮品开做时额外卖 +¥3。' },
+    { k: '加班', cls: 'blue', desc: '正常打烊时间到后，已进店顾客继续做完直到加班上限；新顾客不再进店。' },
+    { k: '继承', cls: 'green', desc: '当天提前服务完所有顾客清场时，剩余正常时间的 50%（四舍五入）加到明天。' }
+  ];
+
+  function kwGlossaryHtml() {
+    return '<div class="kw-grid">' +
+      KEYWORDS.map(function (it) {
+        return '<div class="kw-card"><span class="kw-badge ' + it.cls + '">' + E(it.k) + '</span><div>' + E(it.desc) + '</div></div>';
+      }).join('') +
+    '</div>';
+  }
+
+  var GUIDE_PAGES = [
+    {
+      title: '备店页图解（1/5）',
+      img: './assets/guide/guide-prep.webp',
+      items: [
+        { n: '1', cls: 'g', text: '顶栏下方显示「交租倒计时」与「热卖品类」；点「热卖」可看客流倾向，有继承秒数时这里也会标出。' },
+        { n: '2', cls: 'y', text: '每天随机一张「商圈奇遇」贴纸，右侧提前预告本轮 4 天周期的「房租大考」，点贴纸可看规则。' },
+        { n: '3', cls: 'b', text: '「纯 / 奶 / 果」小圆点代表已上阵饮品覆盖的品类；买进备战席的卡会标红点在「阵容」上。' },
+        { n: '4', cls: 'p', text: '货架买同名卡直接 +1 级，亮起「可研发 Lv.3!」表示再买一次立刻三选一；锁按钮可把卡留到刷新和次日。' }
+      ]
+    },
+    {
+      title: '营业页图解（2/5）',
+      img: './assets/guide/guide-business.webp',
+      items: [
+        { n: '1', cls: 'g', text: '纯自动营业无需狂点！右上角「1× / 2×」随时切换倍速，右上角喇叭可开关音效。' },
+        { n: '2', cls: 'y', text: '卡底糖果斜纹进度条代表正在「加速」（+50% 速度）；果茶「备料」会直接标出减耗时比例。' },
+        { n: '3', cls: 'b', text: '顾客标签：学/客＝身份，奶＝要奶茶，清＝要纯茶或果茶，L数字＝等级要求，★/✓/!＝预计评价提示；点任意顾客可看详情！' },
+        { n: '4', cls: 'p', text: '闪电弧线表示员工/设备正在触发联动；上方弹出透明气泡代表真实出单收入（含暴击翻倍）。' }
+      ]
+    },
+    {
+      title: '结算与奖励图解（3/5）',
+      img: './assets/guide/guide-settlement.webp',
+      items: [
+        { n: '1', cls: 'g', text: '「明日继承」：只有提前清场时，才会把剩余正常营业时间的 50%（四舍五入）加到明天。' },
+        { n: '2', cls: 'y', text: '「缺品流失」＝顾客想喝的品类店里没上阵；「未接/未完成」＝产能或时间不够。' },
+        { n: '3', cls: 'b', text: '点「查看账单明细」再点任意一单，即可展开基础杯价、评价奖励与遗物/暴击加成。' },
+        { n: '4', cls: 'p', text: '第 4 / 8 / 12 天底部按钮会变成「去交房租 →」，付清必得「镇店之宝 3 选 1」＋「免费 +1 级特训券」！' }
+      ]
+    },
+    {
+      title: '核心机制：评价与口味（4/5）',
+      textOnly: true,
+      html:
+        '<div class="rule-formula">🎯 <b>每单同时看两个条件：</b><br>① <b>等级达标</b>：饮品有效等级 ≥ 顾客要求的 L 数字<br>② <b>口味对口</b>：要「奶」→ <b>奶茶类</b>；要「清」→ <b>纯茶 / 果茶类</b></div>' +
+        '<div class="kw-grid">' +
+          '<div class="kw-card"><span class="kw-badge" style="background:#fff8be">★ 完美</span><div>两个条件<b>都满足</b> → 评价奖金 <b>+¥2</b>（搭配「贴心招待 / 完美金铃」更高！）。</div></div>' +
+          '<div class="kw-card"><span class="kw-badge green">✓ 满意</span><div>只满足<b>其中一个</b>条件 → 评价奖金 <b>+¥1</b>。</div></div>' +
+          '<div class="kw-card"><span class="kw-badge coral">! 普通</span><div>两个条件<b>都不满足</b> → 评价奖金 +¥0（部分大考甚至会扣钱）。</div></div>' +
+        '</div>' +
+        '<div class="note-box"><b>为什么会有「缺品流失」？</b><br>若顾客想喝「果茶」，但你上阵的菜单里一款果茶都没有，就会直接离开（除非拥有「霸王招牌」镇店之宝）。所以看备店页面的「纯 / 奶 / 果」小圆点就能一眼预防！</div>' +
+        '<div class="note-box" style="background:#dff7e7"><b>学生顾客（学）有啥特殊？</b><br>普通情况下与「客」相同；只有上阵「学生兼职」等专属卡牌时，学生顾客会额外触发充能或拉新。</div>'
+    },
+    {
+      title: '核心机制：关键词速查（5/5）',
+      textOnly: true,
+      html: kwGlossaryHtml()
+    }
+  ];
+
+  function renderHelpPage() {
+    var total = GUIDE_PAGES.length;
+    page = Math.max(0, Math.min(total - 1, page));
+    var g = GUIDE_PAGES[page];
+    var dots = '<div class="guide-dots">' + GUIDE_PAGES.map(function (_, i) {
+      return '<span class="guide-dot ' + (i === page ? 'on' : '') + '"></span>';
+    }).join('') + '</div>';
+
+    var body = '';
+    if (g.textOnly) {
+      body = g.html;
+    } else {
+      body =
+        '<div class="guide-shot-wrap"><img class="guide-shot-img" src="' + E(g.img) + '" alt="' + E(g.title) + '"></div>' +
+        '<div class="guide-legend">' +
+          g.items.map(function (it) {
+            return '<div class="guide-item"><span class="guide-num ' + it.cls + '">' + E(it.n) + '</span><span>' + E(it.text) + '</span></div>';
+          }).join('') +
+        '</div>';
+    }
+    return {
+      title: g.title,
+      body: body + dots +
+        '<nav class="pagination">' +
+          btn('← 上一页', 'page', { delta: -1 }, 'quiet', page === 0) +
+          '<span>' + (page + 1) + ' / ' + total + '</span>' +
+          (page < total - 1
+            ? btn('下一页 →', 'page', { delta: 1 }, 'amber')
+            : btn('我学会了 ✓', 'close', {}, 'primary')) +
+        '</nav>'
+    };
+  }
+
   function detailBody(id) {
     var c = card(id);
     var lv = state.owned[id] || 1;
@@ -726,11 +913,12 @@
     var th = themeFor(c);
     var cur = state.current_stats && state.current_stats[id];
     var growth = c.ordinary_growth[lv - 1];
-    var tabsList = cur ? ['base', 'growth', 'abilities'] : ['base', 'growth', 'abilities'];
+    var tabsList = ['base', 'growth', 'abilities'];
     var html = '<div class="tabs">' +
       tabsList.map(function (t, i) {
         return btn(['卡牌', '成长', '研发'][i], 'tab', { tab: t }, tab === t ? 'selected' : 'quiet');
       }).join('') +
+      btn('词义', 'keywords', {}, 'quiet') +
     '</div>';
 
     if (tab === 'base') {
@@ -746,6 +934,9 @@
               : '全店效率 +' + Number((Number(cur ? cur.efficiency : growth) * 100).toFixed(1)) + '%') + '</b>' +
         '</div>' +
       '</div>';
+      if (c.kind === '饮品') {
+        html += '<div class="note-box" style="padding:5px 8px;font-size:11px">口味归属：<b>' + (c.line === '奶茶' ? '奶香（满足「奶」需求）' : '清爽（满足「清」需求）') + '</b></div>';
+      }
       if (c.example) html += '<div class="note-box">' + E(c.example) + '</div>';
       var chosen = state.selected[id] || [];
       if (chosen.length) {
@@ -783,6 +974,7 @@
     modal = { type: type, arg: arg || {} };
     page = 0;
     tab = 'base';
+    expandedReceipt = -1;
     renderModal();
     overlay.hidden = false;
   }
@@ -810,7 +1002,30 @@
             '<span>' + E(u.text) + '</span>' +
             (changes.length ? '<small>' + changes.map(function (d) { return E(d.label) + '：' + statText(d.before, d) + ' → ' + statText(d.after, d); }).join('；') + '</small>' : '') +
           '</button>';
-        }).join('');
+        }).join('') +
+        btn('看不懂关键词？点此速查', 'keywords', {}, 'quiet');
+    } else if (type === 'help') {
+      var hp = renderHelpPage();
+      title = hp.title;
+      body = hp.body;
+    } else if (type === 'keywords') {
+      title = '关键词与机制速查';
+      body = kwGlossaryHtml();
+    } else if (type === 'kwTip') {
+      var found = KEYWORDS.filter(function (x) { return x.k === arg.k; })[0] || KEYWORDS[0];
+      title = found.k + ' · 机制说明';
+      body = '<div class="note-box" style="font-size:13px">' + E(found.desc) + '</div>' +
+        btn('查看全部关键词', 'keywords', {}, 'quiet');
+    } else if (type === 'focusDetail') {
+      var focusName = ['纯茶', '奶茶', '果茶'][Number(state.focus || 0)];
+      title = focusName + '热卖商圈';
+      body = '<div class="note-box">当前周期约 <b>' + (state.focus_share || 50) + '%</b> 的顾客偏好点 <b>' + E(focusName) + '</b> 类饮品！</div>' +
+        '<div class="note-box" style="background:#dff7e7">覆盖状态：' +
+          ['纯茶', '奶茶', '果茶'].map(function (k) {
+            return '<b>' + k + '</b>' + (state.covered_lines && state.covered_lines[k] ? '✓' : '（缺）');
+          }).join(' · ') +
+        '</div>' +
+        '<p style="margin:0;font-size:11.5px;font-weight:700">提示：每 4 天（第 5 / 9 / 13 天）会切换热卖品类。没有上阵的品类会产生「缺品流失」。</p>';
     } else if (type === 'detail') {
       title = nameOf(arg.id);
       body = detailBody(arg.id);
@@ -823,8 +1038,11 @@
       var rInfo = (state.relic_infos || []).filter(function (x) { return x.id === arg.id; })[0];
       if (!rInfo) rInfo = (Core.relics || []).filter(function (x) { return x.id === arg.id; })[0];
       title = rInfo.icon + ' ' + rInfo.name;
+      var prog = '';
+      if (rInfo.id === 'refresh_gold') prog = '<div class="note-box" style="background:#dff7e7">当前已刷新 <b>' + (state.refreshTotal || 0) + '</b> 次 → 本局所有饮品每杯永久 <b>+¥' + ((state.refreshTotal || 0) * 0.5).toFixed(1) + '</b></div>';
+      if (rInfo.id === 'bargain_badge') prog = '<div class="note-box" style="background:#dff7e7">今日剩余免费刷新：<b>' + (state.freeLeft || 0) + '</b> 次</div>';
       body = '<span class="lv-pill" style="background:' + E(rInfo.color) + ';align-self:flex-start">' + E(rInfo.tag) + '</span>' +
-        '<div class="note-box">' + E(rInfo.summary) + '</div>';
+        '<div class="note-box">' + E(rInfo.summary) + '</div>' + prog;
     } else if (type === 'relicBook') {
       title = '镇店之宝图鉴 · ' + (Core.relics || []).length + '件';
       body = pagesHtml(Core.relics || [], 5, function (r) {
@@ -857,7 +1075,7 @@
         '</div>';
       });
       if (type === 'roster') {
-        body += '<small style="font-weight:800;text-align:center">当前 ' + filter + ' ' + state.active[filter].length + '/' + state.caps[kinds.indexOf(filter)] + '</small>';
+        body += '<small style="font-weight:800;text-align:center">当前 ' + filter + ' ' + state.active[filter].length + '/' + state.caps[kinds.indexOf(filter)] + ' · 上下阵免费，出售清空研发</small>';
       }
     } else if (type === 'confirmSell') {
       var sellVal = card(arg.id).purchase_price * (state.owned[arg.id] || 1) * 0.5;
@@ -870,37 +1088,55 @@
         (state.next_caps ? '<div class="note-box" style="background:#dff7e7"><b>扩店后 Lv.' + (state.store + 1) + '</b><br>饮品 ' + state.next_caps[0] + ' · 员工 ' + state.next_caps[1] + ' · 设备 ' + state.next_caps[2] + '</div>' : '') +
         (state.expand ? btn('花费 ' + money(state.expand) + ' 扩店', 'expand', {}, 'primary', state.cash < state.expand) : '<p style="text-align:center;font-weight:800">已达最高容量！</p>');
     } else if (type === 'bill') {
-      title = '今日账单';
-      var list = (state.business && state.business.receipts) || (state.history.length ? [] : []);
-      body = pagesHtml(list, 5, function (r) {
-        return '<div class="receipt-row">' +
-          '<div><b>' + E(nameOf(r.drink)) + ' ×' + r.cups + (r.crit ? ' 💥' : '') + '</b><br><small style="font-weight:800">' + ({ normal: '普通', satisfied: '满意', perfect: '完美' })[r.quality] + '评价</small></div>' +
-          '<b style="font-size:15px">' + money(r.amount) + '</b>' +
+      title = '今日账单（点击展开明细）';
+      var list = (state.business && state.business.receipts) || [];
+      var qNames = { normal: '普通', satisfied: '满意', perfect: '完美' };
+      body = pagesHtml(list.map(function (r, idx) { return { r: r, idx: idx }; }), 5, function (item) {
+        var r = item.r, isOpen = expandedReceipt === item.idx;
+        return '<div class="receipt-item">' +
+          '<button type="button" class="receipt-toggle" data-action="toggleReceipt" data-arg="' + E(JSON.stringify({ idx: item.idx })) + '">' +
+            '<div><b>' + E(nameOf(r.drink)) + ' ×' + r.cups + (r.crit ? ' 💥' : '') + (r.overtime ? ' 🌙' : '') + '</b><br><small style="font-weight:800">' + qNames[r.quality] + '评价 · 点看拆分</small></div>' +
+            '<b style="font-size:15px">' + money(r.amount) + ' ' + (isOpen ? '▲' : '▼') + '</b>' +
+          '</button>' +
+          (isOpen
+            ? '<div class="receipt-detail">' +
+                '<span>基础杯价合计</span><b>' + money(r.cups_amount) + '</b>' +
+                '<span>评价奖金（' + qNames[r.quality] + '）</span><b>' + (r.rating_bonus >= 0 ? '+' : '') + money(r.rating_bonus) + '</b>' +
+                '<span>卡牌/遗物/奇遇加成</span><b>' + (r.extra >= 0 ? '+' : '') + money(r.extra) + '</b>' +
+                (r.crit ? '<span>加速暴击</span><b>已翻倍 💥</b>' : '') +
+              '</div>'
+            : '') +
         '</div>';
       });
     } else if (type === 'history') {
       title = '本轮经营记录';
       body = pagesHtml(state.history || [], 5, function (r) {
-        return '<div class="receipt-row"><div><b>第 ' + r.day + ' 天</b><br><small>' + r.orders + '单 · ' + r.cups + '杯</small></div><b>' + money(r.income) + '</b></div>';
+        return '<div class="receipt-row"><div><b>第 ' + r.day + ' 天</b><br><small>' + r.orders + '单 · ' + r.cups + '杯' + (r.carry > 0 ? ' · 继承+' + Math.round(r.carry) + 's' : '') + '</small></div><b>' + money(r.income) + '</b></div>';
       });
     } else if (type === 'order') {
-      title = '顾客订单';
-      body = '<div class="note-box"><b>' + (arg.student ? '🎒 学生顾客' : '🧑 街坊顾客') + '</b><br>待制作：' + Math.max(0, arg.cups - arg.done) + ' 杯<br>等级要求：Lv.' + arg.grade + '<br>口味偏好：' + (arg.milk ? '奶香' : '清爽') + '</div>';
-    } else if (type === 'help') {
-      title = '基础玩法';
+      title = '顾客订单分析';
+      var qLabel = { normal: '! 普通（+¥0）', satisfied: '✓ 满意（+¥1）', perfect: '★ 完美（+¥2）' }[arg.estQuality || 'normal'];
+      var cDrink = arg.drink ? card(arg.drink) : null;
+      var lineName = cDrink ? cDrink.line : '';
       body =
-        '<div class="note-box"><b>1. 全自动营业</b><br>开店前买卡搭配阵容，开门后饮品自动出杯、员工设备自动联动，无需手忙脚乱点击！可右上角切换 1× / 2× 倍速。</div>' +
-        '<div class="note-box"><b>2. 升级与研发</b><br>重复购买同名卡直接 +1 级。第 2 天保底刷出已有饮品，到达 Lv.3 / 6 / 9 立刻弹出 3 选 1 研发！</div>' +
-        '<div class="note-box"><b>3. 镇店之宝 & 奇遇</b><br>每天都有不同商圈奇遇，每 4 天一次房租大考。交完房租可拿 1 件改规则的「镇店之宝」+ 1 张「免费+1级特训券」！</div>';
+        '<div class="note-box"><b>' + (arg.student ? '🎒 学生顾客' : '🧑 街坊顾客') + '</b> · 待做 <b>' + Math.max(0, arg.cups - arg.done) + ' 杯</b>' +
+          (arg.student ? '<br><small>部分员工（如学生兼职）对学生顾客有额外加成。</small>' : '') +
+        '</div>' +
+        '<div class="rule-formula">' +
+          '① 等级：要求 <b>Lv.' + arg.grade + '</b> vs 本饮品有效 <b>Lv.' + (arg.effGrade || arg.lineLevel || 1) + '</b> ' + (arg.gradeOk ? '✅' : '❌') + '<br>' +
+          '② 口味：偏好 <b>' + (arg.milk ? '奶香（奶茶）' : '清爽（纯茶/果茶）') + '</b>' + (lineName ? ' · 当前' + E(lineName) : '') + ' ' + (arg.flavorOk ? '✅' : '❌') + '<br>' +
+          '<b>当前预计评价：' + qLabel + '</b>' +
+        '</div>';
     } else if (type === 'reset') {
       title = '重新开局？';
       body = '<div class="note-box">将清空当前进度并开始新的一局。</div>' + btn('确认重新开局', 'new', {}, 'danger');
     } else {
       title = '街角茶铺';
       body = btn('回到标题页', 'home', {}, 'primary') +
-        btn('镇店之宝图鉴', 'relicBook', {}, 'amber') +
+        btn('图文教程（5页）', 'help', {}, 'amber') +
+        btn('关键词速查', 'keywords', {}, 'quiet') +
+        btn('镇店之宝图鉴', 'relicBook', {}, 'quiet') +
         btn('全卡图鉴', 'collection', {}, 'quiet') +
-        btn('玩法说明', 'help', {}, 'quiet') +
         btn('经营记录', 'history', {}, 'quiet') +
         btn('重新开局', 'reset', {}, 'danger', state.phase === 'business');
     }
@@ -915,6 +1151,7 @@
     if (Sfx) Sfx.unlock();
     try {
       var prevPending = !!state.pending;
+      var prevBench = Number(state.bench_count || 0);
       var next = Core.command(state, action, arg || {});
       state = next;
 
@@ -927,6 +1164,13 @@
         else Sfx.playClick();
       }
       if (!prevPending && state.pending && Sfx) Sfx.playUpgrade();
+
+      if (action === 'lock') {
+        onceTip('lock', '已锁定！刷新和进入次日都会保留这张卡');
+      }
+      if (action === 'buy' && Number(state.bench_count || 0) > prevBench) {
+        showToast('已放入备战席！点「阵容」切换或「扩店」');
+      }
 
       if (['choose', 'sell', 'expand', 'new', 'start', 'continue', 'pay', 'choose_relic', 'free_upgrade', 'skip_upgrade'].indexOf(action) >= 0) {
         modal = null;
@@ -997,6 +1241,11 @@
       }
       return;
     }
+    if (action === 'toggleReceipt') {
+      expandedReceipt = expandedReceipt === arg.idx ? -1 : arg.idx;
+      if (Sfx) Sfx.playClick();
+      return renderModal();
+    }
     if (action === 'close') { if (Sfx) Sfx.playClick(); return closeModal(); }
     if (action === 'resume') {
       if (Sfx) Sfx.playClick();
@@ -1013,10 +1262,10 @@
       render();
       return;
     }
-    if (action === 'page') { page += arg.delta; return renderModal(); }
-    if (action === 'tab') { tab = arg.tab; page = 0; return renderModal(); }
-    if (action === 'filter') { filter = arg.kind; page = 0; return renderModal(); }
-    if (['menu', 'detail', 'roster', 'collection', 'relicBook', 'help', 'expansion', 'bill', 'history', 'confirmSell', 'order', 'reset', 'eventDetail', 'relicDetail'].indexOf(action) >= 0) {
+    if (action === 'page') { page += arg.delta; if (Sfx) Sfx.playClick(); return renderModal(); }
+    if (action === 'tab') { tab = arg.tab; page = 0; if (Sfx) Sfx.playClick(); return renderModal(); }
+    if (action === 'filter') { filter = arg.kind; page = 0; if (Sfx) Sfx.playClick(); return renderModal(); }
+    if (['menu', 'detail', 'roster', 'collection', 'relicBook', 'help', 'keywords', 'kwTip', 'focusDetail', 'expansion', 'bill', 'history', 'confirmSell', 'order', 'reset', 'eventDetail', 'relicDetail'].indexOf(action) >= 0) {
       if (Sfx) Sfx.playClick();
       return openModal(action, arg);
     }
