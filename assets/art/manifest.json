@@ -1,0 +1,190 @@
+{
+  "size": 256,
+  "quality": 60,
+  "cards": [
+    {
+      "id": "batch-concept-v2",
+      "path": "./assets/art/batch-concept-v2.webp",
+      "source": "batch-concept-v2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 15004
+    },
+    {
+      "id": "brown",
+      "path": "./assets/art/brown-concept.webp",
+      "source": "brown-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 17214
+    },
+    {
+      "id": "cooler",
+      "path": "./assets/art/cooler-concept.webp",
+      "source": "cooler-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 14450
+    },
+    {
+      "id": "cream",
+      "path": "./assets/art/cream-concept.webp",
+      "source": "cream-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 12924
+    },
+    {
+      "id": "enthusiast",
+      "path": "./assets/art/enthusiast-concept.webp",
+      "source": "enthusiast-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 15858
+    },
+    {
+      "id": "grape",
+      "path": "./assets/art/grape-concept.webp",
+      "source": "grape-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 17870
+    },
+    {
+      "id": "jasmine",
+      "path": "./assets/art/jasmine-concept.webp",
+      "source": "jasmine-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 17580
+    },
+    {
+      "id": "lemon",
+      "path": "./assets/art/lemon-concept.webp",
+      "source": "lemon-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 19110
+    },
+    {
+      "id": "linkage",
+      "path": "./assets/art/linkage-concept.webp",
+      "source": "linkage-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 16860
+    },
+    {
+      "id": "mixer",
+      "path": "./assets/art/mixer-concept.webp",
+      "source": "mixer-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 18978
+    },
+    {
+      "id": "orange",
+      "path": "./assets/art/orange-concept.webp",
+      "source": "orange-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 14756
+    },
+    {
+      "id": "osmanthus",
+      "path": "./assets/art/osmanthus-concept.webp",
+      "source": "osmanthus-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 15980
+    },
+    {
+      "id": "pearl",
+      "path": "./assets/art/pearl-concept.webp",
+      "source": "pearl-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 13178
+    },
+    {
+      "id": "prep",
+      "path": "./assets/art/prep-concept.webp",
+      "source": "prep-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 16528
+    },
+    {
+      "id": "promoter",
+      "path": "./assets/art/promoter-concept.webp",
+      "source": "promoter-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 19650
+    },
+    {
+      "id": "pulse",
+      "path": "./assets/art/pulse-concept.webp",
+      "source": "pulse-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 21830
+    },
+    {
+      "id": "sales",
+      "path": "./assets/art/sales-concept.webp",
+      "source": "sales-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 13548
+    },
+    {
+      "id": "service",
+      "path": "./assets/art/service-concept.webp",
+      "source": "service-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 14056
+    },
+    {
+      "id": "shaker",
+      "path": "./assets/art/shaker-concept.webp",
+      "source": "shaker-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 19038
+    },
+    {
+      "id": "starter",
+      "path": "./assets/art/starter-concept.webp",
+      "source": "starter-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 15166
+    },
+    {
+      "id": "student",
+      "path": "./assets/art/student-concept.webp",
+      "source": "student-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 14884
+    },
+    {
+      "id": "tangerine",
+      "path": "./assets/art/tangerine-concept.webp",
+      "source": "tangerine-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 15826
+    },
+    {
+      "id": "veteran",
+      "path": "./assets/art/veteran-concept.webp",
+      "source": "veteran-concept.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 14288
+    }
+  ]
+}

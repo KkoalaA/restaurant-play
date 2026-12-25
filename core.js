@@ -1,0 +1,2076 @@
+(function (global) { global.MINITOOL_CATALOG = {"version":"0.3-player-basics","status":"本地Demo已接入，数值待验收","levels":[3,6,9],"candidates_per_level":6,"cards":[{"id":"jasmine","kind":"饮品","base":"交单：下一单的第一杯多卖¥2。","summary":"小单交得勤，下一单更值钱。","role":"小单交得勤，下一单更值钱。","example":"一单交完，当天下一单的第一杯多卖¥2；即使要等下一位顾客，也保留这次加价。","weakness":"长订单交单次数少；当天最后一次留下的加价不能带到明天。","partners":["shaker","promoter","linkage"],"upgrades":[{"id":"jasmine_3_1","level":3,"status":"重构测试稿","name":"茶香更浓","text":"下一单第一杯的加价增加¥2。","spec":{"aroma_price":2},"stat_info":{"aroma_price":{"label":"下一单首杯加价","unit":"¥","base":2,"mode":"add"}},"changes":[{"key":"aroma_price","label":"下一单首杯加价","unit":"¥","base":2,"mode":"add","before":2,"after":4}]},{"id":"jasmine_3_2","level":3,"status":"重构测试稿","name":"顺手续杯","text":"交单：这款饮品加速1秒。","spec":{"order_haste":1},"stat_info":{"order_haste":{"label":"交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_haste","label":"交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":1}]},{"id":"jasmine_3_3","level":3,"status":"重构测试稿","name":"接单快泡","text":"交单：这款饮品充能0.4秒。","spec":{"order_charge":0.4},"stat_info":{"order_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_charge","label":"交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.4}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"jasmine_3_4","level":3,"status":"重构测试稿","name":"清爽快泡","text":"基础制作时间缩短8%。","spec":{"time_mult":0.92},"stat_info":{"time_mult":{"label":"基础制作时间缩短","unit":"%","base":1,"mode":"min","display":"reduction"}},"changes":[{"key":"time_mult","label":"基础制作时间缩短","unit":"%","base":1,"mode":"min","display":"reduction","before":1,"after":0.92}]},{"id":"jasmine_3_5","level":3,"status":"重构测试稿","name":"快摇留香","text":"出杯：若处于加速中，这杯多卖¥1。","spec":{"hasted_price":1},"stat_info":{"hasted_price":{"label":"加速中杯价加成","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"hasted_price","label":"加速中杯价加成","unit":"¥","base":0,"mode":"add","before":0,"after":1}]},{"id":"jasmine_3_6","level":3,"status":"重构测试稿","name":"清台茶钱","text":"交单：若这款饮品进入空闲，额外赚¥2。","spec":{"idle_order_cash":2},"stat_info":{"idle_order_cash":{"label":"清台收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"idle_order_cash","label":"清台收入","unit":"¥","base":0,"mode":"add","before":0,"after":2}]},{"id":"jasmine_6_1","level":6,"status":"重构测试稿","name":"茶香绵长","text":"下一单第一杯的加价增加¥3。","spec":{"aroma_price":3},"stat_info":{"aroma_price":{"label":"下一单首杯加价","unit":"¥","base":2,"mode":"add"}},"changes":[{"key":"aroma_price","label":"下一单首杯加价","unit":"¥","base":2,"mode":"add","before":2,"after":5}]},{"id":"jasmine_6_2","level":6,"status":"重构测试稿","name":"轻摇续杯","text":"交单：这款饮品加速1.5秒。","spec":{"order_haste":1.5},"stat_info":{"order_haste":{"label":"交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_haste","label":"交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":1.5}]},{"id":"jasmine_6_3","level":6,"status":"重构测试稿","name":"接单稳泡","text":"交单：这款饮品充能0.7秒。","spec":{"order_charge":0.7},"stat_info":{"order_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_charge","label":"交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.7}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"jasmine_6_4","level":6,"status":"重构测试稿","name":"细叶快泡","text":"基础制作时间缩短12%。","spec":{"time_mult":0.88},"stat_info":{"time_mult":{"label":"基础制作时间缩短","unit":"%","base":1,"mode":"min","display":"reduction"}},"changes":[{"key":"time_mult","label":"基础制作时间缩短","unit":"%","base":1,"mode":"min","display":"reduction","before":1,"after":0.88}]},{"id":"jasmine_6_5","level":6,"status":"重构测试稿","name":"快摇飘香","text":"出杯：若处于加速中，这杯多卖¥2。","spec":{"hasted_price":2},"stat_info":{"hasted_price":{"label":"加速中杯价加成","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"hasted_price","label":"加速中杯价加成","unit":"¥","base":0,"mode":"add","before":0,"after":2}]},{"id":"jasmine_6_6","level":6,"status":"重构测试稿","name":"清台赏钱","text":"交单：若这款饮品进入空闲，额外赚¥3。","spec":{"idle_order_cash":3},"stat_info":{"idle_order_cash":{"label":"清台收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"idle_order_cash","label":"清台收入","unit":"¥","base":0,"mode":"add","before":0,"after":3}]},{"id":"jasmine_9_1","level":9,"status":"重构测试稿","name":"满店茶香","text":"下一单第一杯的加价增加¥4。","spec":{"aroma_price":4},"stat_info":{"aroma_price":{"label":"下一单首杯加价","unit":"¥","base":2,"mode":"add"}},"changes":[{"key":"aroma_price","label":"下一单首杯加价","unit":"¥","base":2,"mode":"add","before":2,"after":6}]},{"id":"jasmine_9_2","level":9,"status":"重构测试稿","name":"长香续杯","text":"交单：这款饮品加速2秒。","spec":{"order_haste":2},"stat_info":{"order_haste":{"label":"交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_haste","label":"交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":2}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"jasmine_9_3","level":9,"status":"重构测试稿","name":"接单飞泡","text":"交单：这款饮品充能1秒。","spec":{"order_charge":1},"stat_info":{"order_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_charge","label":"交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"jasmine_9_4","level":9,"status":"重构测试稿","name":"嫩芽快泡","text":"基础制作时间缩短16%。","spec":{"time_mult":0.84},"stat_info":{"time_mult":{"label":"基础制作时间缩短","unit":"%","base":1,"mode":"min","display":"reduction"}},"changes":[{"key":"time_mult","label":"基础制作时间缩短","unit":"%","base":1,"mode":"min","display":"reduction","before":1,"after":0.84}]},{"id":"jasmine_9_5","level":9,"status":"重构测试稿","name":"快摇满香","text":"出杯：若处于加速中，这杯多卖¥3。","spec":{"hasted_price":3},"stat_info":{"hasted_price":{"label":"加速中杯价加成","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"hasted_price","label":"加速中杯价加成","unit":"¥","base":0,"mode":"add","before":0,"after":3}]},{"id":"jasmine_9_6","level":9,"status":"重构测试稿","name":"清台红利","text":"交单：若这款饮品进入空闲，额外赚¥5。","spec":{"idle_order_cash":5},"stat_info":{"idle_order_cash":{"label":"清台收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"idle_order_cash","label":"清台收入","unit":"¥","base":0,"mode":"add","before":0,"after":5}]}],"line":"纯茶","seconds":3,"name":"续香茉莉","stat_info":{"aroma_price":{"label":"下一单首杯加价","unit":"¥","base":2,"mode":"add"},"order_haste":{"label":"交单加速","unit":"秒","base":0,"mode":"add"},"order_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"},"time_mult":{"label":"基础制作时间缩短","unit":"%","base":1,"mode":"min","display":"reduction"},"hasted_price":{"label":"加速中杯价加成","unit":"¥","base":0,"mode":"add"},"idle_order_cash":{"label":"清台收入","unit":"¥","base":0,"mode":"add"}},"purchase_price":18,"ordinary_growth":[10,10.5,11,11.5,12,13,14,15,16],"ordinary_attribute":"每杯基础售价（¥）","primary_trigger":"连续接单","primary_reward":"下一单首杯溢价","curve_status":"测试提案；与关键等级能力分开累计","sale":10,"original_name":"茉莉绿茶","flavor":"第一位顾客还没出门，第二位已经开始闻了。","art_brief":"轻盈直身绿茶杯；白色茉莉与一缕接向杯后的连续茶香。低费、早成型、连续交单。","art_path":"art/jasmine-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["出杯","交单","空闲","充能","加速"],"basic_topics":["orders","growth","types"]},{"id":"osmanthus","kind":"饮品","base":"顾客评价这款茶时，饮品等级按高1级计算。","summary":"同样等级，更容易得到好评。","role":"同样等级，更容易得到好评。","example":"Lv.2的乌龙按Lv.3接受评价，实际等级和售价仍是Lv.2。","weakness":"顾客的等级要求已经满足时，继续提高评价等级可能没有收益。","partners":["service","enthusiast","cooler"],"upgrades":[{"id":"osmanthus_3_1","level":3,"status":"重构测试稿","name":"细焙乌龙","text":"评价时，饮品等级再提高1级。","spec":{"quality_add":1},"stat_info":{"quality_add":{"label":"评价等级加成","unit":"级","base":1,"mode":"add"}},"changes":[{"key":"quality_add","label":"评价等级加成","unit":"级","base":1,"mode":"add","before":1,"after":2}]},{"id":"osmanthus_3_2","level":3,"status":"重构测试稿","name":"桂香赏味","text":"交单：若获得「完美」评价，额外赚¥3。","spec":{"perfect_cash":3},"stat_info":{"perfect_cash":{"label":"完美额外收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"perfect_cash","label":"完美额外收入","unit":"¥","base":0,"mode":"add","before":0,"after":3}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"osmanthus_3_3","level":3,"status":"重构测试稿","name":"温润好评","text":"交单：若获得「满意」评价，额外赚¥2。","spec":{"satisfied_cash":2},"stat_info":{"satisfied_cash":{"label":"满意额外收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"satisfied_cash","label":"满意额外收入","unit":"¥","base":0,"mode":"add","before":0,"after":2}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"osmanthus_3_4","level":3,"status":"重构测试稿","name":"头泡留香","text":"每天第一单评价时，等级再提高2级。","spec":{"first_quality":2},"stat_info":{"first_quality":{"label":"首单评价额外等级","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"first_quality","label":"首单评价额外等级","unit":"级","base":0,"mode":"add","before":0,"after":2}]},{"id":"osmanthus_3_5","level":3,"status":"重构测试稿","name":"静泡入香","text":"空闲满3秒后，下一单评价时等级再提高1级。","spec":{"idle_quality":1},"stat_info":{"idle_quality":{"label":"空闲后评价额外等级","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"idle_quality","label":"空闲后评价额外等级","unit":"级","base":0,"mode":"add","before":0,"after":1}]},{"id":"osmanthus_3_6","level":3,"status":"重构测试稿","name":"实在茶料","text":"饮品实际等级达到顾客要求时，每杯多卖¥1。","spec":{"actual_quality_price":1},"stat_info":{"actual_quality_price":{"label":"实际达标杯价加成","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"actual_quality_price","label":"实际达标杯价加成","unit":"¥","base":0,"mode":"add","before":0,"after":1}]},{"id":"osmanthus_6_1","level":6,"status":"重构测试稿","name":"精焙乌龙","text":"评价时，饮品等级再提高2级。","spec":{"quality_add":2},"stat_info":{"quality_add":{"label":"评价等级加成","unit":"级","base":1,"mode":"add"}},"changes":[{"key":"quality_add","label":"评价等级加成","unit":"级","base":1,"mode":"add","before":1,"after":3}]},{"id":"osmanthus_6_2","level":6,"status":"重构测试稿","name":"桂香盈门","text":"交单：若获得「完美」评价，额外赚¥5。","spec":{"perfect_cash":5},"stat_info":{"perfect_cash":{"label":"完美额外收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"perfect_cash","label":"完美额外收入","unit":"¥","base":0,"mode":"add","before":0,"after":5}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"osmanthus_6_3","level":6,"status":"重构测试稿","name":"温润回礼","text":"交单：若获得「满意」评价，额外赚¥3。","spec":{"satisfied_cash":3},"stat_info":{"satisfied_cash":{"label":"满意额外收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"satisfied_cash","label":"满意额外收入","unit":"¥","base":0,"mode":"add","before":0,"after":3}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"osmanthus_6_4","level":6,"status":"重构测试稿","name":"头泡名品","text":"每天第一单评价时，等级再提高3级。","spec":{"first_quality":3},"stat_info":{"first_quality":{"label":"首单评价额外等级","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"first_quality","label":"首单评价额外等级","unit":"级","base":0,"mode":"add","before":0,"after":3}]},{"id":"osmanthus_6_5","level":6,"status":"重构测试稿","name":"静泡成韵","text":"空闲满3秒后，下一单评价时等级再提高2级。","spec":{"idle_quality":2},"stat_info":{"idle_quality":{"label":"空闲后评价额外等级","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"idle_quality","label":"空闲后评价额外等级","unit":"级","base":0,"mode":"add","before":0,"after":2}]},{"id":"osmanthus_6_6","level":6,"status":"重构测试稿","name":"实在茶礼","text":"饮品实际等级达到顾客要求时，每杯多卖¥2。","spec":{"actual_quality_price":2},"stat_info":{"actual_quality_price":{"label":"实际达标杯价加成","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"actual_quality_price","label":"实际达标杯价加成","unit":"¥","base":0,"mode":"add","before":0,"after":2}]},{"id":"osmanthus_9_1","level":9,"status":"重构测试稿","name":"大师焙茶","text":"评价时，饮品等级再提高3级。","spec":{"quality_add":3},"stat_info":{"quality_add":{"label":"评价等级加成","unit":"级","base":1,"mode":"add"}},"changes":[{"key":"quality_add","label":"评价等级加成","unit":"级","base":1,"mode":"add","before":1,"after":4}]},{"id":"osmanthus_9_2","level":9,"status":"重构测试稿","name":"桂冠招牌","text":"交单：若获得「完美」评价，额外赚¥7。","spec":{"perfect_cash":7},"stat_info":{"perfect_cash":{"label":"完美额外收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"perfect_cash","label":"完美额外收入","unit":"¥","base":0,"mode":"add","before":0,"after":7}]},{"id":"osmanthus_9_3","level":9,"status":"重构测试稿","name":"温润满堂","text":"交单：若获得「满意」评价，额外赚¥5。","spec":{"satisfied_cash":5},"stat_info":{"satisfied_cash":{"label":"满意额外收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"satisfied_cash","label":"满意额外收入","unit":"¥","base":0,"mode":"add","before":0,"after":5}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"osmanthus_9_4","level":9,"status":"重构测试稿","name":"头泡桂冠","text":"每天第一单评价时，等级再提高4级。","spec":{"first_quality":4},"stat_info":{"first_quality":{"label":"首单评价额外等级","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"first_quality","label":"首单评价额外等级","unit":"级","base":0,"mode":"add","before":0,"after":4}]},{"id":"osmanthus_9_5","level":9,"status":"重构测试稿","name":"静泡佳酿","text":"空闲满3秒后，下一单评价时等级再提高3级。","spec":{"idle_quality":3},"stat_info":{"idle_quality":{"label":"空闲后评价额外等级","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"idle_quality","label":"空闲后评价额外等级","unit":"级","base":0,"mode":"add","before":0,"after":3}]},{"id":"osmanthus_9_6","level":9,"status":"重构测试稿","name":"实至名归","text":"饮品实际等级达到顾客要求时，每杯多卖¥3。","spec":{"actual_quality_price":3},"stat_info":{"actual_quality_price":{"label":"实际达标杯价加成","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"actual_quality_price","label":"实际达标杯价加成","unit":"¥","base":0,"mode":"add","before":0,"after":3}]}],"line":"纯茶","seconds":3.2,"name":"桂冠乌龙","stat_info":{"quality_add":{"label":"评价等级加成","unit":"级","base":1,"mode":"add"},"perfect_cash":{"label":"完美额外收入","unit":"¥","base":0,"mode":"add"},"satisfied_cash":{"label":"满意额外收入","unit":"¥","base":0,"mode":"add"},"first_quality":{"label":"首单评价额外等级","unit":"级","base":0,"mode":"add"},"idle_quality":{"label":"空闲后评价额外等级","unit":"级","base":0,"mode":"add"},"actual_quality_price":{"label":"实际达标杯价加成","unit":"¥","base":0,"mode":"add"}},"purchase_price":20,"ordinary_growth":[10,11,12,13,14,15,16,17,19],"ordinary_attribute":"每杯基础售价（¥）","primary_trigger":"顾客评价","primary_reward":"评价时提高等级","curve_status":"测试提案；与关键等级能力分开累计","sale":10,"original_name":"桂花乌龙","flavor":"“你们有获奖证书吗？”“杯盖内侧沾着呢。”","art_brief":"精致八角杯，清透琥珀茶，桂花瓣在杯口组成小桂冠；品质判定高一级。","art_path":"art/osmanthus-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["交单","空闲"],"basic_topics":["orders","growth","types","customers","rating"]},{"id":"tangerine","kind":"饮品","base":"每单最后一杯开做时，充能0.4秒。","summary":"加快最后一杯，早点交单。","role":"加快最后一杯，早点交单。","example":"买3杯时，前两杯照常做，最后一杯开做时充能0.4秒；单杯单也会触发。","weakness":"同一长单的前几杯没有基础奖励。","partners":["starter","promoter","linkage"],"upgrades":[{"id":"tangerine_3_1","level":3,"status":"重构测试稿","name":"利落收尾","text":"最后一杯开做时，额外充能0.35秒。","spec":{"tail_charge":0.35},"stat_info":{"tail_charge":{"label":"最后一杯充能","unit":"秒","base":0.4,"mode":"add"}},"changes":[{"key":"tail_charge","label":"最后一杯充能","unit":"秒","base":0.4,"mode":"add","before":0.4,"after":0.75}]},{"id":"tangerine_3_2","level":3,"status":"重构测试稿","name":"回甘结账","text":"交单：额外赚¥1。","spec":{"order_cash":1},"stat_info":{"order_cash":{"label":"交单收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"order_cash","label":"交单收入","unit":"¥","base":0,"mode":"add","before":0,"after":1}]},{"id":"tangerine_3_3","level":3,"status":"重构测试稿","name":"小杯回甘","text":"只买1杯的订单，多卖¥2。","spec":{"single_price":2},"stat_info":{"single_price":{"label":"单杯单加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"single_price","label":"单杯单加价","unit":"¥","base":0,"mode":"add","before":0,"after":2}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"tangerine_3_4","level":3,"status":"重构测试稿","name":"压轴留香","text":"一单买多杯时，最后一杯多卖¥3。","spec":{"multi_tail_price":3},"stat_info":{"multi_tail_price":{"label":"多杯单最后一杯加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"multi_tail_price","label":"多杯单最后一杯加价","unit":"¥","base":0,"mode":"add","before":0,"after":3}]},{"id":"tangerine_3_5","level":3,"status":"重构测试稿","name":"收单轻摇","text":"交单：这款饮品加速0.8秒。","spec":{"order_haste":0.8},"stat_info":{"order_haste":{"label":"交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_haste","label":"交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"tangerine_3_6","level":3,"status":"重构测试稿","name":"收单快泡","text":"交单：这款饮品充能0.3秒。","spec":{"order_charge":0.3},"stat_info":{"order_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_charge","label":"交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.3}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"tangerine_6_1","level":6,"status":"重构测试稿","name":"一气收尾","text":"最后一杯开做时，额外充能0.6秒。","spec":{"tail_charge":0.6},"stat_info":{"tail_charge":{"label":"最后一杯充能","unit":"秒","base":0.4,"mode":"add"}},"changes":[{"key":"tail_charge","label":"最后一杯充能","unit":"秒","base":0.4,"mode":"add","before":0.4,"after":1.0}]},{"id":"tangerine_6_2","level":6,"status":"重构测试稿","name":"陈香结账","text":"交单：额外赚¥2。","spec":{"order_cash":2},"stat_info":{"order_cash":{"label":"交单收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"order_cash","label":"交单收入","unit":"¥","base":0,"mode":"add","before":0,"after":2}]},{"id":"tangerine_6_3","level":6,"status":"重构测试稿","name":"小杯陈香","text":"只买1杯的订单，多卖¥3。","spec":{"single_price":3},"stat_info":{"single_price":{"label":"单杯单加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"single_price","label":"单杯单加价","unit":"¥","base":0,"mode":"add","before":0,"after":3}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"tangerine_6_4","level":6,"status":"重构测试稿","name":"压轴陈酿","text":"一单买多杯时，最后一杯多卖¥5。","spec":{"multi_tail_price":5},"stat_info":{"multi_tail_price":{"label":"多杯单最后一杯加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"multi_tail_price","label":"多杯单最后一杯加价","unit":"¥","base":0,"mode":"add","before":0,"after":5}]},{"id":"tangerine_6_5","level":6,"status":"重构测试稿","name":"收单快摇","text":"交单：这款饮品加速1.2秒。","spec":{"order_haste":1.2},"stat_info":{"order_haste":{"label":"交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_haste","label":"交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":1.2}]},{"id":"tangerine_6_6","level":6,"status":"重构测试稿","name":"收单接泡","text":"交单：这款饮品充能0.6秒。","spec":{"order_charge":0.6},"stat_info":{"order_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_charge","label":"交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.6}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"tangerine_9_1","level":9,"status":"重构测试稿","name":"干净收官","text":"最后一杯开做时，额外充能1秒。","spec":{"tail_charge":1},"stat_info":{"tail_charge":{"label":"最后一杯充能","unit":"秒","base":0.4,"mode":"add"}},"changes":[{"key":"tail_charge","label":"最后一杯充能","unit":"秒","base":0.4,"mode":"add","before":0.4,"after":1.4}]},{"id":"tangerine_9_2","level":9,"status":"重构测试稿","name":"陈香满账","text":"交单：额外赚¥3。","spec":{"order_cash":3},"stat_info":{"order_cash":{"label":"交单收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"order_cash","label":"交单收入","unit":"¥","base":0,"mode":"add","before":0,"after":3}]},{"id":"tangerine_9_3","level":9,"status":"重构测试稿","name":"小杯招牌","text":"只买1杯的订单，多卖¥5。","spec":{"single_price":5},"stat_info":{"single_price":{"label":"单杯单加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"single_price","label":"单杯单加价","unit":"¥","base":0,"mode":"add","before":0,"after":5}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"tangerine_9_4","level":9,"status":"重构测试稿","name":"压轴珍藏","text":"一单买多杯时，最后一杯多卖¥8。","spec":{"multi_tail_price":8},"stat_info":{"multi_tail_price":{"label":"多杯单最后一杯加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"multi_tail_price","label":"多杯单最后一杯加价","unit":"¥","base":0,"mode":"add","before":0,"after":8}]},{"id":"tangerine_9_5","level":9,"status":"重构测试稿","name":"收单长摇","text":"交单：这款饮品加速2秒。","spec":{"order_haste":2},"stat_info":{"order_haste":{"label":"交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_haste","label":"交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":2}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"tangerine_9_6","level":9,"status":"重构测试稿","name":"收单飞泡","text":"交单：这款饮品充能1秒。","spec":{"order_charge":1},"stat_info":{"order_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_charge","label":"交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"}],"line":"纯茶","seconds":3.2,"name":"回甘陈皮","stat_info":{"tail_charge":{"label":"最后一杯充能","unit":"秒","base":0.4,"mode":"add"},"order_cash":{"label":"交单收入","unit":"¥","base":0,"mode":"add"},"single_price":{"label":"单杯单加价","unit":"¥","base":0,"mode":"add"},"multi_tail_price":{"label":"多杯单最后一杯加价","unit":"¥","base":0,"mode":"add"},"order_haste":{"label":"交单加速","unit":"秒","base":0,"mode":"add"},"order_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"}},"purchase_price":18,"ordinary_growth":[10,10.5,11,11.5,12,12.5,13,13.5,14],"ordinary_attribute":"每杯基础售价（¥）","primary_trigger":"尾杯开工","primary_reward":"自身尾杯充能","curve_status":"测试提案；与关键等级能力分开累计","sale":10,"original_name":"陈皮红茶","flavor":"她说“不急”，手已经伸到了取餐口。","art_brief":"矮胖红茶杯，干陈皮长卷与最后一滴茶；尾杯收尾，不与黑糖奶的奶纹混淆。","art_path":"art/tangerine-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["交单","充能","加速"],"basic_topics":["orders","growth","types"]},{"id":"pearl","kind":"饮品","base":"同一单第2杯起，每杯多卖¥1。","summary":"同一位顾客买得多，后面的杯更值钱。","role":"同一位顾客买得多，后面的杯更值钱。","example":"Lv.1一单买3杯，基础杯价分别是¥11、¥12、¥12。","weakness":"只买1杯时，没有基础加价。","partners":["sales","batch","student"],"upgrades":[{"id":"pearl_3_1","level":3,"status":"重构测试稿","name":"珍珠多添","text":"同一单从第2杯起，每杯再多卖¥1。","spec":{"repeat_price":1},"stat_info":{"repeat_price":{"label":"后续杯加价","unit":"¥","base":1,"mode":"add"}},"changes":[{"key":"repeat_price","label":"后续杯加价","unit":"¥","base":1,"mode":"add","before":1,"after":2}]},{"id":"pearl_3_2","level":3,"status":"重构测试稿","name":"顺手装杯","text":"同一单从第2杯起，每杯开做时充能0.4秒。","spec":{"repeat_charge":0.4},"stat_info":{"repeat_charge":{"label":"后续杯开做充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"repeat_charge","label":"后续杯开做充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.4}]},{"id":"pearl_3_3","level":3,"status":"重构测试稿","name":"分享茶钱","text":"交单：若买了多杯，额外赚¥3。","spec":{"multi_cash":3},"stat_info":{"multi_cash":{"label":"多杯单收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"multi_cash","label":"多杯单收入","unit":"¥","base":0,"mode":"add","before":0,"after":3}]},{"id":"pearl_3_4","level":3,"status":"重构测试稿","name":"分享好料","text":"一单买多杯时，评价等级提高1级。","spec":{"multi_quality":1},"stat_info":{"multi_quality":{"label":"多杯单评价等级","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"multi_quality","label":"多杯单评价等级","unit":"级","base":0,"mode":"add","before":0,"after":1}]},{"id":"pearl_3_5","level":3,"status":"重构测试稿","name":"连杯轻摇","text":"同一单从第2杯起，每杯开做时加速0.6秒。","spec":{"repeat_haste":0.6},"stat_info":{"repeat_haste":{"label":"后续杯开做加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"repeat_haste","label":"后续杯开做加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.6}]},{"id":"pearl_3_6","level":3,"status":"重构测试稿","name":"分享起泡","text":"一单买多杯时，第一杯开做时充能0.6秒。","spec":{"multi_first_charge":0.6},"stat_info":{"multi_first_charge":{"label":"多杯单首杯充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"multi_first_charge","label":"多杯单首杯充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.6}]},{"id":"pearl_6_1","level":6,"status":"重构测试稿","name":"珍珠丰盛","text":"同一单从第2杯起，每杯再多卖¥2。","spec":{"repeat_price":2},"stat_info":{"repeat_price":{"label":"后续杯加价","unit":"¥","base":1,"mode":"add"}},"changes":[{"key":"repeat_price","label":"后续杯加价","unit":"¥","base":1,"mode":"add","before":1,"after":3}]},{"id":"pearl_6_2","level":6,"status":"重构测试稿","name":"熟手装杯","text":"同一单从第2杯起，每杯开做时充能0.7秒。","spec":{"repeat_charge":0.7},"stat_info":{"repeat_charge":{"label":"后续杯开做充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"repeat_charge","label":"后续杯开做充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.7}]},{"id":"pearl_6_3","level":6,"status":"重构测试稿","name":"分享回礼","text":"交单：若买了多杯，额外赚¥5。","spec":{"multi_cash":5},"stat_info":{"multi_cash":{"label":"多杯单收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"multi_cash","label":"多杯单收入","unit":"¥","base":0,"mode":"add","before":0,"after":5}]},{"id":"pearl_6_4","level":6,"status":"重构测试稿","name":"分享佳料","text":"一单买多杯时，评价等级提高2级。","spec":{"multi_quality":2},"stat_info":{"multi_quality":{"label":"多杯单评价等级","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"multi_quality","label":"多杯单评价等级","unit":"级","base":0,"mode":"add","before":0,"after":2}]},{"id":"pearl_6_5","level":6,"status":"重构测试稿","name":"连杯快摇","text":"同一单从第2杯起，每杯开做时加速1秒。","spec":{"repeat_haste":1},"stat_info":{"repeat_haste":{"label":"后续杯开做加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"repeat_haste","label":"后续杯开做加速","unit":"秒","base":0,"mode":"add","before":0,"after":1}]},{"id":"pearl_6_6","level":6,"status":"重构测试稿","name":"分享快泡","text":"一单买多杯时，第一杯开做时充能1秒。","spec":{"multi_first_charge":1},"stat_info":{"multi_first_charge":{"label":"多杯单首杯充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"multi_first_charge","label":"多杯单首杯充能","unit":"秒","base":0,"mode":"add","before":0,"after":1}]},{"id":"pearl_9_1","level":9,"status":"重构测试稿","name":"珍珠满载","text":"同一单从第2杯起，每杯再多卖¥3。","spec":{"repeat_price":3},"stat_info":{"repeat_price":{"label":"后续杯加价","unit":"¥","base":1,"mode":"add"}},"changes":[{"key":"repeat_price","label":"后续杯加价","unit":"¥","base":1,"mode":"add","before":1,"after":4}]},{"id":"pearl_9_2","level":9,"status":"重构测试稿","name":"巧手装杯","text":"同一单从第2杯起，每杯开做时充能1秒。","spec":{"repeat_charge":1},"stat_info":{"repeat_charge":{"label":"后续杯开做充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"repeat_charge","label":"后续杯开做充能","unit":"秒","base":0,"mode":"add","before":0,"after":1}]},{"id":"pearl_9_3","level":9,"status":"重构测试稿","name":"分享红利","text":"交单：若买了多杯，额外赚¥8。","spec":{"multi_cash":8},"stat_info":{"multi_cash":{"label":"多杯单收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"multi_cash","label":"多杯单收入","unit":"¥","base":0,"mode":"add","before":0,"after":8}]},{"id":"pearl_9_4","level":9,"status":"重构测试稿","name":"分享名料","text":"一单买多杯时，评价等级提高3级。","spec":{"multi_quality":3},"stat_info":{"multi_quality":{"label":"多杯单评价等级","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"multi_quality","label":"多杯单评价等级","unit":"级","base":0,"mode":"add","before":0,"after":3}]},{"id":"pearl_9_5","level":9,"status":"重构测试稿","name":"连杯畅摇","text":"同一单从第2杯起，每杯开做时加速1.5秒。","spec":{"repeat_haste":1.5},"stat_info":{"repeat_haste":{"label":"后续杯开做加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"repeat_haste","label":"后续杯开做加速","unit":"秒","base":0,"mode":"add","before":0,"after":1.5}]},{"id":"pearl_9_6","level":9,"status":"重构测试稿","name":"分享飞泡","text":"一单买多杯时，第一杯开做时充能1.5秒。","spec":{"multi_first_charge":1.5},"stat_info":{"multi_first_charge":{"label":"多杯单首杯充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"multi_first_charge","label":"多杯单首杯充能","unit":"秒","base":0,"mode":"add","before":0,"after":1.5}]}],"line":"奶茶","seconds":4,"name":"分享珍珠","stat_info":{"repeat_price":{"label":"后续杯加价","unit":"¥","base":1,"mode":"add"},"repeat_charge":{"label":"后续杯开做充能","unit":"秒","base":0,"mode":"add"},"multi_cash":{"label":"多杯单收入","unit":"¥","base":0,"mode":"add"},"multi_quality":{"label":"多杯单评价等级","unit":"级","base":0,"mode":"add"},"repeat_haste":{"label":"后续杯开做加速","unit":"秒","base":0,"mode":"add"},"multi_first_charge":{"label":"多杯单首杯充能","unit":"秒","base":0,"mode":"add"}},"purchase_price":26,"ordinary_growth":[11,13,15,16,18,20,21,23,25],"ordinary_attribute":"每杯基础售价（¥）","primary_trigger":"同单后续杯","primary_reward":"加料溢价","curve_status":"测试提案；与关键等级能力分开累计","sale":11,"original_name":"珍珠奶茶","flavor":"“给朋友带的。”两根吸管都在他嘴边。","art_brief":"圆润珍珠奶茶主杯，多珍珠与一个双杯托；同单多杯加料溢价。","art_path":"art/pearl-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["交单","充能","加速"],"basic_topics":["orders","growth","types","customers","rating","addon"]},{"id":"cream","kind":"饮品","base":"带「奶香」偏好的顾客，每杯多卖¥1。","summary":"把浓浓奶香卖给喜欢它的人。","role":"把浓浓奶香卖给喜欢它的人。","example":"顾客头像标有「奶香」时，Lv.1厚乳每杯¥12；没有这个偏好时每杯¥11。评价奖励另算。","weakness":"不喜欢奶香的顾客不会触发基础加价。","partners":["service","enthusiast","cooler"],"upgrades":[{"id":"cream_3_1","level":3,"status":"重构测试稿","name":"醇乳加厚","text":"喜欢奶香的顾客，每杯再多卖¥2。","spec":{"milk_price":2},"stat_info":{"milk_price":{"label":"奶香顾客杯价加成","unit":"¥","base":1,"mode":"add"}},"changes":[{"key":"milk_price","label":"奶香顾客杯价加成","unit":"¥","base":1,"mode":"add","before":1,"after":3}]},{"id":"cream_3_2","level":3,"status":"重构测试稿","name":"奶香细调","text":"评价时，饮品等级提高1级。","spec":{"quality_add":1},"stat_info":{"quality_add":{"label":"评价等级加成","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"quality_add","label":"评价等级加成","unit":"级","base":0,"mode":"add","before":0,"after":1}]},{"id":"cream_3_3","level":3,"status":"重构测试稿","name":"一杯厚爱","text":"只买1杯的订单，多卖¥2。","spec":{"single_price":2},"stat_info":{"single_price":{"label":"单杯单加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"single_price","label":"单杯单加价","unit":"¥","base":0,"mode":"add","before":0,"after":2}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"cream_3_4","level":3,"status":"重构测试稿","name":"完美乳香","text":"交单：若获得「完美」评价，额外赚¥3。","spec":{"perfect_cash":3},"stat_info":{"perfect_cash":{"label":"完美额外收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"perfect_cash","label":"完美额外收入","unit":"¥","base":0,"mode":"add","before":0,"after":3}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"cream_3_5","level":3,"status":"重构测试稿","name":"满意乳礼","text":"交单：若获得「满意」评价，额外赚¥2。","spec":{"satisfied_cash":2},"stat_info":{"satisfied_cash":{"label":"满意额外收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"satisfied_cash","label":"满意额外收入","unit":"¥","base":0,"mode":"add","before":0,"after":2}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"cream_3_6","level":3,"status":"重构测试稿","name":"闲时细调","text":"空闲满3秒后接到的第一单，每杯多卖¥2。","spec":{"idle_order_price":2},"stat_info":{"idle_order_price":{"label":"空闲3秒后首单杯价加成","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"idle_order_price","label":"空闲3秒后首单杯价加成","unit":"¥","base":0,"mode":"add","before":0,"after":2}]},{"id":"cream_6_1","level":6,"status":"重构测试稿","name":"醇乳浓厚","text":"喜欢奶香的顾客，每杯再多卖¥3。","spec":{"milk_price":3},"stat_info":{"milk_price":{"label":"奶香顾客杯价加成","unit":"¥","base":1,"mode":"add"}},"changes":[{"key":"milk_price","label":"奶香顾客杯价加成","unit":"¥","base":1,"mode":"add","before":1,"after":4}]},{"id":"cream_6_2","level":6,"status":"重构测试稿","name":"奶香精调","text":"评价时，饮品等级提高2级。","spec":{"quality_add":2},"stat_info":{"quality_add":{"label":"评价等级加成","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"quality_add","label":"评价等级加成","unit":"级","base":0,"mode":"add","before":0,"after":2}]},{"id":"cream_6_3","level":6,"status":"重构测试稿","name":"一杯珍爱","text":"只买1杯的订单，多卖¥3。","spec":{"single_price":3},"stat_info":{"single_price":{"label":"单杯单加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"single_price","label":"单杯单加价","unit":"¥","base":0,"mode":"add","before":0,"after":3}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"cream_6_4","level":6,"status":"重构测试稿","name":"完美厚香","text":"交单：若获得「完美」评价，额外赚¥5。","spec":{"perfect_cash":5},"stat_info":{"perfect_cash":{"label":"完美额外收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"perfect_cash","label":"完美额外收入","unit":"¥","base":0,"mode":"add","before":0,"after":5}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"cream_6_5","level":6,"status":"重构测试稿","name":"乳香厚礼","text":"交单：若获得「满意」评价，额外赚¥3。","spec":{"satisfied_cash":3},"stat_info":{"satisfied_cash":{"label":"满意额外收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"satisfied_cash","label":"满意额外收入","unit":"¥","base":0,"mode":"add","before":0,"after":3}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"cream_6_6","level":6,"status":"重构测试稿","name":"闲时精调","text":"空闲满3秒后接到的第一单，每杯多卖¥3。","spec":{"idle_order_price":3},"stat_info":{"idle_order_price":{"label":"空闲3秒后首单杯价加成","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"idle_order_price","label":"空闲3秒后首单杯价加成","unit":"¥","base":0,"mode":"add","before":0,"after":3}]},{"id":"cream_9_1","level":9,"status":"重构测试稿","name":"醇乳臻厚","text":"喜欢奶香的顾客，每杯再多卖¥4。","spec":{"milk_price":4},"stat_info":{"milk_price":{"label":"奶香顾客杯价加成","unit":"¥","base":1,"mode":"add"}},"changes":[{"key":"milk_price","label":"奶香顾客杯价加成","unit":"¥","base":1,"mode":"add","before":1,"after":5}]},{"id":"cream_9_2","level":9,"status":"重构测试稿","name":"奶香臻调","text":"评价时，饮品等级提高3级。","spec":{"quality_add":3},"stat_info":{"quality_add":{"label":"评价等级加成","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"quality_add","label":"评价等级加成","unit":"级","base":0,"mode":"add","before":0,"after":3}]},{"id":"cream_9_3","level":9,"status":"重构测试稿","name":"一杯偏爱","text":"只买1杯的订单，多卖¥5。","spec":{"single_price":5},"stat_info":{"single_price":{"label":"单杯单加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"single_price","label":"单杯单加价","unit":"¥","base":0,"mode":"add","before":0,"after":5}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"cream_9_4","level":9,"status":"重构测试稿","name":"完美臻香","text":"交单：若获得「完美」评价，额外赚¥8。","spec":{"perfect_cash":8},"stat_info":{"perfect_cash":{"label":"完美额外收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"perfect_cash","label":"完美额外收入","unit":"¥","base":0,"mode":"add","before":0,"after":8}]},{"id":"cream_9_5","level":9,"status":"重构测试稿","name":"满意臻礼","text":"交单：若获得「满意」评价，额外赚¥5。","spec":{"satisfied_cash":5},"stat_info":{"satisfied_cash":{"label":"满意额外收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"satisfied_cash","label":"满意额外收入","unit":"¥","base":0,"mode":"add","before":0,"after":5}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"cream_9_6","level":9,"status":"重构测试稿","name":"闲时臻调","text":"空闲满3秒后接到的第一单，每杯多卖¥5。","spec":{"idle_order_price":5},"stat_info":{"idle_order_price":{"label":"空闲3秒后首单杯价加成","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"idle_order_price","label":"空闲3秒后首单杯价加成","unit":"¥","base":0,"mode":"add","before":0,"after":5}]}],"line":"奶茶","seconds":4,"name":"醇香厚乳","stat_info":{"milk_price":{"label":"奶香顾客杯价加成","unit":"¥","base":1,"mode":"add"},"quality_add":{"label":"评价等级加成","unit":"级","base":0,"mode":"add"},"single_price":{"label":"单杯单加价","unit":"¥","base":0,"mode":"add"},"perfect_cash":{"label":"完美额外收入","unit":"¥","base":0,"mode":"add"},"satisfied_cash":{"label":"满意额外收入","unit":"¥","base":0,"mode":"add"},"idle_order_price":{"label":"空闲3秒后首单杯价加成","unit":"¥","base":0,"mode":"add"}},"purchase_price":26,"ordinary_growth":[11,13,15,17,19,21,23,25,27],"ordinary_attribute":"每杯基础售价（¥）","primary_trigger":"奶香匹配","primary_reward":"奶香溢价","curve_status":"测试提案；与关键等级能力分开累计","sale":11,"original_name":"厚乳奶茶","flavor":"配方写着“少许奶”，新员工把“少”划掉了。","art_brief":"厚白乳层与柔软奶香卷；轮廓厚实、用料充足，提示高客单与奶香偏好。","art_path":"art/cream-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["交单","空闲"],"basic_topics":["orders","growth","types","customers","rating"]},{"id":"brown","kind":"饮品","base":"每累计出杯3次，下一杯多卖¥3。每天重新计数。","summary":"三杯慢熬，下一杯赚更多。","role":"三杯慢熬，下一杯赚更多。","example":"第1～3杯积累，第4杯得到加价；第7杯、第10杯也会得到加价。","weakness":"销量低时攒不到奖励；当天未用完的积累不保留。","partners":["batch","shaker","student"],"upgrades":[{"id":"brown_3_1","level":3,"status":"重构测试稿","name":"黑糖浓熬","text":"每3杯后的下一杯，加价再增加¥3。","spec":{"syrup_price":3},"stat_info":{"syrup_price":{"label":"每3杯后的杯价加成","unit":"¥","base":3,"mode":"add"}},"changes":[{"key":"syrup_price","label":"每3杯后的杯价加成","unit":"¥","base":3,"mode":"add","before":3,"after":6}]},{"id":"brown_3_2","level":3,"status":"重构测试稿","name":"热糖快泡","text":"每3杯后的下一杯，开做时充能0.5秒。","spec":{"syrup_charge":0.5},"stat_info":{"syrup_charge":{"label":"奖励杯开做充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"syrup_charge","label":"奖励杯开做充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"brown_3_3","level":3,"status":"重构测试稿","name":"浅糖添味","text":"还没轮到3杯奖励的杯，每杯多卖¥1。","spec":{"nonsyrup_price":1},"stat_info":{"nonsyrup_price":{"label":"非奖励杯加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"nonsyrup_price","label":"非奖励杯加价","unit":"¥","base":0,"mode":"add","before":0,"after":1}]},{"id":"brown_3_4","level":3,"status":"重构测试稿","name":"熬糖先手","text":"开张：预先记入1次出杯积累。","spec":{"open_sugar_progress":1},"stat_info":{"open_sugar_progress":{"label":"开张出杯积累","unit":"次","base":0,"mode":"add"}},"changes":[{"key":"open_sugar_progress","label":"开张出杯积累","unit":"次","base":0,"mode":"add","before":0,"after":1}]},{"id":"brown_3_5","level":3,"status":"重构测试稿","name":"热糖轻摇","text":"每3杯后的下一杯，开做时加速0.8秒。","spec":{"syrup_haste":0.8},"stat_info":{"syrup_haste":{"label":"奖励杯开做加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"syrup_haste","label":"奖励杯开做加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"brown_3_6","level":3,"status":"重构测试稿","name":"头锅浓香","text":"每天第一次用到3杯奖励时，那杯再多卖¥3。","spec":{"first_syrup_price":3},"stat_info":{"first_syrup_price":{"label":"首次奖励杯额外加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"first_syrup_price","label":"首次奖励杯额外加价","unit":"¥","base":0,"mode":"add","before":0,"after":3}]},{"id":"brown_6_1","level":6,"status":"重构测试稿","name":"黑糖慢熬","text":"每3杯后的下一杯，加价再增加¥4。","spec":{"syrup_price":4},"stat_info":{"syrup_price":{"label":"每3杯后的杯价加成","unit":"¥","base":3,"mode":"add"}},"changes":[{"key":"syrup_price","label":"每3杯后的杯价加成","unit":"¥","base":3,"mode":"add","before":3,"after":7}]},{"id":"brown_6_2","level":6,"status":"重构测试稿","name":"热糖赶泡","text":"每3杯后的下一杯，开做时充能0.8秒。","spec":{"syrup_charge":0.8},"stat_info":{"syrup_charge":{"label":"奖励杯开做充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"syrup_charge","label":"奖励杯开做充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"brown_6_3","level":6,"status":"重构测试稿","name":"浅糖留味","text":"还没轮到3杯奖励的杯，每杯多卖¥2。","spec":{"nonsyrup_price":2},"stat_info":{"nonsyrup_price":{"label":"非奖励杯加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"nonsyrup_price","label":"非奖励杯加价","unit":"¥","base":0,"mode":"add","before":0,"after":2}]},{"id":"brown_6_4","level":6,"status":"重构测试稿","name":"熬糖抢先","text":"开张：预先记入2次出杯积累。","spec":{"open_sugar_progress":2},"stat_info":{"open_sugar_progress":{"label":"开张出杯积累","unit":"次","base":0,"mode":"add"}},"changes":[{"key":"open_sugar_progress","label":"开张出杯积累","unit":"次","base":0,"mode":"add","before":0,"after":2}]},{"id":"brown_6_5","level":6,"status":"重构测试稿","name":"热糖快摇","text":"每3杯后的下一杯，开做时加速1.2秒。","spec":{"syrup_haste":1.2},"stat_info":{"syrup_haste":{"label":"奖励杯开做加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"syrup_haste","label":"奖励杯开做加速","unit":"秒","base":0,"mode":"add","before":0,"after":1.2}]},{"id":"brown_6_6","level":6,"status":"重构测试稿","name":"头锅特香","text":"每天第一次用到3杯奖励时，那杯再多卖¥5。","spec":{"first_syrup_price":5},"stat_info":{"first_syrup_price":{"label":"首次奖励杯额外加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"first_syrup_price","label":"首次奖励杯额外加价","unit":"¥","base":0,"mode":"add","before":0,"after":5}]},{"id":"brown_9_1","level":9,"status":"重构测试稿","name":"黑糖精熬","text":"每3杯后的下一杯，加价再增加¥6。","spec":{"syrup_price":6},"stat_info":{"syrup_price":{"label":"每3杯后的杯价加成","unit":"¥","base":3,"mode":"add"}},"changes":[{"key":"syrup_price","label":"每3杯后的杯价加成","unit":"¥","base":3,"mode":"add","before":3,"after":9}]},{"id":"brown_9_2","level":9,"status":"重构测试稿","name":"热糖飞泡","text":"每3杯后的下一杯，开做时充能1.2秒。","spec":{"syrup_charge":1.2},"stat_info":{"syrup_charge":{"label":"奖励杯开做充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"syrup_charge","label":"奖励杯开做充能","unit":"秒","base":0,"mode":"add","before":0,"after":1.2}]},{"id":"brown_9_3","level":9,"status":"重构测试稿","name":"浅糖回味","text":"还没轮到3杯奖励的杯，每杯多卖¥3。","spec":{"nonsyrup_price":3},"stat_info":{"nonsyrup_price":{"label":"非奖励杯加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"nonsyrup_price","label":"非奖励杯加价","unit":"¥","base":0,"mode":"add","before":0,"after":3}]},{"id":"brown_9_4","level":9,"status":"重构测试稿","name":"熬糖早成","text":"开张：预先记入3次出杯积累。","spec":{"open_sugar_progress":3},"stat_info":{"open_sugar_progress":{"label":"开张出杯积累","unit":"次","base":0,"mode":"add"}},"changes":[{"key":"open_sugar_progress","label":"开张出杯积累","unit":"次","base":0,"mode":"add","before":0,"after":3}]},{"id":"brown_9_5","level":9,"status":"重构测试稿","name":"热糖长摇","text":"每3杯后的下一杯，开做时加速2秒。","spec":{"syrup_haste":2},"stat_info":{"syrup_haste":{"label":"奖励杯开做加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"syrup_haste","label":"奖励杯开做加速","unit":"秒","base":0,"mode":"add","before":0,"after":2}]},{"id":"brown_9_6","level":9,"status":"重构测试稿","name":"头锅臻香","text":"每天第一次用到3杯奖励时，那杯再多卖¥8。","spec":{"first_syrup_price":8},"stat_info":{"first_syrup_price":{"label":"首次奖励杯额外加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"first_syrup_price","label":"首次奖励杯额外加价","unit":"¥","base":0,"mode":"add","before":0,"after":8}]}],"line":"奶茶","seconds":4,"name":"三熬黑糖","stat_info":{"syrup_price":{"label":"每3杯后的杯价加成","unit":"¥","base":3,"mode":"add"},"syrup_charge":{"label":"奖励杯开做充能","unit":"秒","base":0,"mode":"add"},"nonsyrup_price":{"label":"非奖励杯加价","unit":"¥","base":0,"mode":"add"},"open_sugar_progress":{"label":"开张出杯积累","unit":"次","base":0,"mode":"add"},"syrup_haste":{"label":"奖励杯开做加速","unit":"秒","base":0,"mode":"add"},"first_syrup_price":{"label":"首次奖励杯额外加价","unit":"¥","base":0,"mode":"add"}},"purchase_price":26,"ordinary_growth":[11,12,14,16,18,20,22,24,26],"ordinary_attribute":"每杯基础售价（¥）","primary_trigger":"每完成三杯","primary_reward":"下一杯加价","curve_status":"测试提案；与关键等级能力分开累计","sale":11,"original_name":"黑糖奶茶","flavor":"火候归师傅管，锅底归实习生刷。","art_brief":"明显黑糖挂壁的高杯，三颗方糖与小铜勺；三杯积累，下一杯兑现糖浆。","art_path":"art/brown-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["开张","出杯","充能","加速"],"basic_topics":["orders","growth","types"]},{"id":"grape","kind":"饮品","base":"备料满3份时，每杯多卖¥1。","summary":"果料备满，出杯又快又贵。","role":"果料备满，出杯又快又贵。","example":"开做一杯前有3份备料，这杯就多卖¥1；做完才补到3份，要从下一杯起加价。","weakness":"需要先补足备料；刚开门时较慢。","partners":["prep","linkage","shaker"],"upgrades":[{"id":"grape_3_1","level":3,"status":"重构测试稿","name":"满杯果香","text":"备料满3份时，每杯再多卖¥2。","spec":{"full_prep_price":2},"stat_info":{"full_prep_price":{"label":"满料杯价加成","unit":"¥","base":1,"mode":"add"}},"changes":[{"key":"full_prep_price","label":"满料杯价加成","unit":"¥","base":1,"mode":"add","before":1,"after":3}]},{"id":"grape_3_2","level":3,"status":"重构测试稿","name":"交单快做","text":"交单：这款饮品充能0.4秒。","spec":{"order_charge":0.4},"stat_info":{"order_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_charge","label":"交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.4}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"grape_3_3","level":3,"status":"重构测试稿","name":"果篮先备","text":"开张：自身备料+1。","spec":{"open_prep":1},"stat_info":{"open_prep":{"label":"开张备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"open_prep","label":"开张备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"grape_3_4","level":3,"status":"重构测试稿","name":"满篮快泡","text":"出杯：若备料已满3份，自身充能0.2秒。","spec":{"full_prep_cup_charge":0.2},"stat_info":{"full_prep_cup_charge":{"label":"满料出杯充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"full_prep_cup_charge","label":"满料出杯充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.2}]},{"id":"grape_3_5","level":3,"status":"重构测试稿","name":"细切果料","text":"每份备料额外减少基础制作时间的2%。","spec":{"prep_reduction":0.02},"stat_info":{"prep_reduction":{"label":"每份备料减时","unit":"%","base":0.1,"mode":"add"}},"changes":[{"key":"prep_reduction","label":"每份备料减时","unit":"%","base":0.1,"mode":"add","before":0.1,"after":0.12000000000000001}]},{"id":"grape_3_6","level":3,"status":"重构测试稿","name":"满篮收账","text":"交单：若备料已满3份，额外赚¥2。","spec":{"full_prep_order_cash":2},"stat_info":{"full_prep_order_cash":{"label":"满料交单收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"full_prep_order_cash","label":"满料交单收入","unit":"¥","base":0,"mode":"add","before":0,"after":2}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"grape_6_1","level":6,"status":"重构测试稿","name":"满杯浓香","text":"备料满3份时，每杯再多卖¥3。","spec":{"full_prep_price":3},"stat_info":{"full_prep_price":{"label":"满料杯价加成","unit":"¥","base":1,"mode":"add"}},"changes":[{"key":"full_prep_price","label":"满料杯价加成","unit":"¥","base":1,"mode":"add","before":1,"after":4}]},{"id":"grape_6_2","level":6,"status":"重构测试稿","name":"交单熟做","text":"交单：这款饮品充能0.7秒。","spec":{"order_charge":0.7},"stat_info":{"order_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_charge","label":"交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.7}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"grape_6_3","level":6,"status":"重构测试稿","name":"果篮早备","text":"开张：自身备料+1。","spec":{"open_prep":1},"stat_info":{"open_prep":{"label":"开张备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"open_prep","label":"开张备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"grape_6_4","level":6,"status":"重构测试稿","name":"满篮熟泡","text":"出杯：若备料已满3份，自身充能0.35秒。","spec":{"full_prep_cup_charge":0.35},"stat_info":{"full_prep_cup_charge":{"label":"满料出杯充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"full_prep_cup_charge","label":"满料出杯充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.35}]},{"id":"grape_6_5","level":6,"status":"重构测试稿","name":"巧切果料","text":"每份备料额外减少基础制作时间的3%。","spec":{"prep_reduction":0.03},"stat_info":{"prep_reduction":{"label":"每份备料减时","unit":"%","base":0.1,"mode":"add"}},"changes":[{"key":"prep_reduction","label":"每份备料减时","unit":"%","base":0.1,"mode":"add","before":0.1,"after":0.13}]},{"id":"grape_6_6","level":6,"status":"重构测试稿","name":"满篮盈账","text":"交单：若备料已满3份，额外赚¥3。","spec":{"full_prep_order_cash":3},"stat_info":{"full_prep_order_cash":{"label":"满料交单收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"full_prep_order_cash","label":"满料交单收入","unit":"¥","base":0,"mode":"add","before":0,"after":3}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"grape_9_1","level":9,"status":"重构测试稿","name":"满杯臻香","text":"备料满3份时，每杯再多卖¥5。","spec":{"full_prep_price":5},"stat_info":{"full_prep_price":{"label":"满料杯价加成","unit":"¥","base":1,"mode":"add"}},"changes":[{"key":"full_prep_price","label":"满料杯价加成","unit":"¥","base":1,"mode":"add","before":1,"after":6}]},{"id":"grape_9_2","level":9,"status":"重构测试稿","name":"交单畅做","text":"交单：这款饮品充能1秒。","spec":{"order_charge":1},"stat_info":{"order_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_charge","label":"交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"grape_9_3","level":9,"status":"重构测试稿","name":"果篮齐备","text":"开张：自身备料+1。","spec":{"open_prep":1},"stat_info":{"open_prep":{"label":"开张备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"open_prep","label":"开张备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"grape_9_4","level":9,"status":"重构测试稿","name":"满篮飞泡","text":"出杯：若备料已满3份，自身充能0.5秒。","spec":{"full_prep_cup_charge":0.5},"stat_info":{"full_prep_cup_charge":{"label":"满料出杯充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"full_prep_cup_charge","label":"满料出杯充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"grape_9_5","level":9,"status":"重构测试稿","name":"精切果料","text":"每份备料额外减少基础制作时间的4%。","spec":{"prep_reduction":0.04},"stat_info":{"prep_reduction":{"label":"每份备料减时","unit":"%","base":0.1,"mode":"add"}},"changes":[{"key":"prep_reduction","label":"每份备料减时","unit":"%","base":0.1,"mode":"add","before":0.1,"after":0.14}]},{"id":"grape_9_6","level":9,"status":"重构测试稿","name":"满篮厚账","text":"交单：若备料已满3份，额外赚¥5。","spec":{"full_prep_order_cash":5},"stat_info":{"full_prep_order_cash":{"label":"满料交单收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"full_prep_order_cash","label":"满料交单收入","unit":"¥","base":0,"mode":"add","before":0,"after":5}],"shared_family":"共用触发与直接效果（有意复用）"}],"line":"果茶","seconds":5,"name":"满仓葡萄","stat_info":{"full_prep_price":{"label":"满料杯价加成","unit":"¥","base":1,"mode":"add"},"order_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"},"open_prep":{"label":"开张备料","unit":"份","base":0,"mode":"add"},"full_prep_cup_charge":{"label":"满料出杯充能","unit":"秒","base":0,"mode":"add"},"prep_reduction":{"label":"每份备料减时","unit":"%","base":0.1,"mode":"add"},"full_prep_order_cash":{"label":"满料交单收入","unit":"¥","base":0,"mode":"add"}},"purchase_price":24,"ordinary_growth":[13,14,15,16,17,18,19,21,23],"ordinary_attribute":"每杯基础售价（¥）","primary_trigger":"逐杯备料","primary_reward":"自身持续热机","curve_status":"测试提案；与关键等级能力分开累计","sale":13,"original_name":"葡萄果茶","flavor":"葡萄来面试，带了一整串亲友。","art_brief":"紫葡萄果茶配整齐满料小果盒；满层更快，并兑现售价。","art_path":"art/grape-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["开张","出杯","交单","充能","备料"],"basic_topics":["orders","growth","types"]},{"id":"lemon","kind":"饮品","base":"每杯开做时，若备料满3份，消耗2份，充能1.2秒。","summary":"花备料，换来这一杯的爆发。","role":"花备料，换来这一杯的爆发。","example":"开做任一杯时有3份备料，先花2份充能1.2秒；剩1份计算本杯制作时间，同单后续杯也能触发。","weakness":"消耗备料会暂时损失备料提速。","partners":["prep","cooler","orange"],"upgrades":[{"id":"lemon_3_1","level":3,"status":"重构测试稿","name":"柠檬猛榨","text":"消耗备料的杯，额外充能0.5秒。","spec":{"spend_charge":0.5},"stat_info":{"spend_charge":{"label":"消耗备料单杯充能","unit":"秒","base":1.2,"mode":"add"}},"changes":[{"key":"spend_charge","label":"消耗备料单杯充能","unit":"秒","base":1.2,"mode":"add","before":1.2,"after":1.7}]},{"id":"lemon_3_2","level":3,"status":"重构测试稿","name":"第一口鲜","text":"消耗备料的杯，多卖¥3。","spec":{"spend_cup_price":3},"stat_info":{"spend_cup_price":{"label":"消耗备料单杯加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"spend_cup_price","label":"消耗备料单杯加价","unit":"¥","base":0,"mode":"add","before":0,"after":3}]},{"id":"lemon_3_3","level":3,"status":"重构测试稿","name":"鲜果回篮","text":"交单：若本单消耗过备料，自身备料+1。","spec":{"spend_order_refund":1},"stat_info":{"spend_order_refund":{"label":"消耗备料后交单补料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"spend_order_refund","label":"消耗备料后交单补料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"lemon_3_4","level":3,"status":"重构测试稿","name":"鲜榨先备","text":"开张：自身备料+1。","spec":{"open_prep":1},"stat_info":{"open_prep":{"label":"开张备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"open_prep","label":"开张备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"lemon_3_5","level":3,"status":"重构测试稿","name":"榨后轻摇","text":"消耗备料的杯，额外加速0.8秒。","spec":{"spend_haste":0.8},"stat_info":{"spend_haste":{"label":"消耗备料单杯加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"spend_haste","label":"消耗备料单杯加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"lemon_3_6","level":3,"status":"重构测试稿","name":"鲜榨传力","text":"消耗备料时，其他饮品各充能0.2秒。","spec":{"spend_other_charge":0.2},"stat_info":{"spend_other_charge":{"label":"消耗备料支援充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"spend_other_charge","label":"消耗备料支援充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.2}]},{"id":"lemon_6_1","level":6,"status":"重构测试稿","name":"柠檬强榨","text":"消耗备料的杯，额外充能0.8秒。","spec":{"spend_charge":0.8},"stat_info":{"spend_charge":{"label":"消耗备料单杯充能","unit":"秒","base":1.2,"mode":"add"}},"changes":[{"key":"spend_charge","label":"消耗备料单杯充能","unit":"秒","base":1.2,"mode":"add","before":1.2,"after":2.0}]},{"id":"lemon_6_2","level":6,"status":"重构测试稿","name":"第一口爽","text":"消耗备料的杯，多卖¥5。","spec":{"spend_cup_price":5},"stat_info":{"spend_cup_price":{"label":"消耗备料单杯加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"spend_cup_price","label":"消耗备料单杯加价","unit":"¥","base":0,"mode":"add","before":0,"after":5}]},{"id":"lemon_6_3","level":6,"status":"重构测试稿","name":"鲜果归篮","text":"交单：若本单消耗过备料，自身备料+1。","spec":{"spend_order_refund":1},"stat_info":{"spend_order_refund":{"label":"消耗备料后交单补料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"spend_order_refund","label":"消耗备料后交单补料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"lemon_6_4","level":6,"status":"重构测试稿","name":"鲜榨早备","text":"开张：自身备料+1。","spec":{"open_prep":1},"stat_info":{"open_prep":{"label":"开张备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"open_prep","label":"开张备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"lemon_6_5","level":6,"status":"重构测试稿","name":"榨后快摇","text":"消耗备料的杯，额外加速1.2秒。","spec":{"spend_haste":1.2},"stat_info":{"spend_haste":{"label":"消耗备料单杯加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"spend_haste","label":"消耗备料单杯加速","unit":"秒","base":0,"mode":"add","before":0,"after":1.2}]},{"id":"lemon_6_6","level":6,"status":"重构测试稿","name":"鲜榨接力","text":"消耗备料时，其他饮品各充能0.35秒。","spec":{"spend_other_charge":0.35},"stat_info":{"spend_other_charge":{"label":"消耗备料支援充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"spend_other_charge","label":"消耗备料支援充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.35}]},{"id":"lemon_9_1","level":9,"status":"重构测试稿","name":"柠檬爆榨","text":"消耗备料的杯，额外充能1.2秒。","spec":{"spend_charge":1.2},"stat_info":{"spend_charge":{"label":"消耗备料单杯充能","unit":"秒","base":1.2,"mode":"add"}},"changes":[{"key":"spend_charge","label":"消耗备料单杯充能","unit":"秒","base":1.2,"mode":"add","before":1.2,"after":2.4}]},{"id":"lemon_9_2","level":9,"status":"重构测试稿","name":"第一口亮","text":"消耗备料的杯，多卖¥8。","spec":{"spend_cup_price":8},"stat_info":{"spend_cup_price":{"label":"消耗备料单杯加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"spend_cup_price","label":"消耗备料单杯加价","unit":"¥","base":0,"mode":"add","before":0,"after":8}]},{"id":"lemon_9_3","level":9,"status":"重构测试稿","name":"鲜果满篮","text":"交单：若本单消耗过备料，自身备料+1。","spec":{"spend_order_refund":1},"stat_info":{"spend_order_refund":{"label":"消耗备料后交单补料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"spend_order_refund","label":"消耗备料后交单补料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"lemon_9_4","level":9,"status":"重构测试稿","name":"鲜榨齐备","text":"开张：自身备料+1。","spec":{"open_prep":1},"stat_info":{"open_prep":{"label":"开张备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"open_prep","label":"开张备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"lemon_9_5","level":9,"status":"重构测试稿","name":"榨后长摇","text":"消耗备料的杯，额外加速2秒。","spec":{"spend_haste":2},"stat_info":{"spend_haste":{"label":"消耗备料单杯加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"spend_haste","label":"消耗备料单杯加速","unit":"秒","base":0,"mode":"add","before":0,"after":2}]},{"id":"lemon_9_6","level":9,"status":"重构测试稿","name":"鲜榨合力","text":"消耗备料时，其他饮品各充能0.5秒。","spec":{"spend_other_charge":0.5},"stat_info":{"spend_other_charge":{"label":"消耗备料支援充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"spend_other_charge","label":"消耗备料支援充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]}],"line":"果茶","seconds":5,"name":"爆榨柠檬","stat_info":{"spend_charge":{"label":"消耗备料单杯充能","unit":"秒","base":1.2,"mode":"add"},"spend_cup_price":{"label":"消耗备料单杯加价","unit":"¥","base":0,"mode":"add"},"spend_order_refund":{"label":"消耗备料后交单补料","unit":"份","base":0,"mode":"add"},"open_prep":{"label":"开张备料","unit":"份","base":0,"mode":"add"},"spend_haste":{"label":"消耗备料单杯加速","unit":"秒","base":0,"mode":"add"},"spend_other_charge":{"label":"消耗备料支援充能","unit":"秒","base":0,"mode":"add"}},"purchase_price":24,"ordinary_growth":[13,14,15,16,17,18,19,20,22],"ordinary_attribute":"每杯基础售价（¥）","primary_trigger":"每杯满料","primary_reward":"消耗备料爆发","curve_status":"测试提案；与关键等级能力分开累计","sale":13,"original_name":"柠檬果茶","flavor":"柠檬没说话。榨汁机替它喊了出来。","art_brief":"柠檬半果向杯中爆榨，果汁集中向内；消耗备料换开工爆发。","art_path":"art/lemon-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["开张","交单","充能","加速","备料"],"basic_topics":["orders","growth","types"]},{"id":"orange","kind":"饮品","base":"交单：自身备料+1。","summary":"订单交得勤，果料补得快。","role":"订单交得勤，果料补得快。","example":"做完一张单杯订单，出杯补1份、交单再补1份，一共补2份备料。","weakness":"长订单交单次数少；备料满了后不能继续囤。","partners":["promoter","starter","prep"],"upgrades":[{"id":"orange_3_1","level":3,"status":"重构测试稿","name":"鲜橙轻装","text":"只买1杯的订单，多卖¥2。","spec":{"single_price":2},"stat_info":{"single_price":{"label":"单杯单加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"single_price","label":"单杯单加价","unit":"¥","base":0,"mode":"add","before":0,"after":2}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"orange_3_2","level":3,"status":"重构测试稿","name":"鲜切先备","text":"开张：自身备料+1。","spec":{"open_prep":1},"stat_info":{"open_prep":{"label":"开张备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"open_prep","label":"开张备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"orange_3_3","level":3,"status":"重构测试稿","name":"双料快做","text":"有至少2份备料时，每单第一杯开做充能0.3秒。","spec":{"two_prep_first_charge":0.3},"stat_info":{"two_prep_first_charge":{"label":"双料首杯充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"two_prep_first_charge","label":"双料首杯充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.3}]},{"id":"orange_3_4","level":3,"status":"重构测试稿","name":"橙香熟客","text":"交单：从当天第3单起，额外赚¥2。","spec":{"third_order_cash":2},"stat_info":{"third_order_cash":{"label":"第3单起收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"third_order_cash","label":"第3单起收入","unit":"¥","base":0,"mode":"add","before":0,"after":2}]},{"id":"orange_3_5","level":3,"status":"重构测试稿","name":"鲜切接泡","text":"交单：这款饮品充能0.3秒。","spec":{"order_charge":0.3},"stat_info":{"order_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_charge","label":"交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.3}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"orange_3_6","level":3,"status":"重构测试稿","name":"鲜橙满账","text":"交单：若备料已满3份，额外赚¥2。","spec":{"full_prep_order_cash":2},"stat_info":{"full_prep_order_cash":{"label":"满料交单收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"full_prep_order_cash","label":"满料交单收入","unit":"¥","base":0,"mode":"add","before":0,"after":2}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"orange_6_1","level":6,"status":"重构测试稿","name":"鲜橙特装","text":"只买1杯的订单，多卖¥3。","spec":{"single_price":3},"stat_info":{"single_price":{"label":"单杯单加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"single_price","label":"单杯单加价","unit":"¥","base":0,"mode":"add","before":0,"after":3}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"orange_6_2","level":6,"status":"重构测试稿","name":"鲜切早备","text":"开张：自身备料+1。","spec":{"open_prep":1},"stat_info":{"open_prep":{"label":"开张备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"open_prep","label":"开张备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"orange_6_3","level":6,"status":"重构测试稿","name":"双料熟做","text":"有至少2份备料时，每单第一杯开做充能0.5秒。","spec":{"two_prep_first_charge":0.5},"stat_info":{"two_prep_first_charge":{"label":"双料首杯充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"two_prep_first_charge","label":"双料首杯充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"orange_6_4","level":6,"status":"重构测试稿","name":"橙香常客","text":"交单：从当天第3单起，额外赚¥3。","spec":{"third_order_cash":3},"stat_info":{"third_order_cash":{"label":"第3单起收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"third_order_cash","label":"第3单起收入","unit":"¥","base":0,"mode":"add","before":0,"after":3}]},{"id":"orange_6_5","level":6,"status":"重构测试稿","name":"鲜切快泡","text":"交单：这款饮品充能0.6秒。","spec":{"order_charge":0.6},"stat_info":{"order_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_charge","label":"交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.6}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"orange_6_6","level":6,"status":"重构测试稿","name":"鲜橙盈账","text":"交单：若备料已满3份，额外赚¥3。","spec":{"full_prep_order_cash":3},"stat_info":{"full_prep_order_cash":{"label":"满料交单收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"full_prep_order_cash","label":"满料交单收入","unit":"¥","base":0,"mode":"add","before":0,"after":3}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"orange_9_1","level":9,"status":"重构测试稿","name":"鲜橙招牌","text":"只买1杯的订单，多卖¥5。","spec":{"single_price":5},"stat_info":{"single_price":{"label":"单杯单加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"single_price","label":"单杯单加价","unit":"¥","base":0,"mode":"add","before":0,"after":5}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"orange_9_2","level":9,"status":"重构测试稿","name":"鲜切齐备","text":"开张：自身备料+1。","spec":{"open_prep":1},"stat_info":{"open_prep":{"label":"开张备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"open_prep","label":"开张备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"orange_9_3","level":9,"status":"重构测试稿","name":"双料畅做","text":"有至少2份备料时，每单第一杯开做充能0.8秒。","spec":{"two_prep_first_charge":0.8},"stat_info":{"two_prep_first_charge":{"label":"双料首杯充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"two_prep_first_charge","label":"双料首杯充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"orange_9_4","level":9,"status":"重构测试稿","name":"橙香老客","text":"交单：从当天第3单起，额外赚¥5。","spec":{"third_order_cash":5},"stat_info":{"third_order_cash":{"label":"第3单起收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"third_order_cash","label":"第3单起收入","unit":"¥","base":0,"mode":"add","before":0,"after":5}]},{"id":"orange_9_5","level":9,"status":"重构测试稿","name":"鲜切飞泡","text":"交单：这款饮品充能1秒。","spec":{"order_charge":1},"stat_info":{"order_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_charge","label":"交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"orange_9_6","level":9,"status":"重构测试稿","name":"鲜橙厚账","text":"交单：若备料已满3份，额外赚¥5。","spec":{"full_prep_order_cash":5},"stat_info":{"full_prep_order_cash":{"label":"满料交单收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"full_prep_order_cash","label":"满料交单收入","unit":"¥","base":0,"mode":"add","before":0,"after":5}],"shared_family":"共用触发与直接效果（有意复用）"}],"line":"果茶","seconds":5,"name":"单单鲜橙","stat_info":{"single_price":{"label":"单杯单加价","unit":"¥","base":0,"mode":"add"},"open_prep":{"label":"开张备料","unit":"份","base":0,"mode":"add"},"two_prep_first_charge":{"label":"双料首杯充能","unit":"秒","base":0,"mode":"add"},"third_order_cash":{"label":"第3单起收入","unit":"¥","base":0,"mode":"add"},"order_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"},"full_prep_order_cash":{"label":"满料交单收入","unit":"¥","base":0,"mode":"add"}},"purchase_price":24,"ordinary_growth":[12,13,15,16,17,18,19,21,23],"ordinary_attribute":"每杯基础售价（¥）","primary_trigger":"交单补料","primary_reward":"多单热机","curve_status":"测试提案；与关键等级能力分开累计","sale":12,"original_name":"鲜橙果茶","flavor":"“鲜榨”两个字，橙子每次都亲自到场。","art_brief":"鲜橙杯与切片果篮、交清的小票；订单越多，补料越快。","art_path":"art/orange-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["开张","交单","充能","备料"],"basic_topics":["orders","growth","types"]},{"id":"veteran","kind":"员工","base":"打烊后，已接订单可继续制作1秒。","summary":"打烊后，把手上的单再做一会儿。","role":"打烊后，把手上的单再做一会儿。","example":"倒计时归零后不再接客，已接订单还能继续制作1秒。","weakness":"加班不接新客，也不能保留到明天。","partners":["jasmine","starter","tangerine"],"upgrades":[{"id":"veteran_3_1","level":3,"status":"重构测试稿","name":"早来一会","text":"开张：营业时间增加2秒。","spec":{"normal_time":2},"stat_info":{"normal_time":{"label":"额外营业时间","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"normal_time","label":"额外营业时间","unit":"秒","base":0,"mode":"add","before":0,"after":2}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"veteran_3_2","level":3,"status":"重构测试稿","name":"晚班加把劲","text":"打烊后的制作时间增加1秒。","spec":{"overtime":1},"stat_info":{"overtime":{"label":"打烊后制作时间","unit":"秒","base":1,"mode":"add"}},"changes":[{"key":"overtime","label":"打烊后制作时间","unit":"秒","base":1,"mode":"add","before":1,"after":2}]},{"id":"veteran_3_3","level":3,"status":"重构测试稿","name":"交接留时","text":"提前清场时，将剩余营业时间的65%留到明天。","spec":{"carry_ratio":0.65},"stat_info":{"carry_ratio":{"label":"剩余时间保留比例","unit":"%","base":0.5,"mode":"max"}},"changes":[{"key":"carry_ratio","label":"剩余时间保留比例","unit":"%","base":0.5,"mode":"max","before":0.5,"after":0.65}]},{"id":"veteran_3_4","level":3,"status":"重构测试稿","name":"末班轻摇","text":"营业还剩5秒时，所有饮品加速0.8秒。","spec":{"late_all_haste":0.8},"stat_info":{"late_all_haste":{"label":"末5秒全店加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"late_all_haste","label":"末5秒全店加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"veteran_3_5","level":3,"status":"重构测试稿","name":"加班帮手","text":"打烊时，所有饮品充能0.5秒。","spec":{"overtime_charge":0.5},"stat_info":{"overtime_charge":{"label":"加班开始全店充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"overtime_charge","label":"加班开始全店充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"veteran_3_6","level":3,"status":"重构测试稿","name":"收工茶钱","text":"交单：若正常营业时间已剩5秒以内，额外赚¥1。","spec":{"late_order_cash":1},"stat_info":{"late_order_cash":{"label":"末段交单收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"late_order_cash","label":"末段交单收入","unit":"¥","base":0,"mode":"add","before":0,"after":1}]},{"id":"veteran_6_1","level":6,"status":"重构测试稿","name":"多守一会","text":"开张：营业时间增加3秒。","spec":{"normal_time":3},"stat_info":{"normal_time":{"label":"额外营业时间","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"normal_time","label":"额外营业时间","unit":"秒","base":0,"mode":"add","before":0,"after":3}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"veteran_6_2","level":6,"status":"重构测试稿","name":"晚班多撑会","text":"打烊后的制作时间增加2秒。","spec":{"overtime":2},"stat_info":{"overtime":{"label":"打烊后制作时间","unit":"秒","base":1,"mode":"add"}},"changes":[{"key":"overtime","label":"打烊后制作时间","unit":"秒","base":1,"mode":"add","before":1,"after":3}]},{"id":"veteran_6_3","level":6,"status":"重构测试稿","name":"交接长时","text":"提前清场时，将剩余营业时间的75%留到明天。","spec":{"carry_ratio":0.75},"stat_info":{"carry_ratio":{"label":"剩余时间保留比例","unit":"%","base":0.5,"mode":"max"}},"changes":[{"key":"carry_ratio","label":"剩余时间保留比例","unit":"%","base":0.5,"mode":"max","before":0.5,"after":0.75}]},{"id":"veteran_6_4","level":6,"status":"重构测试稿","name":"末班快摇","text":"营业还剩5秒时，所有饮品加速1.2秒。","spec":{"late_all_haste":1.2},"stat_info":{"late_all_haste":{"label":"末5秒全店加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"late_all_haste","label":"末5秒全店加速","unit":"秒","base":0,"mode":"add","before":0,"after":1.2}]},{"id":"veteran_6_5","level":6,"status":"重构测试稿","name":"加班熟手","text":"打烊时，所有饮品充能0.8秒。","spec":{"overtime_charge":0.8},"stat_info":{"overtime_charge":{"label":"加班开始全店充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"overtime_charge","label":"加班开始全店充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"veteran_6_6","level":6,"status":"重构测试稿","name":"收工赏钱","text":"交单：若正常营业时间已剩5秒以内，额外赚¥2。","spec":{"late_order_cash":2},"stat_info":{"late_order_cash":{"label":"末段交单收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"late_order_cash","label":"末段交单收入","unit":"¥","base":0,"mode":"add","before":0,"after":2}]},{"id":"veteran_9_1","level":9,"status":"重构测试稿","name":"全天值守","text":"开张：营业时间增加4秒。","spec":{"normal_time":4},"stat_info":{"normal_time":{"label":"额外营业时间","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"normal_time","label":"额外营业时间","unit":"秒","base":0,"mode":"add","before":0,"after":4}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"veteran_9_2","level":9,"status":"重构测试稿","name":"晚班守到底","text":"打烊后的制作时间增加3秒。","spec":{"overtime":3},"stat_info":{"overtime":{"label":"打烊后制作时间","unit":"秒","base":1,"mode":"add"}},"changes":[{"key":"overtime","label":"打烊后制作时间","unit":"秒","base":1,"mode":"add","before":1,"after":4}]},{"id":"veteran_9_3","level":9,"status":"重构测试稿","name":"交接余裕","text":"提前清场时，将剩余营业时间的85%留到明天。","spec":{"carry_ratio":0.85},"stat_info":{"carry_ratio":{"label":"剩余时间保留比例","unit":"%","base":0.5,"mode":"max"}},"changes":[{"key":"carry_ratio","label":"剩余时间保留比例","unit":"%","base":0.5,"mode":"max","before":0.5,"after":0.85}]},{"id":"veteran_9_4","level":9,"status":"重构测试稿","name":"末班长摇","text":"营业还剩5秒时，所有饮品加速2秒。","spec":{"late_all_haste":2},"stat_info":{"late_all_haste":{"label":"末5秒全店加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"late_all_haste","label":"末5秒全店加速","unit":"秒","base":0,"mode":"add","before":0,"after":2}]},{"id":"veteran_9_5","level":9,"status":"重构测试稿","name":"加班能手","text":"打烊时，所有饮品充能1.2秒。","spec":{"overtime_charge":1.2},"stat_info":{"overtime_charge":{"label":"加班开始全店充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"overtime_charge","label":"加班开始全店充能","unit":"秒","base":0,"mode":"add","before":0,"after":1.2}]},{"id":"veteran_9_6","level":9,"status":"重构测试稿","name":"收工红利","text":"交单：若正常营业时间已剩5秒以内，额外赚¥3。","spec":{"late_order_cash":3},"stat_info":{"late_order_cash":{"label":"末段交单收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"late_order_cash","label":"末段交单收入","unit":"¥","base":0,"mode":"add","before":0,"after":3}]}],"name":"晚班老手","stat_info":{"normal_time":{"label":"额外营业时间","unit":"秒","base":0,"mode":"add"},"overtime":{"label":"打烊后制作时间","unit":"秒","base":1,"mode":"add"},"carry_ratio":{"label":"剩余时间保留比例","unit":"%","base":0.5,"mode":"max"},"late_all_haste":{"label":"末5秒全店加速","unit":"秒","base":0,"mode":"add"},"overtime_charge":{"label":"加班开始全店充能","unit":"秒","base":0,"mode":"add"},"late_order_cash":{"label":"末段交单收入","unit":"¥","base":0,"mode":"add"}},"purchase_price":34,"ordinary_growth":[1.7,1.9,2.1,2.3,2.5,2.7,2.9,3.1,3.3],"ordinary_attribute":"营业时间贡献（秒）","primary_trigger":"正常时间与打烊","primary_reward":"时间管理","curve_status":"测试提案；与关键等级能力分开累计","original_name":"老练店员","flavor":"她没看钟。钟先看了看她。","art_brief":"沉稳中年女性、卷袖围裙、钟表排班簿与最后一杯；自带加班、管理余时。","art_path":"art/veteran-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["开张","交单","充能","加速"],"basic_topics":["orders","growth","time"]},{"id":"student","kind":"员工","base":"给学生做饮品时，每杯开做时充能0.5秒。","summary":"熟悉同学的订单，做起来更顺手。","role":"熟悉同学的订单，做起来更顺手。","example":"学生买2杯，两杯开做时各充能0.5秒；其他顾客不触发。","weakness":"没有学生时，只提供普通成长的营业时间。","partners":["pearl","batch","promoter"],"upgrades":[{"id":"student_3_1","level":3,"status":"重构测试稿","name":"课间快做","text":"给学生制作的杯，开做时额外充能0.2秒。","spec":{"student_charge":0.2},"stat_info":{"student_charge":{"label":"学生每杯充能","unit":"秒","base":0.5,"mode":"add"}},"changes":[{"key":"student_charge","label":"学生每杯充能","unit":"秒","base":0.5,"mode":"add","before":0.5,"after":0.7}]},{"id":"student_3_2","level":3,"status":"重构测试稿","name":"熟悉口味","text":"学生评价时，饮品等级提高1级。","spec":{"student_quality":1},"stat_info":{"student_quality":{"label":"学生评价等级","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"student_quality","label":"学生评价等级","unit":"级","base":0,"mode":"add","before":0,"after":1}]},{"id":"student_3_3","level":3,"status":"重构测试稿","name":"同学推荐","text":"学生交单且评价非普通时，40%概率带来1位学生；每天最多2位。","spec":{"student_refer":0.4,"student_refer_cap":2},"stat_info":{"student_refer":{"label":"学生带客概率","unit":"%","base":0,"mode":"max"},"student_refer_cap":{"label":"每日学生带客上限","unit":"位","base":0,"mode":"max"}},"changes":[{"key":"student_refer","label":"学生带客概率","unit":"%","base":0,"mode":"max","before":0,"after":0.4},{"key":"student_refer_cap","label":"每日学生带客上限","unit":"位","base":0,"mode":"max","before":0,"after":2}]},{"id":"student_3_4","level":3,"status":"重构测试稿","name":"同桌分享","text":"学生下单时，25%概率加买1杯；每单最多加买1杯。","spec":{"student_addon":0.25},"stat_info":{"student_addon":{"label":"学生加购概率","unit":"%","base":0,"mode":"max"}},"changes":[{"key":"student_addon","label":"学生加购概率","unit":"%","base":0,"mode":"max","before":0,"after":0.25}]},{"id":"student_3_5","level":3,"status":"重构测试稿","name":"学生赏钱","text":"学生交单：若获得「完美」评价，额外赚¥3。","spec":{"student_perfect_cash":3},"stat_info":{"student_perfect_cash":{"label":"学生完美收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"student_perfect_cash","label":"学生完美收入","unit":"¥","base":0,"mode":"add","before":0,"after":3}]},{"id":"student_3_6","level":3,"status":"重构测试稿","name":"同学快摇","text":"学生交单：该饮品加速0.6秒。","spec":{"event_student_order_self_haste":0.6},"stat_info":{"event_student_order_self_haste":{"label":"学生交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_student_order_self_haste","label":"学生交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.6}]},{"id":"student_6_1","level":6,"status":"重构测试稿","name":"课间熟做","text":"给学生制作的杯，开做时额外充能0.3秒。","spec":{"student_charge":0.3},"stat_info":{"student_charge":{"label":"学生每杯充能","unit":"秒","base":0.5,"mode":"add"}},"changes":[{"key":"student_charge","label":"学生每杯充能","unit":"秒","base":0.5,"mode":"add","before":0.5,"after":0.8}]},{"id":"student_6_2","level":6,"status":"重构测试稿","name":"熟悉同学","text":"学生评价时，饮品等级提高2级。","spec":{"student_quality":2},"stat_info":{"student_quality":{"label":"学生评价等级","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"student_quality","label":"学生评价等级","unit":"级","base":0,"mode":"add","before":0,"after":2}]},{"id":"student_6_3","level":6,"status":"重构测试稿","name":"班级推荐","text":"学生交单且评价非普通时，60%概率带来1位学生；每天最多3位。","spec":{"student_refer":0.6,"student_refer_cap":3},"stat_info":{"student_refer":{"label":"学生带客概率","unit":"%","base":0,"mode":"max"},"student_refer_cap":{"label":"每日学生带客上限","unit":"位","base":0,"mode":"max"}},"changes":[{"key":"student_refer","label":"学生带客概率","unit":"%","base":0,"mode":"max","before":0,"after":0.6},{"key":"student_refer_cap","label":"每日学生带客上限","unit":"位","base":0,"mode":"max","before":0,"after":3}]},{"id":"student_6_4","level":6,"status":"重构测试稿","name":"同组分享","text":"学生下单时，40%概率加买1杯；每单最多加买1杯。","spec":{"student_addon":0.4},"stat_info":{"student_addon":{"label":"学生加购概率","unit":"%","base":0,"mode":"max"}},"changes":[{"key":"student_addon","label":"学生加购概率","unit":"%","base":0,"mode":"max","before":0,"after":0.4}]},{"id":"student_6_5","level":6,"status":"重构测试稿","name":"学生回礼","text":"学生交单：若获得「完美」评价，额外赚¥5。","spec":{"student_perfect_cash":5},"stat_info":{"student_perfect_cash":{"label":"学生完美收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"student_perfect_cash","label":"学生完美收入","unit":"¥","base":0,"mode":"add","before":0,"after":5}]},{"id":"student_6_6","level":6,"status":"重构测试稿","name":"同学畅摇","text":"学生交单：该饮品加速1秒。","spec":{"event_student_order_self_haste":1},"stat_info":{"event_student_order_self_haste":{"label":"学生交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_student_order_self_haste","label":"学生交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":1}]},{"id":"student_9_1","level":9,"status":"重构测试稿","name":"课间畅做","text":"给学生制作的杯，开做时额外充能0.5秒。","spec":{"student_charge":0.5},"stat_info":{"student_charge":{"label":"学生每杯充能","unit":"秒","base":0.5,"mode":"add"}},"changes":[{"key":"student_charge","label":"学生每杯充能","unit":"秒","base":0.5,"mode":"add","before":0.5,"after":1.0}]},{"id":"student_9_2","level":9,"status":"重构测试稿","name":"熟悉全班","text":"学生评价时，饮品等级提高3级。","spec":{"student_quality":3},"stat_info":{"student_quality":{"label":"学生评价等级","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"student_quality","label":"学生评价等级","unit":"级","base":0,"mode":"add","before":0,"after":3}]},{"id":"student_9_3","level":9,"status":"重构测试稿","name":"全班推荐","text":"学生交单且评价非普通时，80%概率带来1位学生；每天最多4位。","spec":{"student_refer":0.8,"student_refer_cap":4},"stat_info":{"student_refer":{"label":"学生带客概率","unit":"%","base":0,"mode":"max"},"student_refer_cap":{"label":"每日学生带客上限","unit":"位","base":0,"mode":"max"}},"changes":[{"key":"student_refer","label":"学生带客概率","unit":"%","base":0,"mode":"max","before":0,"after":0.8},{"key":"student_refer_cap","label":"每日学生带客上限","unit":"位","base":0,"mode":"max","before":0,"after":4}]},{"id":"student_9_4","level":9,"status":"重构测试稿","name":"同班分享","text":"学生下单时，60%概率加买1杯；每单最多加买1杯。","spec":{"student_addon":0.6},"stat_info":{"student_addon":{"label":"学生加购概率","unit":"%","base":0,"mode":"max"}},"changes":[{"key":"student_addon","label":"学生加购概率","unit":"%","base":0,"mode":"max","before":0,"after":0.6}]},{"id":"student_9_5","level":9,"status":"重构测试稿","name":"学生厚礼","text":"学生交单：若获得「完美」评价，额外赚¥8。","spec":{"student_perfect_cash":8},"stat_info":{"student_perfect_cash":{"label":"学生完美收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"student_perfect_cash","label":"学生完美收入","unit":"¥","base":0,"mode":"add","before":0,"after":8}]},{"id":"student_9_6","level":9,"status":"重构测试稿","name":"同学长摇","text":"学生交单：该饮品加速1.5秒。","spec":{"event_student_order_self_haste":1.5},"stat_info":{"event_student_order_self_haste":{"label":"学生交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_student_order_self_haste","label":"学生交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":1.5}]}],"name":"学生兼职","stat_info":{"student_charge":{"label":"学生每杯充能","unit":"秒","base":0.5,"mode":"add"},"student_quality":{"label":"学生评价等级","unit":"级","base":0,"mode":"add"},"student_refer":{"label":"学生带客概率","unit":"%","base":0,"mode":"max"},"student_refer_cap":{"label":"每日学生带客上限","unit":"位","base":0,"mode":"max"},"student_addon":{"label":"学生加购概率","unit":"%","base":0,"mode":"max"},"student_perfect_cash":{"label":"学生完美收入","unit":"¥","base":0,"mode":"add"},"event_student_order_self_haste":{"label":"学生交单加速","unit":"秒","base":0,"mode":"add"}},"purchase_price":34,"ordinary_growth":[2.3,2.4,2.5,3.0,3.5,3.8,4.1,4.4,4.7],"ordinary_attribute":"营业时间贡献（秒）","primary_trigger":"学生订单","primary_reward":"特定客群处理","curve_status":"测试提案；与关键等级能力分开累计","original_name":"学生兼职","flavor":"考试重点背不住，谁要去冰倒是记得。","art_brief":"成年大学生短发书包、运动外套与夹着的课本；熟悉学生客群。","art_path":"art/student-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["交单","充能","加速"],"basic_topics":["orders","growth","customers","rating","addon"]},{"id":"mixer","kind":"员工","base":"每累计出杯3次，所有饮品加速0.6秒。","summary":"全店每做完三杯，一起加快节奏。","role":"全店每做完三杯，一起加快节奏。","example":"茉莉、珍珠、葡萄各做好1杯，累计3杯，所有正在制作的饮品加速0.6秒；空闲饮品不储存加速。","weakness":"杯数少时难以触发；触发时空闲的饮品得不到加速。","partners":["shaker","batch","linkage"],"upgrades":[{"id":"mixer_3_1","level":3,"status":"重构测试稿","name":"三杯合摇","text":"每累计出杯3次的加速，额外延长0.3秒。","spec":{"rhythm_haste":0.3},"stat_info":{"rhythm_haste":{"label":"每3杯全店加速","unit":"秒","base":0.6,"mode":"add"}},"changes":[{"key":"rhythm_haste","label":"每3杯全店加速","unit":"秒","base":0.6,"mode":"add","before":0.6,"after":0.8999999999999999}]},{"id":"mixer_3_2","level":3,"status":"重构测试稿","name":"三杯快调","text":"每累计出杯3次，所有饮品再充能0.1秒。","spec":{"rhythm_charge":0.1},"stat_info":{"rhythm_charge":{"label":"每3杯全店充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"rhythm_charge","label":"每3杯全店充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.1}]},{"id":"mixer_3_3","level":3,"status":"重构测试稿","name":"开班调试","text":"开张：营业时间增加2秒。","spec":{"normal_time":2},"stat_info":{"normal_time":{"label":"额外营业时间","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"normal_time","label":"额外营业时间","unit":"秒","base":0,"mode":"add","before":0,"after":2}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"mixer_3_4","level":3,"status":"重构测试稿","name":"清茶顺泡","text":"每累计出杯3次，所有纯茶额外充能0.2秒。","spec":{"rhythm_tea_charge":0.2},"stat_info":{"rhythm_tea_charge":{"label":"每3杯纯茶额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"rhythm_tea_charge","label":"每3杯纯茶额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.2}]},{"id":"mixer_3_5","level":3,"status":"重构测试稿","name":"奶茶合拍","text":"每累计出杯3次，所有奶茶额外加速0.3秒。","spec":{"rhythm_milk_haste":0.3},"stat_info":{"rhythm_milk_haste":{"label":"每3杯奶茶额外加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"rhythm_milk_haste","label":"每3杯奶茶额外加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.3}]},{"id":"mixer_3_6","level":3,"status":"重构测试稿","name":"果盘接力","text":"每累计出杯3次，所有果茶各获得1份备料。","spec":{"rhythm_fruit_prep":1},"stat_info":{"rhythm_fruit_prep":{"label":"每3杯果茶备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"rhythm_fruit_prep","label":"每3杯果茶备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"mixer_6_1","level":6,"status":"重构测试稿","name":"三杯同摇","text":"每累计出杯3次的加速，额外延长0.5秒。","spec":{"rhythm_haste":0.5},"stat_info":{"rhythm_haste":{"label":"每3杯全店加速","unit":"秒","base":0.6,"mode":"add"}},"changes":[{"key":"rhythm_haste","label":"每3杯全店加速","unit":"秒","base":0.6,"mode":"add","before":0.6,"after":1.1}]},{"id":"mixer_6_2","level":6,"status":"重构测试稿","name":"三杯精调","text":"每累计出杯3次，所有饮品再充能0.2秒。","spec":{"rhythm_charge":0.2},"stat_info":{"rhythm_charge":{"label":"每3杯全店充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"rhythm_charge","label":"每3杯全店充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.2}]},{"id":"mixer_6_3","level":6,"status":"重构测试稿","name":"开班熟调","text":"开张：营业时间增加3秒。","spec":{"normal_time":3},"stat_info":{"normal_time":{"label":"额外营业时间","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"normal_time","label":"额外营业时间","unit":"秒","base":0,"mode":"add","before":0,"after":3}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"mixer_6_4","level":6,"status":"重构测试稿","name":"清茶快泡","text":"每累计出杯3次，所有纯茶额外充能0.35秒。","spec":{"rhythm_tea_charge":0.35},"stat_info":{"rhythm_tea_charge":{"label":"每3杯纯茶额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"rhythm_tea_charge","label":"每3杯纯茶额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.35}]},{"id":"mixer_6_5","level":6,"status":"重构测试稿","name":"奶茶同拍","text":"每累计出杯3次，所有奶茶额外加速0.5秒。","spec":{"rhythm_milk_haste":0.5},"stat_info":{"rhythm_milk_haste":{"label":"每3杯奶茶额外加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"rhythm_milk_haste","label":"每3杯奶茶额外加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"mixer_6_6","level":6,"status":"重构测试稿","name":"果盘互补","text":"每累计出杯3次，所有果茶各获得1份备料。","spec":{"rhythm_fruit_prep":1},"stat_info":{"rhythm_fruit_prep":{"label":"每3杯果茶备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"rhythm_fruit_prep","label":"每3杯果茶备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"mixer_9_1","level":9,"status":"重构测试稿","name":"三杯齐摇","text":"每累计出杯3次的加速，额外延长0.8秒。","spec":{"rhythm_haste":0.8},"stat_info":{"rhythm_haste":{"label":"每3杯全店加速","unit":"秒","base":0.6,"mode":"add"}},"changes":[{"key":"rhythm_haste","label":"每3杯全店加速","unit":"秒","base":0.6,"mode":"add","before":0.6,"after":1.4}]},{"id":"mixer_9_2","level":9,"status":"重构测试稿","name":"三杯巧调","text":"每累计出杯3次，所有饮品再充能0.35秒。","spec":{"rhythm_charge":0.35},"stat_info":{"rhythm_charge":{"label":"每3杯全店充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"rhythm_charge","label":"每3杯全店充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.35}]},{"id":"mixer_9_3","level":9,"status":"重构测试稿","name":"开班精调","text":"开张：营业时间增加4秒。","spec":{"normal_time":4},"stat_info":{"normal_time":{"label":"额外营业时间","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"normal_time","label":"额外营业时间","unit":"秒","base":0,"mode":"add","before":0,"after":4}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"mixer_9_4","level":9,"status":"重构测试稿","name":"清茶飞泡","text":"每累计出杯3次，所有纯茶额外充能0.5秒。","spec":{"rhythm_tea_charge":0.5},"stat_info":{"rhythm_tea_charge":{"label":"每3杯纯茶额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"rhythm_tea_charge","label":"每3杯纯茶额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"mixer_9_5","level":9,"status":"重构测试稿","name":"奶茶齐拍","text":"每累计出杯3次，所有奶茶额外加速0.8秒。","spec":{"rhythm_milk_haste":0.8},"stat_info":{"rhythm_milk_haste":{"label":"每3杯奶茶额外加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"rhythm_milk_haste","label":"每3杯奶茶额外加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"mixer_9_6","level":9,"status":"重构测试稿","name":"果盘满备","text":"每累计出杯3次，所有果茶各获得1份备料。","spec":{"rhythm_fruit_prep":1},"stat_info":{"rhythm_fruit_prep":{"label":"每3杯果茶备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"rhythm_fruit_prep","label":"每3杯果茶备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"}],"name":"调饮能手","stat_info":{"rhythm_haste":{"label":"每3杯全店加速","unit":"秒","base":0.6,"mode":"add"},"rhythm_charge":{"label":"每3杯全店充能","unit":"秒","base":0,"mode":"add"},"normal_time":{"label":"额外营业时间","unit":"秒","base":0,"mode":"add"},"rhythm_tea_charge":{"label":"每3杯纯茶额外充能","unit":"秒","base":0,"mode":"add"},"rhythm_milk_haste":{"label":"每3杯奶茶额外加速","unit":"秒","base":0,"mode":"add"},"rhythm_fruit_prep":{"label":"每3杯果茶备料","unit":"份","base":0,"mode":"add"}},"purchase_price":34,"ordinary_growth":[1.6,1.7,1.8,1.9,2.0,2.1,2.2,2.3,2.4],"ordinary_attribute":"营业时间贡献（秒）","primary_trigger":"全店每3杯","primary_reward":"全店加速","curve_status":"测试提案；与关键等级能力分开累计","original_name":"调饮能手","flavor":"“一、二、三——”隔壁以为我们在练合唱。","art_brief":"卷发调饮师、量匙与节拍拨盘；用三杯计数带动全店制作节奏。","art_path":"art/mixer-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["开张","出杯","充能","加速","备料"],"basic_topics":["orders","growth","types"]},{"id":"prep","kind":"员工","base":"开张：所有果茶各获得1份备料。","summary":"让果茶带着备料开门。","role":"让果茶带着备料开门。","example":"上阵葡萄和柠檬，它们各带1份备料开门；纯茶和奶茶不获得备料。","weakness":"没有果茶时，基础能力没有收益。","partners":["grape","lemon","orange"],"upgrades":[{"id":"prep_3_1","level":3,"status":"重构测试稿","name":"多备一份","text":"开张：所有果茶各额外获得1份备料。","spec":{"fruit_open_prep":1},"stat_info":{"fruit_open_prep":{"label":"果茶开张备料","unit":"份","base":1,"mode":"add"}},"changes":[{"key":"fruit_open_prep","label":"果茶开张备料","unit":"份","base":1,"mode":"add","before":1,"after":2}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"prep_3_2","level":3,"status":"重构测试稿","name":"单单补果","text":"果茶交单：该果茶备料+1。","spec":{"event_fruit_order_self_prep":1},"stat_info":{"event_fruit_order_self_prep":{"label":"果茶交单补料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"event_fruit_order_self_prep","label":"果茶交单补料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"prep_3_3","level":3,"status":"重构测试稿","name":"满篮助力","text":"每款果茶首次用满料做完一杯时，其他饮品充能0.3秒。","spec":{"first_full_other_charge":0.3},"stat_info":{"first_full_other_charge":{"label":"每果茶首个满料杯支援","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"first_full_other_charge","label":"每果茶首个满料杯支援","unit":"秒","base":0,"mode":"add","before":0,"after":0.3}]},{"id":"prep_3_4","level":3,"status":"重构测试稿","name":"鲜果轻摇","text":"果茶交单：其他饮品加速0.4秒。","spec":{"event_fruit_order_other_haste":0.4},"stat_info":{"event_fruit_order_other_haste":{"label":"果茶交单支援加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_fruit_order_other_haste","label":"果茶交单支援加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.4}]},{"id":"prep_3_5","level":3,"status":"重构测试稿","name":"备妥早开","text":"开张：营业时间增加2秒。","spec":{"normal_time":2},"stat_info":{"normal_time":{"label":"额外营业时间","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"normal_time","label":"额外营业时间","unit":"秒","base":0,"mode":"add","before":0,"after":2}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"prep_3_6","level":3,"status":"重构测试稿","name":"果篮互助","text":"出杯：其他果茶各获得1份备料。","spec":{"event_cup_other_fruit_prep":1},"stat_info":{"event_cup_other_fruit_prep":{"label":"出杯支援其他果茶备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"event_cup_other_fruit_prep","label":"出杯支援其他果茶备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"prep_6_1","level":6,"status":"重构测试稿","name":"备果更早","text":"开张：所有果茶各额外获得1份备料。","spec":{"fruit_open_prep":1},"stat_info":{"fruit_open_prep":{"label":"果茶开张备料","unit":"份","base":1,"mode":"add"}},"changes":[{"key":"fruit_open_prep","label":"果茶开张备料","unit":"份","base":1,"mode":"add","before":1,"after":2}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"prep_6_2","level":6,"status":"重构测试稿","name":"交单补篮","text":"果茶交单：该果茶备料+1。","spec":{"event_fruit_order_self_prep":1},"stat_info":{"event_fruit_order_self_prep":{"label":"果茶交单补料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"event_fruit_order_self_prep","label":"果茶交单补料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"prep_6_3","level":6,"status":"重构测试稿","name":"满篮接力","text":"每款果茶首次用满料做完一杯时，其他饮品充能0.5秒。","spec":{"first_full_other_charge":0.5},"stat_info":{"first_full_other_charge":{"label":"每果茶首个满料杯支援","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"first_full_other_charge","label":"每果茶首个满料杯支援","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"prep_6_4","level":6,"status":"重构测试稿","name":"鲜果快摇","text":"果茶交单：其他饮品加速0.7秒。","spec":{"event_fruit_order_other_haste":0.7},"stat_info":{"event_fruit_order_other_haste":{"label":"果茶交单支援加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_fruit_order_other_haste","label":"果茶交单支援加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.7}]},{"id":"prep_6_5","level":6,"status":"重构测试稿","name":"备妥长开","text":"开张：营业时间增加3秒。","spec":{"normal_time":3},"stat_info":{"normal_time":{"label":"额外营业时间","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"normal_time","label":"额外营业时间","unit":"秒","base":0,"mode":"add","before":0,"after":3}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"prep_6_6","level":6,"status":"重构测试稿","name":"果篮互补","text":"出杯：其他果茶各获得1份备料。","spec":{"event_cup_other_fruit_prep":1},"stat_info":{"event_cup_other_fruit_prep":{"label":"出杯支援其他果茶备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"event_cup_other_fruit_prep","label":"出杯支援其他果茶备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"prep_9_1","level":9,"status":"重构测试稿","name":"备果更齐","text":"开张：所有果茶各额外获得1份备料。","spec":{"fruit_open_prep":1},"stat_info":{"fruit_open_prep":{"label":"果茶开张备料","unit":"份","base":1,"mode":"add"}},"changes":[{"key":"fruit_open_prep","label":"果茶开张备料","unit":"份","base":1,"mode":"add","before":1,"after":2}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"prep_9_2","level":9,"status":"重构测试稿","name":"交单满篮","text":"果茶交单：该果茶备料+1。","spec":{"event_fruit_order_self_prep":1},"stat_info":{"event_fruit_order_self_prep":{"label":"果茶交单补料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"event_fruit_order_self_prep","label":"果茶交单补料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"prep_9_3","level":9,"status":"重构测试稿","name":"满篮合力","text":"每款果茶首次用满料做完一杯时，其他饮品充能0.8秒。","spec":{"first_full_other_charge":0.8},"stat_info":{"first_full_other_charge":{"label":"每果茶首个满料杯支援","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"first_full_other_charge","label":"每果茶首个满料杯支援","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"prep_9_4","level":9,"status":"重构测试稿","name":"鲜果长摇","text":"果茶交单：其他饮品加速1秒。","spec":{"event_fruit_order_other_haste":1},"stat_info":{"event_fruit_order_other_haste":{"label":"果茶交单支援加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_fruit_order_other_haste","label":"果茶交单支援加速","unit":"秒","base":0,"mode":"add","before":0,"after":1}]},{"id":"prep_9_5","level":9,"status":"重构测试稿","name":"备妥畅开","text":"开张：营业时间增加4秒。","spec":{"normal_time":4},"stat_info":{"normal_time":{"label":"额外营业时间","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"normal_time","label":"额外营业时间","unit":"秒","base":0,"mode":"add","before":0,"after":4}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"prep_9_6","level":9,"status":"重构测试稿","name":"果篮互通","text":"出杯：其他果茶各获得1份备料。","spec":{"event_cup_other_fruit_prep":1},"stat_info":{"event_cup_other_fruit_prep":{"label":"出杯支援其他果茶备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"event_cup_other_fruit_prep","label":"出杯支援其他果茶备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"}],"name":"果料管家","stat_info":{"fruit_open_prep":{"label":"果茶开张备料","unit":"份","base":1,"mode":"add"},"event_fruit_order_self_prep":{"label":"果茶交单补料","unit":"份","base":0,"mode":"add"},"first_full_other_charge":{"label":"每果茶首个满料杯支援","unit":"秒","base":0,"mode":"add"},"event_fruit_order_other_haste":{"label":"果茶交单支援加速","unit":"秒","base":0,"mode":"add"},"normal_time":{"label":"额外营业时间","unit":"秒","base":0,"mode":"add"},"event_cup_other_fruit_prep":{"label":"出杯支援其他果茶备料","unit":"份","base":0,"mode":"add"}},"purchase_price":34,"ordinary_growth":[2.2,2.6,3.0,3.4,3.8,4.2,4.6,5.0,5.4],"ordinary_attribute":"营业时间贡献（秒）","primary_trigger":"开张与果茶制作","primary_reward":"果茶供料","curve_status":"测试提案；与关键等级能力分开累计","original_name":"备料能手","flavor":"她的果盘有编号，店长的文件夹没有。","art_brief":"壮实女性头巾、分格果篮，葡萄柠檬鲜橙三种果料；供料而非提高层数上限。","art_path":"art/prep-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["开张","出杯","交单","充能","加速","备料"],"basic_topics":["orders","growth","types"]},{"id":"enthusiast","kind":"员工","base":"交单：该饮品加速0.8秒。","summary":"送走这一单，顺手帮下一单。","role":"送走这一单，顺手帮下一单。","example":"茉莉交单时，若还有订单排队，茉莉加速0.8秒；不影响其他饮品，也不留到未来订单。","weakness":"零散订单容易中断，进入空闲就清除加速。","partners":["jasmine","orange","shaker"],"upgrades":[{"id":"enthusiast_3_1","level":3,"status":"重构测试稿","name":"招呼利落","text":"交单加速额外延长0.3秒。","spec":{"event_order_self_haste":0.3},"stat_info":{"event_order_self_haste":{"label":"交单加速","unit":"秒","base":0.8,"mode":"add"}},"changes":[{"key":"event_order_self_haste","label":"交单加速","unit":"秒","base":0.8,"mode":"add","before":0.8,"after":1.1}]},{"id":"enthusiast_3_2","level":3,"status":"重构测试稿","name":"顺手帮泡","text":"交单：该饮品充能0.15秒。","spec":{"event_order_self_charge":0.15},"stat_info":{"event_order_self_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_order_self_charge","label":"交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.15}]},{"id":"enthusiast_3_3","level":3,"status":"重构测试稿","name":"热心回礼","text":"交单：额外收¥1小费。","spec":{"all_order_tip":1},"stat_info":{"all_order_tip":{"label":"每单额外小费","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"all_order_tip","label":"每单额外小费","unit":"¥","base":0,"mode":"add","before":0,"after":1}]},{"id":"enthusiast_3_4","level":3,"status":"重构测试稿","name":"迎客早到","text":"开张：营业时间增加2秒。","spec":{"normal_time":2},"stat_info":{"normal_time":{"label":"额外营业时间","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"normal_time","label":"额外营业时间","unit":"秒","base":0,"mode":"add","before":0,"after":2}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"enthusiast_3_5","level":3,"status":"重构测试稿","name":"顺手递杯","text":"交单：其他饮品各充能0.1秒。","spec":{"event_order_other_charge":0.1},"stat_info":{"event_order_other_charge":{"label":"交单支援充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_order_other_charge","label":"交单支援充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.1}]},{"id":"enthusiast_3_6","level":3,"status":"重构测试稿","name":"小单轻送","text":"交单：若只买1杯，该饮品再加速0.3秒。","spec":{"event_single_order_self_haste":0.3},"stat_info":{"event_single_order_self_haste":{"label":"单杯单额外交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_single_order_self_haste","label":"单杯单额外交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.3}]},{"id":"enthusiast_6_1","level":6,"status":"重构测试稿","name":"招呼麻利","text":"交单加速额外延长0.5秒。","spec":{"event_order_self_haste":0.5},"stat_info":{"event_order_self_haste":{"label":"交单加速","unit":"秒","base":0.8,"mode":"add"}},"changes":[{"key":"event_order_self_haste","label":"交单加速","unit":"秒","base":0.8,"mode":"add","before":0.8,"after":1.3}]},{"id":"enthusiast_6_2","level":6,"status":"重构测试稿","name":"顺手快泡","text":"交单：该饮品充能0.25秒。","spec":{"event_order_self_charge":0.25},"stat_info":{"event_order_self_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_order_self_charge","label":"交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.25}]},{"id":"enthusiast_6_3","level":6,"status":"重构测试稿","name":"热心厚礼","text":"交单：额外收¥2小费。","spec":{"all_order_tip":2},"stat_info":{"all_order_tip":{"label":"每单额外小费","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"all_order_tip","label":"每单额外小费","unit":"¥","base":0,"mode":"add","before":0,"after":2}]},{"id":"enthusiast_6_4","level":6,"status":"重构测试稿","name":"迎客值守","text":"开张：营业时间增加3秒。","spec":{"normal_time":3},"stat_info":{"normal_time":{"label":"额外营业时间","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"normal_time","label":"额外营业时间","unit":"秒","base":0,"mode":"add","before":0,"after":3}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"enthusiast_6_5","level":6,"status":"重构测试稿","name":"顺手接杯","text":"交单：其他饮品各充能0.2秒。","spec":{"event_order_other_charge":0.2},"stat_info":{"event_order_other_charge":{"label":"交单支援充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_order_other_charge","label":"交单支援充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.2}]},{"id":"enthusiast_6_6","level":6,"status":"重构测试稿","name":"小单快送","text":"交单：若只买1杯，该饮品再加速0.5秒。","spec":{"event_single_order_self_haste":0.5},"stat_info":{"event_single_order_self_haste":{"label":"单杯单额外交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_single_order_self_haste","label":"单杯单额外交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"enthusiast_9_1","level":9,"status":"重构测试稿","name":"招呼飞快","text":"交单加速额外延长0.8秒。","spec":{"event_order_self_haste":0.8},"stat_info":{"event_order_self_haste":{"label":"交单加速","unit":"秒","base":0.8,"mode":"add"}},"changes":[{"key":"event_order_self_haste","label":"交单加速","unit":"秒","base":0.8,"mode":"add","before":0.8,"after":1.6}]},{"id":"enthusiast_9_2","level":9,"status":"重构测试稿","name":"顺手飞泡","text":"交单：该饮品充能0.4秒。","spec":{"event_order_self_charge":0.4},"stat_info":{"event_order_self_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_order_self_charge","label":"交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.4}]},{"id":"enthusiast_9_3","level":9,"status":"重构测试稿","name":"热心盛礼","text":"交单：额外收¥3小费。","spec":{"all_order_tip":3},"stat_info":{"all_order_tip":{"label":"每单额外小费","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"all_order_tip","label":"每单额外小费","unit":"¥","base":0,"mode":"add","before":0,"after":3}]},{"id":"enthusiast_9_4","level":9,"status":"重构测试稿","name":"迎客长班","text":"开张：营业时间增加4秒。","spec":{"normal_time":4},"stat_info":{"normal_time":{"label":"额外营业时间","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"normal_time","label":"额外营业时间","unit":"秒","base":0,"mode":"add","before":0,"after":4}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"enthusiast_9_5","level":9,"status":"重构测试稿","name":"顺手传杯","text":"交单：其他饮品各充能0.3秒。","spec":{"event_order_other_charge":0.3},"stat_info":{"event_order_other_charge":{"label":"交单支援充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_order_other_charge","label":"交单支援充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.3}]},{"id":"enthusiast_9_6","level":9,"status":"重构测试稿","name":"小单飞送","text":"交单：若只买1杯，该饮品再加速0.8秒。","spec":{"event_single_order_self_haste":0.8},"stat_info":{"event_single_order_self_haste":{"label":"单杯单额外交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_single_order_self_haste","label":"单杯单额外交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]}],"name":"热情店员","stat_info":{"event_order_self_haste":{"label":"交单加速","unit":"秒","base":0.8,"mode":"add"},"event_order_self_charge":{"label":"交单充能","unit":"秒","base":0,"mode":"add"},"all_order_tip":{"label":"每单额外小费","unit":"¥","base":0,"mode":"add"},"normal_time":{"label":"额外营业时间","unit":"秒","base":0,"mode":"add"},"event_order_other_charge":{"label":"交单支援充能","unit":"秒","base":0,"mode":"add"},"event_single_order_self_haste":{"label":"单杯单额外交单加速","unit":"秒","base":0,"mode":"add"}},"purchase_price":34,"ordinary_growth":[2.2,2.5,2.8,3.1,3.4,3.7,4.0,4.3,4.6],"ordinary_attribute":"营业时间贡献（秒）","primary_trigger":"交单","primary_reward":"同线继续加速","curve_status":"测试提案；与关键等级能力分开累计","original_name":"热情店员","flavor":"“慢走！”他说完，手已经伸向下一只杯子。","art_brief":"开放迎送手势与取餐菜单；送走完成订单后，转身协助下一单。","art_path":"art/enthusiast-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["开张","交单","充能","加速"],"basic_topics":["orders","growth"]},{"id":"service","kind":"员工","base":"交单：若获得「完美」评价，额外收¥2小费。","summary":"把顾客的好评变成小费。","role":"把顾客的好评变成小费。","example":"一单完美就收¥2小费；买3杯也是一单，只收一次。","weakness":"评价低时没有小费，不能靠多杯重复收小费。","partners":["osmanthus","cream","enthusiast"],"upgrades":[{"id":"service_3_1","level":3,"status":"重构测试稿","name":"完美招待","text":"完美订单的小费增加¥2。","spec":{"perfect_tip":2},"stat_info":{"perfect_tip":{"label":"每单完美小费","unit":"¥","base":2,"mode":"add"}},"changes":[{"key":"perfect_tip","label":"每单完美小费","unit":"¥","base":2,"mode":"add","before":2,"after":4}]},{"id":"service_3_2","level":3,"status":"重构测试稿","name":"满意也赏","text":"交单：若获得「满意」评价，额外收¥1小费。","spec":{"satisfied_tip":1},"stat_info":{"satisfied_tip":{"label":"每单满意小费","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"satisfied_tip","label":"每单满意小费","unit":"¥","base":0,"mode":"add","before":0,"after":1}]},{"id":"service_3_3","level":3,"status":"重构测试稿","name":"好评快摇","text":"交单：若获得「完美」评价，该饮品加速0.8秒。","spec":{"event_perfect_order_self_haste":0.8},"stat_info":{"event_perfect_order_self_haste":{"label":"完美交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_perfect_order_self_haste","label":"完美交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"service_3_4","level":3,"status":"重构测试稿","name":"好评快泡","text":"交单：若获得「完美」评价，该饮品充能0.3秒。","spec":{"event_perfect_order_self_charge":0.3},"stat_info":{"event_perfect_order_self_charge":{"label":"完美交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_perfect_order_self_charge","label":"完美交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.3}]},{"id":"service_3_5","level":3,"status":"重构测试稿","name":"第一份赞","text":"每天第一单「完美」评价，额外收¥3小费。","spec":{"first_perfect_tip":3},"stat_info":{"first_perfect_tip":{"label":"首个完美订单额外小费","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"first_perfect_tip","label":"首个完美订单额外小费","unit":"¥","base":0,"mode":"add","before":0,"after":3}]},{"id":"service_3_6","level":3,"status":"重构测试稿","name":"分享服务","text":"交单：若买了多杯且获得「完美」评价，额外收¥2小费。","spec":{"perfect_multi_tip":2},"stat_info":{"perfect_multi_tip":{"label":"完美多杯单额外小费","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"perfect_multi_tip","label":"完美多杯单额外小费","unit":"¥","base":0,"mode":"add","before":0,"after":2}]},{"id":"service_6_1","level":6,"status":"重构测试稿","name":"完美款待","text":"完美订单的小费增加¥3。","spec":{"perfect_tip":3},"stat_info":{"perfect_tip":{"label":"每单完美小费","unit":"¥","base":2,"mode":"add"}},"changes":[{"key":"perfect_tip","label":"每单完美小费","unit":"¥","base":2,"mode":"add","before":2,"after":5}]},{"id":"service_6_2","level":6,"status":"重构测试稿","name":"满意有礼","text":"交单：若获得「满意」评价，额外收¥2小费。","spec":{"satisfied_tip":2},"stat_info":{"satisfied_tip":{"label":"每单满意小费","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"satisfied_tip","label":"每单满意小费","unit":"¥","base":0,"mode":"add","before":0,"after":2}]},{"id":"service_6_3","level":6,"status":"重构测试稿","name":"好评畅摇","text":"交单：若获得「完美」评价，该饮品加速1.2秒。","spec":{"event_perfect_order_self_haste":1.2},"stat_info":{"event_perfect_order_self_haste":{"label":"完美交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_perfect_order_self_haste","label":"完美交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":1.2}]},{"id":"service_6_4","level":6,"status":"重构测试稿","name":"好评熟泡","text":"交单：若获得「完美」评价，该饮品充能0.5秒。","spec":{"event_perfect_order_self_charge":0.5},"stat_info":{"event_perfect_order_self_charge":{"label":"完美交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_perfect_order_self_charge","label":"完美交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"service_6_5","level":6,"status":"重构测试稿","name":"第一份礼","text":"每天第一单「完美」评价，额外收¥5小费。","spec":{"first_perfect_tip":5},"stat_info":{"first_perfect_tip":{"label":"首个完美订单额外小费","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"first_perfect_tip","label":"首个完美订单额外小费","unit":"¥","base":0,"mode":"add","before":0,"after":5}]},{"id":"service_6_6","level":6,"status":"重构测试稿","name":"分享礼遇","text":"交单：若买了多杯且获得「完美」评价，额外收¥3小费。","spec":{"perfect_multi_tip":3},"stat_info":{"perfect_multi_tip":{"label":"完美多杯单额外小费","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"perfect_multi_tip","label":"完美多杯单额外小费","unit":"¥","base":0,"mode":"add","before":0,"after":3}]},{"id":"service_9_1","level":9,"status":"重构测试稿","name":"完美盛待","text":"完美订单的小费增加¥5。","spec":{"perfect_tip":5},"stat_info":{"perfect_tip":{"label":"每单完美小费","unit":"¥","base":2,"mode":"add"}},"changes":[{"key":"perfect_tip","label":"每单完美小费","unit":"¥","base":2,"mode":"add","before":2,"after":7}]},{"id":"service_9_2","level":9,"status":"重构测试稿","name":"满意厚礼","text":"交单：若获得「满意」评价，额外收¥3小费。","spec":{"satisfied_tip":3},"stat_info":{"satisfied_tip":{"label":"每单满意小费","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"satisfied_tip","label":"每单满意小费","unit":"¥","base":0,"mode":"add","before":0,"after":3}]},{"id":"service_9_3","level":9,"status":"重构测试稿","name":"好评长摇","text":"交单：若获得「完美」评价，该饮品加速2秒。","spec":{"event_perfect_order_self_haste":2},"stat_info":{"event_perfect_order_self_haste":{"label":"完美交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_perfect_order_self_haste","label":"完美交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":2}]},{"id":"service_9_4","level":9,"status":"重构测试稿","name":"好评飞泡","text":"交单：若获得「完美」评价，该饮品充能0.8秒。","spec":{"event_perfect_order_self_charge":0.8},"stat_info":{"event_perfect_order_self_charge":{"label":"完美交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_perfect_order_self_charge","label":"完美交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"service_9_5","level":9,"status":"重构测试稿","name":"第一份厚礼","text":"每天第一单「完美」评价，额外收¥8小费。","spec":{"first_perfect_tip":8},"stat_info":{"first_perfect_tip":{"label":"首个完美订单额外小费","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"first_perfect_tip","label":"首个完美订单额外小费","unit":"¥","base":0,"mode":"add","before":0,"after":8}]},{"id":"service_9_6","level":9,"status":"重构测试稿","name":"分享盛情","text":"交单：若买了多杯且获得「完美」评价，额外收¥5小费。","spec":{"perfect_multi_tip":5},"stat_info":{"perfect_multi_tip":{"label":"完美多杯单额外小费","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"perfect_multi_tip","label":"完美多杯单额外小费","unit":"¥","base":0,"mode":"add","before":0,"after":5}]}],"name":"贴心招待","stat_info":{"perfect_tip":{"label":"每单完美小费","unit":"¥","base":2,"mode":"add"},"satisfied_tip":{"label":"每单满意小费","unit":"¥","base":0,"mode":"add"},"event_perfect_order_self_haste":{"label":"完美交单加速","unit":"秒","base":0,"mode":"add"},"event_perfect_order_self_charge":{"label":"完美交单充能","unit":"秒","base":0,"mode":"add"},"first_perfect_tip":{"label":"首个完美订单额外小费","unit":"¥","base":0,"mode":"add"},"perfect_multi_tip":{"label":"完美多杯单额外小费","unit":"¥","base":0,"mode":"add"}},"purchase_price":34,"ordinary_growth":[2.0,2.4,2.8,3.2,3.6,4.0,4.4,4.8,5.2],"ordinary_attribute":"营业时间贡献（秒）","primary_trigger":"高评价结算","primary_reward":"服务小费","curve_status":"测试提案；与关键等级能力分开累计","original_name":"服务达人","flavor":"小费盘一响，她的标准微笑就多了半颗牙。","art_brief":"短发女性、整洁领结、双手稳托茶盘与小费碟；把好评变服务价值。","art_path":"art/service-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["交单","充能","加速"],"basic_topics":["orders","growth","customers","rating"]},{"id":"promoter","kind":"员工","base":"开张：多招来1位顾客。","summary":"有产能接客时，多带来生意。","role":"有产能接客时，多带来生意。","example":"原来今天有7位顾客，开张后多招来1位；仍需菜单合适、做得完才有收入。","weakness":"客多不保证卖得多；菜单和产能不足时会浪费客流。","partners":["jasmine","orange","starter"],"upgrades":[{"id":"promoter_3_1","level":3,"status":"重构测试稿","name":"门口招手","text":"开张：再多招来1位顾客。","spec":{"open_guests":1},"stat_info":{"open_guests":{"label":"开张新增顾客","unit":"位","base":1,"mode":"add"}},"changes":[{"key":"open_guests","label":"开张新增顾客","unit":"位","base":1,"mode":"add","before":1,"after":2}]},{"id":"promoter_3_2","level":3,"status":"重构测试稿","name":"口碑招客","text":"交单：若为「完美」评价，40%概率带来1位顾客；每天最多2位。","spec":{"guest_refer":0.4,"guest_refer_cap":2},"stat_info":{"guest_refer":{"label":"完美带客概率","unit":"%","base":0,"mode":"max"},"guest_refer_cap":{"label":"每日完美带客上限","unit":"位","base":0,"mode":"max"}},"changes":[{"key":"guest_refer","label":"完美带客概率","unit":"%","base":0,"mode":"max","before":0,"after":0.4},{"key":"guest_refer_cap","label":"每日完美带客上限","unit":"位","base":0,"mode":"max","before":0,"after":2}]},{"id":"promoter_3_3","level":3,"status":"重构测试稿","name":"四单一客","text":"每交4单，带来1位顾客；每天最多1位。","spec":{"completed_guest_step":4,"completed_guest_cap":1},"stat_info":{"completed_guest_step":{"label":"交单带客间隔","unit":"单","base":999,"mode":"min"},"completed_guest_cap":{"label":"每日交单带客上限","unit":"位","base":0,"mode":"max"}},"changes":[{"key":"completed_guest_step","label":"交单带客间隔","unit":"单","base":999,"mode":"min","before":999,"after":4},{"key":"completed_guest_cap","label":"每日交单带客上限","unit":"位","base":0,"mode":"max","before":0,"after":1}]},{"id":"promoter_3_4","level":3,"status":"重构测试稿","name":"新客茶礼","text":"红人带来的顾客交单时，额外赚¥2。","spec":{"guest_order_cash":2},"stat_info":{"guest_order_cash":{"label":"红人顾客收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"guest_order_cash","label":"红人顾客收入","unit":"¥","base":0,"mode":"add","before":0,"after":2}]},{"id":"promoter_3_5","level":3,"status":"重构测试稿","name":"新客快泡","text":"红人带来的顾客，第一杯开做时充能0.4秒。","spec":{"guest_first_charge":0.4},"stat_info":{"guest_first_charge":{"label":"红人顾客首杯充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"guest_first_charge","label":"红人顾客首杯充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.4}]},{"id":"promoter_3_6","level":3,"status":"重构测试稿","name":"新客慢选","text":"红人带来的顾客，饮品等级要求降低1级。","spec":{"guest_grade_reduce":1},"stat_info":{"guest_grade_reduce":{"label":"红人顾客等级要求降低","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"guest_grade_reduce","label":"红人顾客等级要求降低","unit":"级","base":0,"mode":"add","before":0,"after":1}]},{"id":"promoter_6_1","level":6,"status":"重构测试稿","name":"门口热闹","text":"开张：再多招来2位顾客。","spec":{"open_guests":2},"stat_info":{"open_guests":{"label":"开张新增顾客","unit":"位","base":1,"mode":"add"}},"changes":[{"key":"open_guests","label":"开张新增顾客","unit":"位","base":1,"mode":"add","before":1,"after":3}]},{"id":"promoter_6_2","level":6,"status":"重构测试稿","name":"口碑传客","text":"交单：若为「完美」评价，60%概率带来1位顾客；每天最多3位。","spec":{"guest_refer":0.6,"guest_refer_cap":3},"stat_info":{"guest_refer":{"label":"完美带客概率","unit":"%","base":0,"mode":"max"},"guest_refer_cap":{"label":"每日完美带客上限","unit":"位","base":0,"mode":"max"}},"changes":[{"key":"guest_refer","label":"完美带客概率","unit":"%","base":0,"mode":"max","before":0,"after":0.6},{"key":"guest_refer_cap","label":"每日完美带客上限","unit":"位","base":0,"mode":"max","before":0,"after":3}]},{"id":"promoter_6_3","level":6,"status":"重构测试稿","name":"四单两客","text":"每交4单，带来1位顾客；每天最多2位。","spec":{"completed_guest_step":4,"completed_guest_cap":2},"stat_info":{"completed_guest_step":{"label":"交单带客间隔","unit":"单","base":999,"mode":"min"},"completed_guest_cap":{"label":"每日交单带客上限","unit":"位","base":0,"mode":"max"}},"changes":[{"key":"completed_guest_step","label":"交单带客间隔","unit":"单","base":999,"mode":"min","before":999,"after":4},{"key":"completed_guest_cap","label":"每日交单带客上限","unit":"位","base":0,"mode":"max","before":0,"after":2}]},{"id":"promoter_6_4","level":6,"status":"重构测试稿","name":"新客厚礼","text":"红人带来的顾客交单时，额外赚¥3。","spec":{"guest_order_cash":3},"stat_info":{"guest_order_cash":{"label":"红人顾客收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"guest_order_cash","label":"红人顾客收入","unit":"¥","base":0,"mode":"add","before":0,"after":3}]},{"id":"promoter_6_5","level":6,"status":"重构测试稿","name":"新客熟泡","text":"红人带来的顾客，第一杯开做时充能0.7秒。","spec":{"guest_first_charge":0.7},"stat_info":{"guest_first_charge":{"label":"红人顾客首杯充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"guest_first_charge","label":"红人顾客首杯充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.7}]},{"id":"promoter_6_6","level":6,"status":"重构测试稿","name":"新客好选","text":"红人带来的顾客，饮品等级要求降低2级。","spec":{"guest_grade_reduce":2},"stat_info":{"guest_grade_reduce":{"label":"红人顾客等级要求降低","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"guest_grade_reduce","label":"红人顾客等级要求降低","unit":"级","base":0,"mode":"add","before":0,"after":2}]},{"id":"promoter_9_1","level":9,"status":"重构测试稿","name":"门口满客","text":"开张：再多招来3位顾客。","spec":{"open_guests":3},"stat_info":{"open_guests":{"label":"开张新增顾客","unit":"位","base":1,"mode":"add"}},"changes":[{"key":"open_guests","label":"开张新增顾客","unit":"位","base":1,"mode":"add","before":1,"after":4}]},{"id":"promoter_9_2","level":9,"status":"重构测试稿","name":"口碑满街","text":"交单：若为「完美」评价，80%概率带来1位顾客；每天最多4位。","spec":{"guest_refer":0.8,"guest_refer_cap":4},"stat_info":{"guest_refer":{"label":"完美带客概率","unit":"%","base":0,"mode":"max"},"guest_refer_cap":{"label":"每日完美带客上限","unit":"位","base":0,"mode":"max"}},"changes":[{"key":"guest_refer","label":"完美带客概率","unit":"%","base":0,"mode":"max","before":0,"after":0.8},{"key":"guest_refer_cap","label":"每日完美带客上限","unit":"位","base":0,"mode":"max","before":0,"after":4}]},{"id":"promoter_9_3","level":9,"status":"重构测试稿","name":"四单三客","text":"每交4单，带来1位顾客；每天最多3位。","spec":{"completed_guest_step":4,"completed_guest_cap":3},"stat_info":{"completed_guest_step":{"label":"交单带客间隔","unit":"单","base":999,"mode":"min"},"completed_guest_cap":{"label":"每日交单带客上限","unit":"位","base":0,"mode":"max"}},"changes":[{"key":"completed_guest_step","label":"交单带客间隔","unit":"单","base":999,"mode":"min","before":999,"after":4},{"key":"completed_guest_cap","label":"每日交单带客上限","unit":"位","base":0,"mode":"max","before":0,"after":3}]},{"id":"promoter_9_4","level":9,"status":"重构测试稿","name":"新客盛礼","text":"红人带来的顾客交单时，额外赚¥5。","spec":{"guest_order_cash":5},"stat_info":{"guest_order_cash":{"label":"红人顾客收入","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"guest_order_cash","label":"红人顾客收入","unit":"¥","base":0,"mode":"add","before":0,"after":5}]},{"id":"promoter_9_5","level":9,"status":"重构测试稿","name":"新客飞泡","text":"红人带来的顾客，第一杯开做时充能1秒。","spec":{"guest_first_charge":1},"stat_info":{"guest_first_charge":{"label":"红人顾客首杯充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"guest_first_charge","label":"红人顾客首杯充能","unit":"秒","base":0,"mode":"add","before":0,"after":1}]},{"id":"promoter_9_6","level":9,"status":"重构测试稿","name":"新客乐选","text":"红人带来的顾客，饮品等级要求降低3级。","spec":{"guest_grade_reduce":3},"stat_info":{"guest_grade_reduce":{"label":"红人顾客等级要求降低","unit":"级","base":0,"mode":"add"}},"changes":[{"key":"guest_grade_reduce","label":"红人顾客等级要求降低","unit":"级","base":0,"mode":"add","before":0,"after":3}]}],"name":"门口红人","stat_info":{"open_guests":{"label":"开张新增顾客","unit":"位","base":1,"mode":"add"},"guest_refer":{"label":"完美带客概率","unit":"%","base":0,"mode":"max"},"guest_refer_cap":{"label":"每日完美带客上限","unit":"位","base":0,"mode":"max"},"completed_guest_step":{"label":"交单带客间隔","unit":"单","base":999,"mode":"min"},"completed_guest_cap":{"label":"每日交单带客上限","unit":"位","base":0,"mode":"max"},"guest_order_cash":{"label":"红人顾客收入","unit":"¥","base":0,"mode":"add"},"guest_first_charge":{"label":"红人顾客首杯充能","unit":"秒","base":0,"mode":"add"},"guest_grade_reduce":{"label":"红人顾客等级要求降低","unit":"级","base":0,"mode":"add"}},"purchase_price":34,"ordinary_growth":[1.8,2.5,3.2,3.6,4.0,4.3,4.8,5.3,5.8],"ordinary_attribute":"营业时间贡献（秒）","primary_trigger":"新增潜在顾客","primary_reward":"扩张客流","curve_status":"测试提案；与关键等级能力分开累计","original_name":"引流达人","flavor":"上一份工作是叫醒室友，业绩很差。","art_brief":"瘦高招客人、棒球帽、小喇叭与招手动作；吸引新客，不保证产能。","art_path":"art/promoter-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["开张","交单","充能"],"basic_topics":["orders","growth","customers","rating"]},{"id":"sales","kind":"员工","base":"顾客下单时，20%概率加买1杯；每单最多加买1杯。","summary":"让下单的顾客再多买一杯。","role":"让下单的顾客再多买一杯。","example":"原来买1杯，推荐成功就变成2杯；新增杯也得做完才能拿到整单收入。","weakness":"加杯会占制作时间；每人最多加买1杯，一单最多4杯。","partners":["pearl","brown","batch"],"upgrades":[{"id":"sales_3_1","level":3,"status":"重构测试稿","name":"多说一句","text":"加买1杯的概率增加15个百分点。","spec":{"addon_chance":0.15},"stat_info":{"addon_chance":{"label":"加购概率","unit":"%","base":0.2,"mode":"add"}},"changes":[{"key":"addon_chance","label":"加购概率","unit":"%","base":0.2,"mode":"add","before":0.2,"after":0.35}]},{"id":"sales_3_2","level":3,"status":"重构测试稿","name":"一杯说动","text":"原本只买1杯时，加买概率再增加10个百分点。","spec":{"single_addon_chance":0.1},"stat_info":{"single_addon_chance":{"label":"原单杯加购额外概率","unit":"%","base":0,"mode":"add"}},"changes":[{"key":"single_addon_chance","label":"原单杯加购额外概率","unit":"%","base":0,"mode":"add","before":0,"after":0.1}]},{"id":"sales_3_3","level":3,"status":"重构测试稿","name":"加杯添料","text":"由该员工促成加买的杯，多卖¥2。","spec":{"addon_price":2},"stat_info":{"addon_price":{"label":"加购杯加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"addon_price","label":"加购杯加价","unit":"¥","base":0,"mode":"add","before":0,"after":2}]},{"id":"sales_3_4","level":3,"status":"重构测试稿","name":"加杯快做","text":"由该员工促成加买的杯，开做时充能0.5秒。","spec":{"addon_charge":0.5},"stat_info":{"addon_charge":{"label":"加购杯开做充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"addon_charge","label":"加购杯开做充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"sales_3_5","level":3,"status":"重构测试稿","name":"四单加杯","text":"每交4单，下次下单必定加买1杯。","spec":{"sales_guarantee_step":4},"stat_info":{"sales_guarantee_step":{"label":"保底加购交单间隔","unit":"单","base":999,"mode":"min"}},"changes":[{"key":"sales_guarantee_step","label":"保底加购交单间隔","unit":"单","base":999,"mode":"min","before":999,"after":4}]},{"id":"sales_3_6","level":3,"status":"重构测试稿","name":"加杯续摇","text":"交单：若由该员工促成加买，该饮品加速0.6秒。","spec":{"event_addon_order_self_haste":0.6},"stat_info":{"event_addon_order_self_haste":{"label":"加购交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_addon_order_self_haste","label":"加购交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.6}]},{"id":"sales_6_1","level":6,"status":"重构测试稿","name":"巧说一句","text":"加买1杯的概率增加20个百分点。","spec":{"addon_chance":0.2},"stat_info":{"addon_chance":{"label":"加购概率","unit":"%","base":0.2,"mode":"add"}},"changes":[{"key":"addon_chance","label":"加购概率","unit":"%","base":0.2,"mode":"add","before":0.2,"after":0.4}]},{"id":"sales_6_2","level":6,"status":"重构测试稿","name":"一杯劝动","text":"原本只买1杯时，加买概率再增加15个百分点。","spec":{"single_addon_chance":0.15},"stat_info":{"single_addon_chance":{"label":"原单杯加购额外概率","unit":"%","base":0,"mode":"add"}},"changes":[{"key":"single_addon_chance","label":"原单杯加购额外概率","unit":"%","base":0,"mode":"add","before":0,"after":0.15}]},{"id":"sales_6_3","level":6,"status":"重构测试稿","name":"加杯厚料","text":"由该员工促成加买的杯，多卖¥3。","spec":{"addon_price":3},"stat_info":{"addon_price":{"label":"加购杯加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"addon_price","label":"加购杯加价","unit":"¥","base":0,"mode":"add","before":0,"after":3}]},{"id":"sales_6_4","level":6,"status":"重构测试稿","name":"加杯熟做","text":"由该员工促成加买的杯，开做时充能0.8秒。","spec":{"addon_charge":0.8},"stat_info":{"addon_charge":{"label":"加购杯开做充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"addon_charge","label":"加购杯开做充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"sales_6_5","level":6,"status":"重构测试稿","name":"三单加杯","text":"每交3单，下次下单必定加买1杯。","spec":{"sales_guarantee_step":3},"stat_info":{"sales_guarantee_step":{"label":"保底加购交单间隔","unit":"单","base":999,"mode":"min"}},"changes":[{"key":"sales_guarantee_step","label":"保底加购交单间隔","unit":"单","base":999,"mode":"min","before":999,"after":3}]},{"id":"sales_6_6","level":6,"status":"重构测试稿","name":"加杯快摇","text":"交单：若由该员工促成加买，该饮品加速1秒。","spec":{"event_addon_order_self_haste":1},"stat_info":{"event_addon_order_self_haste":{"label":"加购交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_addon_order_self_haste","label":"加购交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":1}]},{"id":"sales_9_1","level":9,"status":"重构测试稿","name":"说到心里","text":"加买1杯的概率增加25个百分点。","spec":{"addon_chance":0.25},"stat_info":{"addon_chance":{"label":"加购概率","unit":"%","base":0.2,"mode":"add"}},"changes":[{"key":"addon_chance","label":"加购概率","unit":"%","base":0.2,"mode":"add","before":0.2,"after":0.45}]},{"id":"sales_9_2","level":9,"status":"重构测试稿","name":"一杯打动","text":"原本只买1杯时，加买概率再增加20个百分点。","spec":{"single_addon_chance":0.2},"stat_info":{"single_addon_chance":{"label":"原单杯加购额外概率","unit":"%","base":0,"mode":"add"}},"changes":[{"key":"single_addon_chance","label":"原单杯加购额外概率","unit":"%","base":0,"mode":"add","before":0,"after":0.2}]},{"id":"sales_9_3","level":9,"status":"重构测试稿","name":"加杯好料","text":"由该员工促成加买的杯，多卖¥5。","spec":{"addon_price":5},"stat_info":{"addon_price":{"label":"加购杯加价","unit":"¥","base":0,"mode":"add"}},"changes":[{"key":"addon_price","label":"加购杯加价","unit":"¥","base":0,"mode":"add","before":0,"after":5}]},{"id":"sales_9_4","level":9,"status":"重构测试稿","name":"加杯畅做","text":"由该员工促成加买的杯，开做时充能1.2秒。","spec":{"addon_charge":1.2},"stat_info":{"addon_charge":{"label":"加购杯开做充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"addon_charge","label":"加购杯开做充能","unit":"秒","base":0,"mode":"add","before":0,"after":1.2}]},{"id":"sales_9_5","level":9,"status":"重构测试稿","name":"两单加杯","text":"每交2单，下次下单必定加买1杯。","spec":{"sales_guarantee_step":2},"stat_info":{"sales_guarantee_step":{"label":"保底加购交单间隔","unit":"单","base":999,"mode":"min"}},"changes":[{"key":"sales_guarantee_step","label":"保底加购交单间隔","unit":"单","base":999,"mode":"min","before":999,"after":2}]},{"id":"sales_9_6","level":9,"status":"重构测试稿","name":"加杯长摇","text":"交单：若由该员工促成加买，该饮品加速1.5秒。","spec":{"event_addon_order_self_haste":1.5},"stat_info":{"event_addon_order_self_haste":{"label":"加购交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_addon_order_self_haste","label":"加购交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":1.5}]}],"name":"加杯高手","stat_info":{"addon_chance":{"label":"加购概率","unit":"%","base":0.2,"mode":"add"},"single_addon_chance":{"label":"原单杯加购额外概率","unit":"%","base":0,"mode":"add"},"addon_price":{"label":"加购杯加价","unit":"¥","base":0,"mode":"add"},"addon_charge":{"label":"加购杯开做充能","unit":"秒","base":0,"mode":"add"},"sales_guarantee_step":{"label":"保底加购交单间隔","unit":"单","base":999,"mode":"min"},"event_addon_order_self_haste":{"label":"加购交单加速","unit":"秒","base":0,"mode":"add"}},"purchase_price":34,"ordinary_growth":[1.9,2.5,3.1,3.4,3.7,4.0,4.5,5.0,5.5],"ordinary_attribute":"营业时间贡献（秒）","primary_trigger":"已成功下单","primary_reward":"额外加购杯","curve_status":"测试提案；与关键等级能力分开累计","original_name":"销售达人","flavor":"他只问了一句：“你确定朋友不渴？”","art_brief":"圆脸销售拿单杯托，另一手加上一杯；只增加真实订单杯数。","art_path":"art/sales-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["交单","充能","加速"],"basic_topics":["orders","growth","addon"]},{"id":"shaker","kind":"设备","base":"出杯：该饮品加速0.8秒。","summary":"一杯接一杯，越忙越顺。","role":"一杯接一杯，越忙越顺。","example":"一杯做完还有后续杯时，加速帮助下一杯；做完就空闲时，不储存加速。","weakness":"只有零散订单时，很难把加速用完。","partners":["jasmine","pearl","sales"],"upgrades":[{"id":"shaker_3_1","level":3,"status":"重构测试稿","name":"摇得更顺","text":"出杯加速额外延长0.4秒。","spec":{"cup_haste":0.4},"stat_info":{"cup_haste":{"label":"每次出杯加速","unit":"秒","base":0.8,"mode":"add"}},"changes":[{"key":"cup_haste","label":"每次出杯加速","unit":"秒","base":0.8,"mode":"add","before":0.8,"after":1.2000000000000002}]},{"id":"shaker_3_2","level":3,"status":"重构测试稿","name":"顺手补摇","text":"出杯：该饮品充能0.2秒。","spec":{"event_cup_self_charge":0.2},"stat_info":{"event_cup_self_charge":{"label":"每次出杯充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_cup_self_charge","label":"每次出杯充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.2}]},{"id":"shaker_3_3","level":3,"status":"重构测试稿","name":"交单续摇","text":"交单：该饮品加速1秒。","spec":{"event_order_self_haste":1},"stat_info":{"event_order_self_haste":{"label":"交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_order_self_haste","label":"交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":1}]},{"id":"shaker_3_4","level":3,"status":"重构测试稿","name":"热杯轻摇","text":"出杯：若处于加速中，再加速0.3秒。","spec":{"hasted_cup_haste":0.3},"stat_info":{"hasted_cup_haste":{"label":"加速中出杯额外加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"hasted_cup_haste","label":"加速中出杯额外加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.3}]},{"id":"shaker_3_5","level":3,"status":"重构测试稿","name":"接客补摇","text":"新单排进忙着的饮品时，该饮品充能0.2秒。","spec":{"arrival_charge":0.2},"stat_info":{"arrival_charge":{"label":"忙线新单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"arrival_charge","label":"忙线新单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.2}]},{"id":"shaker_3_6","level":3,"status":"重构测试稿","name":"开单轻摇","text":"每单第一杯开做时，该饮品加速0.4秒。","spec":{"event_start_order_self_haste":0.4},"stat_info":{"event_start_order_self_haste":{"label":"每单首杯加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_start_order_self_haste","label":"每单首杯加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.4}]},{"id":"shaker_6_1","level":6,"status":"重构测试稿","name":"摇得更快","text":"出杯加速额外延长0.7秒。","spec":{"cup_haste":0.7},"stat_info":{"cup_haste":{"label":"每次出杯加速","unit":"秒","base":0.8,"mode":"add"}},"changes":[{"key":"cup_haste","label":"每次出杯加速","unit":"秒","base":0.8,"mode":"add","before":0.8,"after":1.5}]},{"id":"shaker_6_2","level":6,"status":"重构测试稿","name":"熟手补摇","text":"出杯：该饮品充能0.35秒。","spec":{"event_cup_self_charge":0.35},"stat_info":{"event_cup_self_charge":{"label":"每次出杯充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_cup_self_charge","label":"每次出杯充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.35}]},{"id":"shaker_6_3","level":6,"status":"重构测试稿","name":"交单快摇","text":"交单：该饮品加速1.5秒。","spec":{"event_order_self_haste":1.5},"stat_info":{"event_order_self_haste":{"label":"交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_order_self_haste","label":"交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":1.5}]},{"id":"shaker_6_4","level":6,"status":"重构测试稿","name":"热杯快摇","text":"出杯：若处于加速中，再加速0.5秒。","spec":{"hasted_cup_haste":0.5},"stat_info":{"hasted_cup_haste":{"label":"加速中出杯额外加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"hasted_cup_haste","label":"加速中出杯额外加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"shaker_6_5","level":6,"status":"重构测试稿","name":"接客快摇","text":"新单排进忙着的饮品时，该饮品充能0.35秒。","spec":{"arrival_charge":0.35},"stat_info":{"arrival_charge":{"label":"忙线新单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"arrival_charge","label":"忙线新单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.35}]},{"id":"shaker_6_6","level":6,"status":"重构测试稿","name":"开单快摇","text":"每单第一杯开做时，该饮品加速0.7秒。","spec":{"event_start_order_self_haste":0.7},"stat_info":{"event_start_order_self_haste":{"label":"每单首杯加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_start_order_self_haste","label":"每单首杯加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.7}]},{"id":"shaker_9_1","level":9,"status":"重构测试稿","name":"摇得更畅","text":"出杯加速额外延长1.1秒。","spec":{"cup_haste":1.1},"stat_info":{"cup_haste":{"label":"每次出杯加速","unit":"秒","base":0.8,"mode":"add"}},"changes":[{"key":"cup_haste","label":"每次出杯加速","unit":"秒","base":0.8,"mode":"add","before":0.8,"after":1.9000000000000001}]},{"id":"shaker_9_2","level":9,"status":"重构测试稿","name":"巧手补摇","text":"出杯：该饮品充能0.5秒。","spec":{"event_cup_self_charge":0.5},"stat_info":{"event_cup_self_charge":{"label":"每次出杯充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_cup_self_charge","label":"每次出杯充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"shaker_9_3","level":9,"status":"重构测试稿","name":"交单长摇","text":"交单：该饮品加速2秒。","spec":{"event_order_self_haste":2},"stat_info":{"event_order_self_haste":{"label":"交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_order_self_haste","label":"交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":2}]},{"id":"shaker_9_4","level":9,"status":"重构测试稿","name":"热杯畅摇","text":"出杯：若处于加速中，再加速0.8秒。","spec":{"hasted_cup_haste":0.8},"stat_info":{"hasted_cup_haste":{"label":"加速中出杯额外加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"hasted_cup_haste","label":"加速中出杯额外加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"shaker_9_5","level":9,"status":"重构测试稿","name":"接客畅摇","text":"新单排进忙着的饮品时，该饮品充能0.5秒。","spec":{"arrival_charge":0.5},"stat_info":{"arrival_charge":{"label":"忙线新单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"arrival_charge","label":"忙线新单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"shaker_9_6","level":9,"status":"重构测试稿","name":"开单长摇","text":"每单第一杯开做时，该饮品加速1秒。","spec":{"event_start_order_self_haste":1},"stat_info":{"event_start_order_self_haste":{"label":"每单首杯加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_start_order_self_haste","label":"每单首杯加速","unit":"秒","base":0,"mode":"add","before":0,"after":1}]}],"name":"高速摇茶机","stat_info":{"cup_haste":{"label":"每次出杯加速","unit":"秒","base":0.8,"mode":"add"},"event_cup_self_charge":{"label":"每次出杯充能","unit":"秒","base":0,"mode":"add"},"event_order_self_haste":{"label":"交单加速","unit":"秒","base":0,"mode":"add"},"hasted_cup_haste":{"label":"加速中出杯额外加速","unit":"秒","base":0,"mode":"add"},"arrival_charge":{"label":"忙线新单充能","unit":"秒","base":0,"mode":"add"},"event_start_order_self_haste":{"label":"每单首杯加速","unit":"秒","base":0,"mode":"add"}},"purchase_price":44,"ordinary_growth":[0.04,0.045,0.05,0.055,0.06,0.065,0.07,0.075,0.08],"ordinary_attribute":"全店制作效率（比例）","primary_trigger":"连续出杯","primary_reward":"同线加速","curve_status":"测试提案；与关键等级能力分开累计","original_name":"高速摇茶机","flavor":"保修单上特意写了：请勿用来摇匀老板。","art_brief":"窄高双摇臂，持续进杯短轨与震动节拍；忙线连续出杯才续速。","art_path":"art/shaker-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["出杯","交单","充能","加速"],"basic_topics":["orders","growth"]},{"id":"cooler","kind":"设备","base":"饮品空闲满3秒后，下次开做时充能1秒。","summary":"利用空闲，为下次开工做好准备。","role":"利用空闲，为下次开工做好准备。","example":"空闲3秒后接到新单，第一杯开做充能1秒；连续做下一杯不会再次触发。","weakness":"一直有单时，无法重新获得空闲准备。","partners":["cream","lemon","osmanthus"],"upgrades":[{"id":"cooler_3_1","level":3,"status":"重构测试稿","name":"冷备加厚","text":"空闲准备带来的充能增加0.5秒。","spec":{"ready_charge":0.5},"stat_info":{"ready_charge":{"label":"空闲准备充能","unit":"秒","base":1,"mode":"add"}},"changes":[{"key":"ready_charge","label":"空闲准备充能","unit":"秒","base":1,"mode":"add","before":1,"after":1.5}]},{"id":"cooler_3_2","level":3,"status":"重构测试稿","name":"冷后轻摇","text":"用过空闲准备后，该饮品加速0.8秒。","spec":{"ready_haste":0.8},"stat_info":{"ready_haste":{"label":"空闲准备加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"ready_haste","label":"空闲准备加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"cooler_3_3","level":3,"status":"重构测试稿","name":"开门先冷","text":"每款饮品每天第一次开做时，额外充能0.5秒。","spec":{"first_idle_start_charge":0.5},"stat_info":{"first_idle_start_charge":{"label":"每饮品首次开做充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"first_idle_start_charge","label":"每饮品首次开做充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"cooler_3_4","level":3,"status":"重构测试稿","name":"静候熟做","text":"饮品从空闲重新开做时，充能0.2秒。","spec":{"idle_start_charge":0.2},"stat_info":{"idle_start_charge":{"label":"每次空闲开工充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"idle_start_charge","label":"每次空闲开工充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.2}]},{"id":"cooler_3_5","level":3,"status":"重构测试稿","name":"深冷轻备","text":"空闲满6秒后，下次开做再充能0.5秒。","spec":{"deep_cold_charge":0.5},"stat_info":{"deep_cold_charge":{"label":"6秒空闲额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"deep_cold_charge","label":"6秒空闲额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"cooler_3_6","level":3,"status":"重构测试稿","name":"静候轻摇","text":"饮品从空闲重新开做时，加速0.4秒。","spec":{"event_idle_start_self_haste":0.4},"stat_info":{"event_idle_start_self_haste":{"label":"每次空闲开工加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_idle_start_self_haste","label":"每次空闲开工加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.4}]},{"id":"cooler_6_1","level":6,"status":"重构测试稿","name":"冷备加深","text":"空闲准备带来的充能增加0.8秒。","spec":{"ready_charge":0.8},"stat_info":{"ready_charge":{"label":"空闲准备充能","unit":"秒","base":1,"mode":"add"}},"changes":[{"key":"ready_charge","label":"空闲准备充能","unit":"秒","base":1,"mode":"add","before":1,"after":1.8}]},{"id":"cooler_6_2","level":6,"status":"重构测试稿","name":"冷后快摇","text":"用过空闲准备后，该饮品加速1.2秒。","spec":{"ready_haste":1.2},"stat_info":{"ready_haste":{"label":"空闲准备加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"ready_haste","label":"空闲准备加速","unit":"秒","base":0,"mode":"add","before":0,"after":1.2}]},{"id":"cooler_6_3","level":6,"status":"重构测试稿","name":"开门早冷","text":"每款饮品每天第一次开做时，额外充能0.8秒。","spec":{"first_idle_start_charge":0.8},"stat_info":{"first_idle_start_charge":{"label":"每饮品首次开做充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"first_idle_start_charge","label":"每饮品首次开做充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"cooler_6_4","level":6,"status":"重构测试稿","name":"静候巧做","text":"饮品从空闲重新开做时，充能0.35秒。","spec":{"idle_start_charge":0.35},"stat_info":{"idle_start_charge":{"label":"每次空闲开工充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"idle_start_charge","label":"每次空闲开工充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.35}]},{"id":"cooler_6_5","level":6,"status":"重构测试稿","name":"深冷细备","text":"空闲满6秒后，下次开做再充能0.8秒。","spec":{"deep_cold_charge":0.8},"stat_info":{"deep_cold_charge":{"label":"6秒空闲额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"deep_cold_charge","label":"6秒空闲额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"cooler_6_6","level":6,"status":"重构测试稿","name":"静候快摇","text":"饮品从空闲重新开做时，加速0.7秒。","spec":{"event_idle_start_self_haste":0.7},"stat_info":{"event_idle_start_self_haste":{"label":"每次空闲开工加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_idle_start_self_haste","label":"每次空闲开工加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.7}]},{"id":"cooler_9_1","level":9,"status":"重构测试稿","name":"冷备精深","text":"空闲准备带来的充能增加1.2秒。","spec":{"ready_charge":1.2},"stat_info":{"ready_charge":{"label":"空闲准备充能","unit":"秒","base":1,"mode":"add"}},"changes":[{"key":"ready_charge","label":"空闲准备充能","unit":"秒","base":1,"mode":"add","before":1,"after":2.2}]},{"id":"cooler_9_2","level":9,"status":"重构测试稿","name":"冷后长摇","text":"用过空闲准备后，该饮品加速2秒。","spec":{"ready_haste":2},"stat_info":{"ready_haste":{"label":"空闲准备加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"ready_haste","label":"空闲准备加速","unit":"秒","base":0,"mode":"add","before":0,"after":2}]},{"id":"cooler_9_3","level":9,"status":"重构测试稿","name":"开门齐冷","text":"每款饮品每天第一次开做时，额外充能1.2秒。","spec":{"first_idle_start_charge":1.2},"stat_info":{"first_idle_start_charge":{"label":"每饮品首次开做充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"first_idle_start_charge","label":"每饮品首次开做充能","unit":"秒","base":0,"mode":"add","before":0,"after":1.2}]},{"id":"cooler_9_4","level":9,"status":"重构测试稿","name":"静候精做","text":"饮品从空闲重新开做时，充能0.5秒。","spec":{"idle_start_charge":0.5},"stat_info":{"idle_start_charge":{"label":"每次空闲开工充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"idle_start_charge","label":"每次空闲开工充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"cooler_9_5","level":9,"status":"重构测试稿","name":"深冷精备","text":"空闲满6秒后，下次开做再充能1.2秒。","spec":{"deep_cold_charge":1.2},"stat_info":{"deep_cold_charge":{"label":"6秒空闲额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"deep_cold_charge","label":"6秒空闲额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":1.2}]},{"id":"cooler_9_6","level":9,"status":"重构测试稿","name":"静候长摇","text":"饮品从空闲重新开做时，加速1秒。","spec":{"event_idle_start_self_haste":1},"stat_info":{"event_idle_start_self_haste":{"label":"每次空闲开工加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"event_idle_start_self_haste","label":"每次空闲开工加速","unit":"秒","base":0,"mode":"add","before":0,"after":1}]}],"name":"蓄冷待机柜","stat_info":{"ready_charge":{"label":"空闲准备充能","unit":"秒","base":1,"mode":"add"},"ready_haste":{"label":"空闲准备加速","unit":"秒","base":0,"mode":"add"},"first_idle_start_charge":{"label":"每饮品首次开做充能","unit":"秒","base":0,"mode":"add"},"idle_start_charge":{"label":"每次空闲开工充能","unit":"秒","base":0,"mode":"add"},"deep_cold_charge":{"label":"6秒空闲额外充能","unit":"秒","base":0,"mode":"add"},"event_idle_start_self_haste":{"label":"每次空闲开工加速","unit":"秒","base":0,"mode":"add"}},"purchase_price":44,"ordinary_growth":[0.05,0.08,0.11,0.14,0.17,0.2,0.23,0.26,0.29],"ordinary_attribute":"全店制作效率（比例）","primary_trigger":"空闲满时","primary_reward":"储存下次开工","curve_status":"测试提案；与关键等级能力分开累计","original_name":"预冷备料柜","flavor":"全店唯一把摸鱼写进岗位职责的。","art_brief":"矮宽保温柜、单个冷媒储槽与沙漏；把空闲存成下一次开工优势。","art_path":"art/cooler-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["空闲","充能","加速"],"basic_topics":["orders","growth"]},{"id":"linkage","kind":"设备","base":"出杯：其他饮品各充能0.2秒。","summary":"一款出杯，帮助其他忙着的饮品。","role":"一款出杯，帮助其他忙着的饮品。","example":"珍珠出杯时，忙着的乌龙和葡萄各充能0.2秒；空闲的柠檬不受影响。","weakness":"只有一款饮品在做时，没有基础收益。","partners":["tangerine","orange","pulse"],"upgrades":[{"id":"linkage_3_1","level":3,"status":"重构测试稿","name":"接力更快","text":"出杯帮助其他饮品的充能增加0.2秒。","spec":{"link_charge":0.2},"stat_info":{"link_charge":{"label":"出杯支援充能","unit":"秒","base":0.2,"mode":"add"}},"changes":[{"key":"link_charge","label":"出杯支援充能","unit":"秒","base":0.2,"mode":"add","before":0.2,"after":0.4}]},{"id":"linkage_3_2","level":3,"status":"重构测试稿","name":"交单助摇","text":"交单：其他饮品各加速0.5秒。","spec":{"order_other_haste":0.5},"stat_info":{"order_other_haste":{"label":"交单支援加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_other_haste","label":"交单支援加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"linkage_3_3","level":3,"status":"重构测试稿","name":"顺手备果","text":"出杯：其他果茶各获得1份备料。","spec":{"event_cup_other_fruit_prep":1},"stat_info":{"event_cup_other_fruit_prep":{"label":"出杯支援其他果茶备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"event_cup_other_fruit_prep","label":"出杯支援其他果茶备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"linkage_3_4","level":3,"status":"重构测试稿","name":"出杯轻摇","text":"出杯：其他饮品各加速0.2秒。","spec":{"link_haste":0.2},"stat_info":{"link_haste":{"label":"出杯支援加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"link_haste","label":"出杯支援加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.2}]},{"id":"linkage_3_5","level":3,"status":"重构测试稿","name":"交单快推","text":"交单：其他饮品各充能0.25秒。","spec":{"order_other_charge":0.25},"stat_info":{"order_other_charge":{"label":"交单支援充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_other_charge","label":"交单支援充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.25}]},{"id":"linkage_3_6","level":3,"status":"重构测试稿","name":"开工传力","text":"饮品从空闲重新开做时，其他饮品各充能0.2秒。","spec":{"idle_start_other_charge":0.2},"stat_info":{"idle_start_other_charge":{"label":"空闲开工支援充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"idle_start_other_charge","label":"空闲开工支援充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.2}]},{"id":"linkage_6_1","level":6,"status":"重构测试稿","name":"接力更稳","text":"出杯帮助其他饮品的充能增加0.3秒。","spec":{"link_charge":0.3},"stat_info":{"link_charge":{"label":"出杯支援充能","unit":"秒","base":0.2,"mode":"add"}},"changes":[{"key":"link_charge","label":"出杯支援充能","unit":"秒","base":0.2,"mode":"add","before":0.2,"after":0.5}]},{"id":"linkage_6_2","level":6,"status":"重构测试稿","name":"交单合摇","text":"交单：其他饮品各加速0.8秒。","spec":{"order_other_haste":0.8},"stat_info":{"order_other_haste":{"label":"交单支援加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_other_haste","label":"交单支援加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"linkage_6_3","level":6,"status":"重构测试稿","name":"接力备果","text":"出杯：其他果茶各获得1份备料。","spec":{"event_cup_other_fruit_prep":1},"stat_info":{"event_cup_other_fruit_prep":{"label":"出杯支援其他果茶备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"event_cup_other_fruit_prep","label":"出杯支援其他果茶备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"linkage_6_4","level":6,"status":"重构测试稿","name":"出杯合摇","text":"出杯：其他饮品各加速0.35秒。","spec":{"link_haste":0.35},"stat_info":{"link_haste":{"label":"出杯支援加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"link_haste","label":"出杯支援加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.35}]},{"id":"linkage_6_5","level":6,"status":"重构测试稿","name":"交单合推","text":"交单：其他饮品各充能0.4秒。","spec":{"order_other_charge":0.4},"stat_info":{"order_other_charge":{"label":"交单支援充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_other_charge","label":"交单支援充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.4}]},{"id":"linkage_6_6","level":6,"status":"重构测试稿","name":"开工接力","text":"饮品从空闲重新开做时，其他饮品各充能0.35秒。","spec":{"idle_start_other_charge":0.35},"stat_info":{"idle_start_other_charge":{"label":"空闲开工支援充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"idle_start_other_charge","label":"空闲开工支援充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.35}]},{"id":"linkage_9_1","level":9,"status":"重构测试稿","name":"接力更强","text":"出杯帮助其他饮品的充能增加0.45秒。","spec":{"link_charge":0.45},"stat_info":{"link_charge":{"label":"出杯支援充能","unit":"秒","base":0.2,"mode":"add"}},"changes":[{"key":"link_charge","label":"出杯支援充能","unit":"秒","base":0.2,"mode":"add","before":0.2,"after":0.65}]},{"id":"linkage_9_2","level":9,"status":"重构测试稿","name":"交单齐摇","text":"交单：其他饮品各加速1.2秒。","spec":{"order_other_haste":1.2},"stat_info":{"order_other_haste":{"label":"交单支援加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_other_haste","label":"交单支援加速","unit":"秒","base":0,"mode":"add","before":0,"after":1.2}]},{"id":"linkage_9_3","level":9,"status":"重构测试稿","name":"齐心备果","text":"出杯：其他果茶各获得1份备料。","spec":{"event_cup_other_fruit_prep":1},"stat_info":{"event_cup_other_fruit_prep":{"label":"出杯支援其他果茶备料","unit":"份","base":0,"mode":"add"}},"changes":[{"key":"event_cup_other_fruit_prep","label":"出杯支援其他果茶备料","unit":"份","base":0,"mode":"add","before":0,"after":1}],"shared_family":"共用触发与直接效果（有意复用）"},{"id":"linkage_9_4","level":9,"status":"重构测试稿","name":"出杯齐摇","text":"出杯：其他饮品各加速0.5秒。","spec":{"link_haste":0.5},"stat_info":{"link_haste":{"label":"出杯支援加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"link_haste","label":"出杯支援加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"linkage_9_5","level":9,"status":"重构测试稿","name":"交单齐推","text":"交单：其他饮品各充能0.6秒。","spec":{"order_other_charge":0.6},"stat_info":{"order_other_charge":{"label":"交单支援充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"order_other_charge","label":"交单支援充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.6}]},{"id":"linkage_9_6","level":9,"status":"重构测试稿","name":"开工合力","text":"饮品从空闲重新开做时，其他饮品各充能0.5秒。","spec":{"idle_start_other_charge":0.5},"stat_info":{"idle_start_other_charge":{"label":"空闲开工支援充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"idle_start_other_charge","label":"空闲开工支援充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]}],"name":"联动操作台","stat_info":{"link_charge":{"label":"出杯支援充能","unit":"秒","base":0.2,"mode":"add"},"order_other_haste":{"label":"交单支援加速","unit":"秒","base":0,"mode":"add"},"event_cup_other_fruit_prep":{"label":"出杯支援其他果茶备料","unit":"份","base":0,"mode":"add"},"link_haste":{"label":"出杯支援加速","unit":"秒","base":0,"mode":"add"},"order_other_charge":{"label":"交单支援充能","unit":"秒","base":0,"mode":"add"},"idle_start_other_charge":{"label":"空闲开工支援充能","unit":"秒","base":0,"mode":"add"}},"purchase_price":44,"ordinary_growth":[0.04,0.06,0.08,0.1,0.12,0.14,0.16,0.18,0.2],"ordinary_attribute":"全店制作效率（比例）","primary_trigger":"其他线出杯","primary_reward":"跨线充能","curve_status":"测试提案；与关键等级能力分开累计","original_name":"联动操作台","flavor":"装好以后，店长再也不能偷偷做一杯了。","art_brief":"三分支Y型操作台，杯铃一响把能量传到其他支路；跨线而非同线加速。","art_path":"art/linkage-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["出杯","交单","空闲","充能","加速","备料"],"basic_topics":["orders","growth","types"]},{"id":"batch","kind":"设备","base":"一单从第2杯起，每杯开做时充能0.8秒。","summary":"同一单多做几杯，省下重复步骤。","role":"同一单多做几杯，省下重复步骤。","example":"一单买3杯，第1杯照常，第2、3杯开做时各充能0.8秒。","weakness":"一单只买1杯时，基础能力没有收益。","partners":["pearl","sales","student"],"upgrades":[{"id":"batch_3_1","level":3,"status":"重构测试稿","name":"分装熟练","text":"同单第2杯起的充能增加0.2秒。","spec":{"repeat_charge":0.2},"stat_info":{"repeat_charge":{"label":"后续杯开做充能","unit":"秒","base":0.8,"mode":"add"}},"changes":[{"key":"repeat_charge","label":"后续杯开做充能","unit":"秒","base":0.8,"mode":"add","before":0.8,"after":1.0}]},{"id":"batch_3_2","level":3,"status":"重构测试稿","name":"三杯熟做","text":"同一单从第3杯起，开做时再充能0.4秒。","spec":{"third_charge":0.4},"stat_info":{"third_charge":{"label":"第3杯起额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"third_charge","label":"第3杯起额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.4}]},{"id":"batch_3_3","level":3,"status":"重构测试稿","name":"团单预热","text":"一单买多杯时，第一杯开做加速0.8秒。","spec":{"multi_first_haste":0.8},"stat_info":{"multi_first_haste":{"label":"多杯单首杯加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"multi_first_haste","label":"多杯单首杯加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"batch_3_4","level":3,"status":"重构测试稿","name":"批次收尾","text":"一单买多杯时，最后一杯开做再充能0.4秒。","spec":{"multi_tail_charge":0.4},"stat_info":{"multi_tail_charge":{"label":"最后一杯额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"multi_tail_charge","label":"最后一杯额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.4}]},{"id":"batch_3_5","level":3,"status":"重构测试稿","name":"批量轻摇","text":"同一单从第2杯起，开做时加速0.5秒。","spec":{"repeat_haste":0.5},"stat_info":{"repeat_haste":{"label":"后续杯开做加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"repeat_haste","label":"后续杯开做加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"batch_3_6","level":3,"status":"重构测试稿","name":"团单接摇","text":"交单：若买了多杯，该饮品加速0.8秒。","spec":{"multi_order_haste":0.8},"stat_info":{"multi_order_haste":{"label":"多杯单交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"multi_order_haste","label":"多杯单交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"batch_6_1","level":6,"status":"重构测试稿","name":"分装巧练","text":"同单第2杯起的充能增加0.35秒。","spec":{"repeat_charge":0.35},"stat_info":{"repeat_charge":{"label":"后续杯开做充能","unit":"秒","base":0.8,"mode":"add"}},"changes":[{"key":"repeat_charge","label":"后续杯开做充能","unit":"秒","base":0.8,"mode":"add","before":0.8,"after":1.15}]},{"id":"batch_6_2","level":6,"status":"重构测试稿","name":"三杯巧做","text":"同一单从第3杯起，开做时再充能0.7秒。","spec":{"third_charge":0.7},"stat_info":{"third_charge":{"label":"第3杯起额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"third_charge","label":"第3杯起额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.7}]},{"id":"batch_6_3","level":6,"status":"重构测试稿","name":"团单暖机","text":"一单买多杯时，第一杯开做加速1.2秒。","spec":{"multi_first_haste":1.2},"stat_info":{"multi_first_haste":{"label":"多杯单首杯加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"multi_first_haste","label":"多杯单首杯加速","unit":"秒","base":0,"mode":"add","before":0,"after":1.2}]},{"id":"batch_6_4","level":6,"status":"重构测试稿","name":"批次快收","text":"一单买多杯时，最后一杯开做再充能0.7秒。","spec":{"multi_tail_charge":0.7},"stat_info":{"multi_tail_charge":{"label":"最后一杯额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"multi_tail_charge","label":"最后一杯额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.7}]},{"id":"batch_6_5","level":6,"status":"重构测试稿","name":"批量快摇","text":"同一单从第2杯起，开做时加速0.8秒。","spec":{"repeat_haste":0.8},"stat_info":{"repeat_haste":{"label":"后续杯开做加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"repeat_haste","label":"后续杯开做加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"batch_6_6","level":6,"status":"重构测试稿","name":"团单续摇","text":"交单：若买了多杯，该饮品加速1.2秒。","spec":{"multi_order_haste":1.2},"stat_info":{"multi_order_haste":{"label":"多杯单交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"multi_order_haste","label":"多杯单交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":1.2}]},{"id":"batch_9_1","level":9,"status":"重构测试稿","name":"分装精练","text":"同单第2杯起的充能增加0.55秒。","spec":{"repeat_charge":0.55},"stat_info":{"repeat_charge":{"label":"后续杯开做充能","unit":"秒","base":0.8,"mode":"add"}},"changes":[{"key":"repeat_charge","label":"后续杯开做充能","unit":"秒","base":0.8,"mode":"add","before":0.8,"after":1.35}]},{"id":"batch_9_2","level":9,"status":"重构测试稿","name":"三杯精做","text":"同一单从第3杯起，开做时再充能1秒。","spec":{"third_charge":1},"stat_info":{"third_charge":{"label":"第3杯起额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"third_charge","label":"第3杯起额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":1}]},{"id":"batch_9_3","level":9,"status":"重构测试稿","name":"团单热机","text":"一单买多杯时，第一杯开做加速2秒。","spec":{"multi_first_haste":2},"stat_info":{"multi_first_haste":{"label":"多杯单首杯加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"multi_first_haste","label":"多杯单首杯加速","unit":"秒","base":0,"mode":"add","before":0,"after":2}]},{"id":"batch_9_4","level":9,"status":"重构测试稿","name":"批次稳收","text":"一单买多杯时，最后一杯开做再充能1秒。","spec":{"multi_tail_charge":1},"stat_info":{"multi_tail_charge":{"label":"最后一杯额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"multi_tail_charge","label":"最后一杯额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":1}]},{"id":"batch_9_5","level":9,"status":"重构测试稿","name":"批量长摇","text":"同一单从第2杯起，开做时加速1.2秒。","spec":{"repeat_haste":1.2},"stat_info":{"repeat_haste":{"label":"后续杯开做加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"repeat_haste","label":"后续杯开做加速","unit":"秒","base":0,"mode":"add","before":0,"after":1.2}]},{"id":"batch_9_6","level":9,"status":"重构测试稿","name":"团单合摇","text":"交单：若买了多杯，该饮品加速2秒。","spec":{"multi_order_haste":2},"stat_info":{"multi_order_haste":{"label":"多杯单交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"multi_order_haste","label":"多杯单交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":2}]}],"name":"多杯分装台","stat_info":{"repeat_charge":{"label":"后续杯开做充能","unit":"秒","base":0.8,"mode":"add"},"third_charge":{"label":"第3杯起额外充能","unit":"秒","base":0,"mode":"add"},"multi_first_haste":{"label":"多杯单首杯加速","unit":"秒","base":0,"mode":"add"},"multi_tail_charge":{"label":"最后一杯额外充能","unit":"秒","base":0,"mode":"add"},"repeat_haste":{"label":"后续杯开做加速","unit":"秒","base":0,"mode":"add"},"multi_order_haste":{"label":"多杯单交单加速","unit":"秒","base":0,"mode":"add"}},"purchase_price":44,"ordinary_growth":[0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.1,0.11],"ordinary_attribute":"全店制作效率（比例）","primary_trigger":"同单后续杯开工","primary_reward":"批量省工","curve_status":"测试提案；与关键等级能力分开累计","original_name":"批量备料台","flavor":"它不接散活——至少它自己这么认为。","art_brief":"宽横台同一张小票下排列三只杯，一根分装管；同单第二杯起省工。","art_path":"art/batch-concept-v2.png","art_status":"概念配图已生成，待用户审阅","keywords":["交单","充能","加速"],"basic_topics":["orders","growth","addon"]},{"id":"starter","kind":"设备","base":"只买1杯的订单，开做时加速0.8秒。","summary":"专门加快只买一杯的小单。","role":"专门加快只买一杯的小单。","example":"一单只买1杯，开做就加速0.8秒；被推荐加买成2杯后不触发。","weakness":"团单或加购会让订单失去单杯条件。","partners":["tangerine","orange","promoter"],"upgrades":[{"id":"starter_3_1","level":3,"status":"重构测试稿","name":"单杯轻启","text":"单杯订单开做时的加速增加0.5秒。","spec":{"single_haste":0.5},"stat_info":{"single_haste":{"label":"单杯单开做加速","unit":"秒","base":0.8,"mode":"add"}},"changes":[{"key":"single_haste","label":"单杯单开做加速","unit":"秒","base":0.8,"mode":"add","before":0.8,"after":1.3}]},{"id":"starter_3_2","level":3,"status":"重构测试稿","name":"单杯快泡","text":"只买1杯的订单，开做时充能0.2秒。","spec":{"single_charge":0.2},"stat_info":{"single_charge":{"label":"单杯单开做充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"single_charge","label":"单杯单开做充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.2}]},{"id":"starter_3_3","level":3,"status":"重构测试稿","name":"歇后快启","text":"空闲后接到的单杯订单，开做时充能0.3秒。","spec":{"idle_single_charge":0.3},"stat_info":{"idle_single_charge":{"label":"空闲后单杯单额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"idle_single_charge","label":"空闲后单杯单额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.3}]},{"id":"starter_3_4","level":3,"status":"重构测试稿","name":"单杯接摇","text":"交单：若只买了1杯，该饮品加速0.6秒。","spec":{"single_order_haste":0.6},"stat_info":{"single_order_haste":{"label":"单杯单交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"single_order_haste","label":"单杯单交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.6}]},{"id":"starter_3_5","level":3,"status":"重构测试稿","name":"单杯接泡","text":"交单：若只买了1杯，该饮品充能0.25秒。","spec":{"single_order_charge":0.25},"stat_info":{"single_order_charge":{"label":"单杯单交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"single_order_charge","label":"单杯单交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.25}]},{"id":"starter_3_6","level":3,"status":"重构测试稿","name":"头杯先启","text":"每款饮品每天首个单杯订单，开做时充能0.5秒。","spec":{"first_single_charge":0.5},"stat_info":{"first_single_charge":{"label":"首个单杯单额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"first_single_charge","label":"首个单杯单额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"starter_6_1","level":6,"status":"重构测试稿","name":"单杯快启","text":"单杯订单开做时的加速增加0.8秒。","spec":{"single_haste":0.8},"stat_info":{"single_haste":{"label":"单杯单开做加速","unit":"秒","base":0.8,"mode":"add"}},"changes":[{"key":"single_haste","label":"单杯单开做加速","unit":"秒","base":0.8,"mode":"add","before":0.8,"after":1.6}]},{"id":"starter_6_2","level":6,"status":"重构测试稿","name":"单杯熟泡","text":"只买1杯的订单，开做时充能0.35秒。","spec":{"single_charge":0.35},"stat_info":{"single_charge":{"label":"单杯单开做充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"single_charge","label":"单杯单开做充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.35}]},{"id":"starter_6_3","level":6,"status":"重构测试稿","name":"歇后熟启","text":"空闲后接到的单杯订单，开做时充能0.5秒。","spec":{"idle_single_charge":0.5},"stat_info":{"idle_single_charge":{"label":"空闲后单杯单额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"idle_single_charge","label":"空闲后单杯单额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"starter_6_4","level":6,"status":"重构测试稿","name":"单杯续摇","text":"交单：若只买了1杯，该饮品加速1秒。","spec":{"single_order_haste":1},"stat_info":{"single_order_haste":{"label":"单杯单交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"single_order_haste","label":"单杯单交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":1}]},{"id":"starter_6_5","level":6,"status":"重构测试稿","name":"单杯续泡","text":"交单：若只买了1杯，该饮品充能0.45秒。","spec":{"single_order_charge":0.45},"stat_info":{"single_order_charge":{"label":"单杯单交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"single_order_charge","label":"单杯单交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.45}]},{"id":"starter_6_6","level":6,"status":"重构测试稿","name":"头杯抢启","text":"每款饮品每天首个单杯订单，开做时充能0.8秒。","spec":{"first_single_charge":0.8},"stat_info":{"first_single_charge":{"label":"首个单杯单额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"first_single_charge","label":"首个单杯单额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"starter_9_1","level":9,"status":"重构测试稿","name":"单杯畅启","text":"单杯订单开做时的加速增加1.2秒。","spec":{"single_haste":1.2},"stat_info":{"single_haste":{"label":"单杯单开做加速","unit":"秒","base":0.8,"mode":"add"}},"changes":[{"key":"single_haste","label":"单杯单开做加速","unit":"秒","base":0.8,"mode":"add","before":0.8,"after":2.0}]},{"id":"starter_9_2","level":9,"status":"重构测试稿","name":"单杯飞泡","text":"只买1杯的订单，开做时充能0.55秒。","spec":{"single_charge":0.55},"stat_info":{"single_charge":{"label":"单杯单开做充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"single_charge","label":"单杯单开做充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.55}]},{"id":"starter_9_3","level":9,"status":"重构测试稿","name":"歇后畅启","text":"空闲后接到的单杯订单，开做时充能0.8秒。","spec":{"idle_single_charge":0.8},"stat_info":{"idle_single_charge":{"label":"空闲后单杯单额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"idle_single_charge","label":"空闲后单杯单额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]},{"id":"starter_9_4","level":9,"status":"重构测试稿","name":"单杯长摇","text":"交单：若只买了1杯，该饮品加速1.5秒。","spec":{"single_order_haste":1.5},"stat_info":{"single_order_haste":{"label":"单杯单交单加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"single_order_haste","label":"单杯单交单加速","unit":"秒","base":0,"mode":"add","before":0,"after":1.5}]},{"id":"starter_9_5","level":9,"status":"重构测试稿","name":"单杯合泡","text":"交单：若只买了1杯，该饮品充能0.7秒。","spec":{"single_order_charge":0.7},"stat_info":{"single_order_charge":{"label":"单杯单交单充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"single_order_charge","label":"单杯单交单充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.7}]},{"id":"starter_9_6","level":9,"status":"重构测试稿","name":"头杯飞启","text":"每款饮品每天首个单杯订单，开做时充能1.2秒。","spec":{"first_single_charge":1.2},"stat_info":{"first_single_charge":{"label":"首个单杯单额外充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"first_single_charge","label":"首个单杯单额外充能","unit":"秒","base":0,"mode":"add","before":0,"after":1.2}]}],"name":"单杯快启台","stat_info":{"single_haste":{"label":"单杯单开做加速","unit":"秒","base":0.8,"mode":"add"},"single_charge":{"label":"单杯单开做充能","unit":"秒","base":0,"mode":"add"},"idle_single_charge":{"label":"空闲后单杯单额外充能","unit":"秒","base":0,"mode":"add"},"single_order_haste":{"label":"单杯单交单加速","unit":"秒","base":0,"mode":"add"},"single_order_charge":{"label":"单杯单交单充能","unit":"秒","base":0,"mode":"add"},"first_single_charge":{"label":"首个单杯单额外充能","unit":"秒","base":0,"mode":"add"}},"purchase_price":44,"ordinary_growth":[0.05,0.07,0.09,0.11,0.13,0.15,0.17,0.19,0.21],"ordinary_attribute":"全店制作效率（比例）","primary_trigger":"单杯订单开工","primary_reward":"短单启动","curve_status":"测试提案；与关键等级能力分开累计","original_name":"快速启动台","flavor":"隔壁还在问“几杯”，它已经收工了。","art_brief":"只有一个杯位的小型快启台，弹起的杠杆与前冲线条；单杯订单专用。","art_path":"art/starter-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["交单","空闲","充能","加速"],"basic_topics":["orders","growth","addon"]},{"id":"pulse","kind":"设备","base":"每过6秒，所有饮品加速1秒。","summary":"按固定节奏，一起推动忙着的饮品。","role":"按固定节奏，一起推动忙着的饮品。","example":"营业第6秒时，忙着的奶茶和果茶一起加速1秒；空闲饮品不储存帮助。","weakness":"发动时饮品空闲，就会错过这一轮帮助。","partners":["mixer","linkage","jasmine"],"upgrades":[{"id":"pulse_3_1","level":3,"status":"重构测试稿","name":"节拍延长","text":"每次定时加速额外延长0.5秒。","spec":{"pulse_haste":0.5},"stat_info":{"pulse_haste":{"label":"每次定时加速","unit":"秒","base":1,"mode":"add"}},"changes":[{"key":"pulse_haste","label":"每次定时加速","unit":"秒","base":1,"mode":"add","before":1,"after":1.5}]},{"id":"pulse_3_2","level":3,"status":"重构测试稿","name":"节拍推进","text":"定时加速时，所有饮品再充能0.15秒。","spec":{"pulse_charge":0.15},"stat_info":{"pulse_charge":{"label":"每次定时充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"pulse_charge","label":"每次定时充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.15}]},{"id":"pulse_3_3","level":3,"status":"重构测试稿","name":"双线合拍","text":"同时至少2款饮品在做时，定时加速再延长0.4秒。","spec":{"two_line_pulse_haste":0.4},"stat_info":{"two_line_pulse_haste":{"label":"双忙线额外定时加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"two_line_pulse_haste","label":"双忙线额外定时加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.4}]},{"id":"pulse_3_4","level":3,"status":"重构测试稿","name":"三线接拍","text":"同时至少3款饮品在做时，定时再充能0.2秒。","spec":{"three_line_pulse_charge":0.2},"stat_info":{"three_line_pulse_charge":{"label":"三忙线额外定时充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"three_line_pulse_charge","label":"三忙线额外定时充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.2}]},{"id":"pulse_3_5","level":3,"status":"重构测试稿","name":"早响一拍","text":"每天第一次定时帮助提前到第4秒；之后仍每6秒一次。","spec":{"first_pulse_time":4},"stat_info":{"first_pulse_time":{"label":"第一次定时帮助","unit":"秒","base":6,"mode":"min"}},"changes":[{"key":"first_pulse_time","label":"第一次定时帮助","unit":"秒","base":6,"mode":"min","before":6,"after":4}]},{"id":"pulse_3_6","level":3,"status":"重构测试稿","name":"末班一拍","text":"营业剩5秒以内时，定时帮助再充能0.3秒。","spec":{"late_pulse_charge":0.3},"stat_info":{"late_pulse_charge":{"label":"末段额外定时充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"late_pulse_charge","label":"末段额外定时充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.3}]},{"id":"pulse_6_1","level":6,"status":"重构测试稿","name":"节拍舒展","text":"每次定时加速额外延长0.8秒。","spec":{"pulse_haste":0.8},"stat_info":{"pulse_haste":{"label":"每次定时加速","unit":"秒","base":1,"mode":"add"}},"changes":[{"key":"pulse_haste","label":"每次定时加速","unit":"秒","base":1,"mode":"add","before":1,"after":1.8}]},{"id":"pulse_6_2","level":6,"status":"重构测试稿","name":"节拍快推","text":"定时加速时，所有饮品再充能0.25秒。","spec":{"pulse_charge":0.25},"stat_info":{"pulse_charge":{"label":"每次定时充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"pulse_charge","label":"每次定时充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.25}]},{"id":"pulse_6_3","level":6,"status":"重构测试稿","name":"双线同拍","text":"同时至少2款饮品在做时，定时加速再延长0.7秒。","spec":{"two_line_pulse_haste":0.7},"stat_info":{"two_line_pulse_haste":{"label":"双忙线额外定时加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"two_line_pulse_haste","label":"双忙线额外定时加速","unit":"秒","base":0,"mode":"add","before":0,"after":0.7}]},{"id":"pulse_6_4","level":6,"status":"重构测试稿","name":"三线合拍","text":"同时至少3款饮品在做时，定时再充能0.35秒。","spec":{"three_line_pulse_charge":0.35},"stat_info":{"three_line_pulse_charge":{"label":"三忙线额外定时充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"three_line_pulse_charge","label":"三忙线额外定时充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.35}]},{"id":"pulse_6_5","level":6,"status":"重构测试稿","name":"早响两拍","text":"每天第一次定时帮助提前到第3秒；之后仍每6秒一次。","spec":{"first_pulse_time":3},"stat_info":{"first_pulse_time":{"label":"第一次定时帮助","unit":"秒","base":6,"mode":"min"}},"changes":[{"key":"first_pulse_time","label":"第一次定时帮助","unit":"秒","base":6,"mode":"min","before":6,"after":3}]},{"id":"pulse_6_6","level":6,"status":"重构测试稿","name":"末班快拍","text":"营业剩5秒以内时，定时帮助再充能0.5秒。","spec":{"late_pulse_charge":0.5},"stat_info":{"late_pulse_charge":{"label":"末段额外定时充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"late_pulse_charge","label":"末段额外定时充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"pulse_9_1","level":9,"status":"重构测试稿","name":"节拍绵长","text":"每次定时加速额外延长1.2秒。","spec":{"pulse_haste":1.2},"stat_info":{"pulse_haste":{"label":"每次定时加速","unit":"秒","base":1,"mode":"add"}},"changes":[{"key":"pulse_haste","label":"每次定时加速","unit":"秒","base":1,"mode":"add","before":1,"after":2.2}]},{"id":"pulse_9_2","level":9,"status":"重构测试稿","name":"节拍强推","text":"定时加速时，所有饮品再充能0.4秒。","spec":{"pulse_charge":0.4},"stat_info":{"pulse_charge":{"label":"每次定时充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"pulse_charge","label":"每次定时充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.4}]},{"id":"pulse_9_3","level":9,"status":"重构测试稿","name":"双线齐拍","text":"同时至少2款饮品在做时，定时加速再延长1秒。","spec":{"two_line_pulse_haste":1},"stat_info":{"two_line_pulse_haste":{"label":"双忙线额外定时加速","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"two_line_pulse_haste","label":"双忙线额外定时加速","unit":"秒","base":0,"mode":"add","before":0,"after":1}]},{"id":"pulse_9_4","level":9,"status":"重构测试稿","name":"三线齐拍","text":"同时至少3款饮品在做时，定时再充能0.5秒。","spec":{"three_line_pulse_charge":0.5},"stat_info":{"three_line_pulse_charge":{"label":"三忙线额外定时充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"three_line_pulse_charge","label":"三忙线额外定时充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.5}]},{"id":"pulse_9_5","level":9,"status":"重构测试稿","name":"早响三拍","text":"每天第一次定时帮助提前到第2秒；之后仍每6秒一次。","spec":{"first_pulse_time":2},"stat_info":{"first_pulse_time":{"label":"第一次定时帮助","unit":"秒","base":6,"mode":"min"}},"changes":[{"key":"first_pulse_time","label":"第一次定时帮助","unit":"秒","base":6,"mode":"min","before":6,"after":2}]},{"id":"pulse_9_6","level":9,"status":"重构测试稿","name":"末班强拍","text":"营业剩5秒以内时，定时帮助再充能0.8秒。","spec":{"late_pulse_charge":0.8},"stat_info":{"late_pulse_charge":{"label":"末段额外定时充能","unit":"秒","base":0,"mode":"add"}},"changes":[{"key":"late_pulse_charge","label":"末段额外定时充能","unit":"秒","base":0,"mode":"add","before":0,"after":0.8}]}],"name":"定时增压器","stat_info":{"pulse_haste":{"label":"每次定时加速","unit":"秒","base":1,"mode":"add"},"pulse_charge":{"label":"每次定时充能","unit":"秒","base":0,"mode":"add"},"two_line_pulse_haste":{"label":"双忙线额外定时加速","unit":"秒","base":0,"mode":"add"},"three_line_pulse_charge":{"label":"三忙线额外定时充能","unit":"秒","base":0,"mode":"add"},"first_pulse_time":{"label":"第一次定时帮助","unit":"秒","base":6,"mode":"min"},"late_pulse_charge":{"label":"末段额外定时充能","unit":"秒","base":0,"mode":"add"}},"purchase_price":44,"ordinary_growth":[0.05,0.065,0.08,0.095,0.11,0.125,0.14,0.16,0.18],"ordinary_attribute":"全店制作效率（比例）","primary_trigger":"固定营业节拍","primary_reward":"全店同步加速","curve_status":"测试提案；与关键等级能力分开累计","original_name":"定时增压器","flavor":"准点响一次，比店长的开会通知靠谱。","art_brief":"圆形无数字钟盘与中央压鼓，环状波纹向外扩散；按时同步爆发。","art_path":"art/pulse-concept.png","art_status":"概念配图已生成，待用户审阅","keywords":["充能","加速"],"basic_topics":["orders","growth"]}]}; global.MINITOOL_FINGERPRINT = "260b55224c186404af0f944c6a3ba9f4402cf8fba47e2cc96bb96f421f81f677"; }(typeof window !== 'undefined' ? window : globalThis));
+(function (root) {
+  'use strict';
+  var catalog = root.MINITOOL_CATALOG, CAT = {}, upgrades = {}, INFO = {};
+  catalog.cards.forEach(function (card) {
+    CAT[card.id] = card; INFO[card.id] = {};
+    card.upgrades.forEach(function (u) {
+      upgrades[u.id] = {card: card.id, upgrade: u};
+      Object.keys(u.stat_info).forEach(function (key) { INFO[card.id][key] = u.stat_info[key]; });
+    });
+  });
+  function clone(value) { return JSON.parse(JSON.stringify(value)); }
+  function round_seconds(value) { return Math.floor(value + 0.5 + 1e-9); }
+  // Explicit serializable RNG. Random tapes are solely for Python differential QA.
+  function Rng(seed) { this.state = (Math.abs(Math.floor(Number(seed) || 1)) % 2147483646) + 1; this.tape = null; this.tapeIndex = 0; }
+  Rng.prototype.random = function () {
+    if (this.tape) {
+      if (this.tapeIndex >= this.tape.length) throw Error('Differential random tape exhausted');
+      return this.tape[this.tapeIndex++];
+    }
+    this.state = (this.state * 48271) % 2147483647;
+    return this.state / 2147483647;
+  };
+  Rng.prototype.int = function (max) { return Math.floor(this.random() * max); };
+  Rng.prototype.randrange = function (max) { return this.int(max); };
+  Rng.prototype.randint = function (low, high) { return low + this.int(high - low + 1); };
+  Rng.prototype.choice = function (values) { if (!values.length) throw Error('Empty random choice'); return values[this.int(values.length)]; };
+  Rng.prototype.weighted = function (values, weights) {
+    var sum = weights.reduce(function (n, w) { return n + w; }, 0), roll = this.random() * sum;
+    for (var i = 0; i < weights.length; i += 1) { roll -= weights[i]; if (roll < 0) return values[i]; }
+    return values[values.length - 1];
+  };
+  Rng.prototype.choices = function (values, weights, count) {
+    var result = []; for (var i = 0; i < (count || 1); i += 1) result.push(this.weighted(values, weights)); return result;
+  };
+  Rng.prototype.sample = function (values, count) { var pool = values.slice(), out = []; while (pool.length && out.length < count) out.push(pool.splice(this.int(pool.length), 1)[0]); return out; };
+  Rng.prototype.toJSON = function () { return {state: this.state, tape: this.tape, tapeIndex: this.tapeIndex}; };
+  Rng.fromJSON = function (payload) { var rng = new Rng(1); rng.state = payload.state; rng.tape = payload.tape || null; rng.tapeIndex = payload.tapeIndex || 0; return rng; };
+  function parameters(selected) {
+    var grouped = {};
+    selected.forEach(function(uid) { if (!upgrades[uid]) throw Error('Unknown upgrade: ' + uid); });
+    selected.slice().sort(function (a, b) { return upgrades[a].upgrade.level - upgrades[b].upgrade.level; }).forEach(function (uid) {
+      var entry = upgrades[uid]; if (!entry) throw Error('Unknown upgrade: ' + uid);
+      var u = entry.upgrade, p = grouped[entry.card] || (grouped[entry.card] = {});
+      Object.keys(u.spec).forEach(function (key) {
+        var info = INFO[entry.card][key], base = Object.prototype.hasOwnProperty.call(p, key) ? p[key] : info.base;
+        if (info.mode === 'min') p[key] = Math.min(base, u.spec[key]);
+        else if (info.mode === 'max') p[key] = Math.max(base, u.spec[key]);
+        else p[key] = (p[key] || 0) + u.spec[key];
+      });
+    });
+    return grouped;
+  }
+  function effective_value(cid, key, params) {
+    var info = INFO[cid][key], has = Object.prototype.hasOwnProperty.call(params, key);
+    var value = info.mode === 'add' ? info.base + (params[key] || 0) : (has ? params[key] : info.base);
+    if (key === 'open_prep' || key === 'fruit_open_prep') value = Math.min(3, value);
+    if (info.unit === '%' && /chance|refer|addon/.test(key)) value = Math.min(1, value);
+    return value;
+  }
+  function preview_changes(cid, selected, uid) {
+    var entry = upgrades[uid]; if (!entry || entry.card !== cid) throw Error('Unknown upgrade');
+    var lower = selected.filter(function (id) { return upgrades[id].card === cid && upgrades[id].upgrade.level < entry.upgrade.level; });
+    var before = parameters(lower)[cid] || {}, after = parameters(lower.concat([uid]))[cid] || {};
+    return Object.keys(entry.upgrade.spec).map(function (key) { var info = clone(INFO[cid][key]); info.key = key; info.before = effective_value(cid, key, before); info.after = effective_value(cid, key, after); return info; });
+  }
+  var COUNTS = [7,8,10,11,14,16,18,20,22,24,26,28,30,32,34,36];
+  var RENTS = {4:130,8:300,12:550,16:850};
+  function market_for(day, focus) {
+    var main = day <= 4 ? [0.85,0.65,0.5,0.4][day-1] : 0.5;
+    var weights = [(1-main)/2,(1-main)/2,(1-main)/2]; weights[focus] = main;
+    return {line_weights: weights, grade_range: day < 3 ? [1,1] : day <= 4 ? [2,3] : day <= 8 ? [3,5] : day <= 12 ? [5,8] : [8,11], cup_weights: day === 1 ? [0.92,0.08,0] : day <= 3 ? [0.8,0.18,0.02] : day <= 8 ? [0.6,0.3,0.1] : [0.5,0.35,0.15], arrival_gap: 0.25, student_share: 0.3, milk_share: 0.5};
+  }
+  var specKeys = {};
+  Object.keys(upgrades).forEach(function(uid) { Object.keys(upgrades[uid].upgrade.spec).forEach(function(key) { specKeys[key] = true; }); });
+  root.MinitoolRules = {CAT: CAT, INFO: INFO, upgrades: upgrades, parameters: parameters, preview_changes: preview_changes, effective_value: effective_value, round_seconds: round_seconds, clone: clone, Rng: Rng, RATING_BONUS: {normal:0,satisfied:1,perfect:2}, market_for: market_for, constants: {KINDS:['饮品','员工','设备'], CAPS:[null,[1,1,1],[2,1,1],[2,2,1],[3,2,2],[4,3,2],[5,3,3]], EXPAND:[0,0,50,80,150,250,400], COUNTS:COUNTS, RENTS:RENTS, SUPPORTED_SPEC_KEYS:Object.keys(specKeys).sort()}};
+}(typeof window !== 'undefined' ? window : this));
+
+(function (root) {
+  'use strict';
+
+  var RELICS = [
+    {
+      id: 'haste_mint',
+      name: '极速印钞机',
+      icon: '🖨️',
+      tag: '加速流',
+      color: '#ff9d2e',
+      summary: '加速状态下出杯每杯额外 +¥3，且 25% 概率暴击（本杯杯价翻倍）。'
+    },
+    {
+      id: 'bulk_feast',
+      name: '大单狂潮',
+      icon: '🧺',
+      tag: '大单流',
+      color: '#f26b4e',
+      summary: '2 杯及以上订单，每多 1 杯整单售价 +25%（2杯+25%，3杯+50%，4杯+75%）。'
+    },
+    {
+      id: 'perfect_bell',
+      name: '完美金铃',
+      icon: '🔔',
+      tag: '好评流',
+      color: '#ffd452',
+      summary: '「完美」评价奖金升为 ¥8（原 ¥2），且交单为全店制作中饮品充能 +0.5秒。'
+    },
+    {
+      id: 'fruit_vault',
+      name: '鲜果冷库',
+      icon: '🧊',
+      tag: '果茶流',
+      color: '#9b6bff',
+      summary: '果茶备料上限 +2（3→5），且每日打烊后保留全部备料到次日。'
+    },
+    {
+      id: 'refresh_gold',
+      name: '进货回扣',
+      icon: '🪙',
+      tag: '经济流',
+      color: '#34b37e',
+      summary: '每次商店刷新（含免费刷新），本局所有饮品每杯永久 +¥0.5。'
+    },
+    {
+      id: 'overtime_neon',
+      name: '深夜霓虹灯',
+      icon: '🌙',
+      tag: '加班流',
+      color: '#5a6bff',
+      summary: '打烊加班时长 +4秒，且加班期间交单总收入 ×1.5。'
+    },
+    {
+      id: 'house_special',
+      name: '霸王招牌',
+      icon: '👑',
+      tag: '万能流',
+      color: '#ff70a6',
+      summary: '顾客想点的品类未上阵时，60% 概率改点你等级最高的在阵饮品。'
+    },
+    {
+      id: 'turbo_gear',
+      name: '涡轮增压',
+      icon: '⚙️',
+      tag: '设备流',
+      color: '#4ea8ff',
+      summary: '所有设备触发的「充能」与「加速」效果 +40%。'
+    },
+    {
+      id: 'vip_tip',
+      name: '熟客打赏罐',
+      icon: '🫙',
+      tag: '好评流',
+      color: '#ffbe3d',
+      summary: '「满意 / 完美」评价额外获得 15% 小费（向上取整），且顾客等级要求 -1。'
+    },
+    {
+      id: 'quick_open',
+      name: '开门红礼炮',
+      icon: '🧨',
+      tag: '快手流',
+      color: '#ff5c5c',
+      summary: '每天前 4 位下单顾客的第一杯开做充能 +1.2秒，并获得 2秒 加速。'
+    },
+    {
+      id: 'bargain_badge',
+      name: '进货贵宾卡',
+      icon: '🎟️',
+      tag: '经济流',
+      color: '#2abf9e',
+      summary: '商店所有卡牌永久 8 折，每日免费刷新次数 +1。'
+    },
+    {
+      id: 'twin_cup',
+      name: '买一送半',
+      icon: '🧋',
+      tag: '大单流',
+      color: '#e67e22',
+      summary: '原本只买 1 杯的顾客有 35% 概率升为 2 杯，且该单每杯开做充能 +0.4秒。'
+    }
+  ];
+
+  var BY_ID = {};
+  RELICS.forEach(function (r) { BY_ID[r.id] = r; });
+
+  function get(id) { return BY_ID[id] || null; }
+
+  function rollChoices(owned, rng, count) {
+    var ownedSet = {};
+    (owned || []).forEach(function (id) { ownedSet[id] = true; });
+    var pool = RELICS.filter(function (r) { return !ownedSet[r.id]; }).map(function (r) { return r.id; });
+    return rng.sample(pool, Math.min(count || 3, pool.length));
+  }
+
+  root.MinitoolRelics = {
+    LIST: RELICS,
+    BY_ID: BY_ID,
+    get: get,
+    rollChoices: rollChoices
+  };
+}(typeof window !== 'undefined' ? window : globalThis));
+
+(function (root) {
+  'use strict';
+
+  var OPENING_EVENT = {
+    id: 'opening_day',
+    name: '新店试营业',
+    badge: '开张大吉',
+    icon: '🎉',
+    tone: 'good',
+    summary: '街坊们来尝鲜，节奏平稳，先买下你的第一杯招牌茶。',
+    shopMult: 1,
+    priceMult: 1
+  };
+
+  var DAILY_EVENTS = [
+    {
+      id: 'group_buy',
+      name: '午休团购潮',
+      badge: '大单奇遇',
+      icon: '📦',
+      tone: 'wild',
+      summary: '客流 -25%，但全员下单 2～3 杯大单！',
+      demandMult: 0.75,
+      cupWeights: [0, 0.45, 0.55]
+    },
+    {
+      id: 'morning_rush',
+      name: '赶时间早高峰',
+      badge: '疾风奇遇',
+      icon: '⚡',
+      tone: 'wild',
+      summary: '营业缩短 4 秒，但全店制作提速 +35%，全是小单！',
+      limitDelta: -4,
+      efficiencyAdd: 0.35,
+      cupWeights: [0.85, 0.15, 0]
+    },
+    {
+      id: 'food_blogger',
+      name: '网红探店日',
+      badge: '好评奇遇',
+      icon: '📸',
+      tone: 'wild',
+      summary: '顾客等级要求 +1，但「完美」评价小费 ×3！',
+      gradeAdd: 1,
+      perfectBonusMult: 3
+    },
+    {
+      id: 'wholesale_sale',
+      name: '批发特卖日',
+      badge: '抄底奇遇',
+      icon: '🏷️',
+      tone: 'good',
+      summary: '今日货架全卡 7 折，但营业收入 ×0.85。',
+      shopMult: 0.7,
+      incomeMult: 0.85
+    },
+    {
+      id: 'student_wave',
+      name: '放学学生潮',
+      badge: '客流奇遇',
+      icon: '🎒',
+      tone: 'good',
+      summary: '客流 +20%，且 80% 顾客为学生！',
+      demandMult: 1.2,
+      studentShare: 0.8
+    },
+    {
+      id: 'milk_craze',
+      name: '奶茶狂热日',
+      badge: '奶香奇遇',
+      icon: '🧋',
+      tone: 'good',
+      summary: '80% 顾客偏好奶香，且奶茶类每杯额外 +¥2！',
+      milkShare: 0.8,
+      milkCupBonus: 2
+    },
+    {
+      id: 'fresh_breeze',
+      name: '清爽果茶节',
+      badge: '果香奇遇',
+      icon: '🍋',
+      tone: 'good',
+      summary: '80% 顾客偏好清爽，果茶开局自带 +2 份备料！',
+      milkShare: 0.2,
+      fruitOpenPrep: 2
+    },
+    {
+      id: 'calm_street',
+      name: '暖阳街角日',
+      badge: '好天气',
+      icon: '☀️',
+      tone: 'good',
+      summary: '阳光正好，今日营业时间额外 +2 秒。',
+      limitDelta: 2
+    }
+  ];
+
+  var BOSS_EVENTS = [
+    {
+      id: 'boss_inspector',
+      name: '食评家抽查',
+      badge: '房租大考',
+      icon: '🧐',
+      tone: 'boss',
+      summary: '大考：全员等级要求 +1；每交 1 笔「完美」评价额外赏 ¥6！',
+      gradeAdd: 1,
+      perfectFlatBonus: 6
+    },
+    {
+      id: 'boss_rush_hour',
+      name: '爆单高峰考',
+      badge: '房租大考',
+      icon: '🔥',
+      tone: 'boss',
+      summary: '大考：客流 +30% 且进店极快；今日完成 ≥12 单额外奖 ¥60！',
+      demandMult: 1.3,
+      arrivalGap: 0.15,
+      rushGoalOrders: 12,
+      rushGoalBonus: 60
+    },
+    {
+      id: 'boss_big_orders',
+      name: '团建大单考',
+      badge: '房租大考',
+      icon: '🏢',
+      tone: 'boss',
+      summary: '大考：多杯大单暴增；今日零漏单零超时额外奖 ¥50！',
+      cupWeights: [0.15, 0.55, 0.3],
+      cleanGoalBonus: 50
+    },
+    {
+      id: 'boss_picky_flavor',
+      name: '挑嘴美食节',
+      badge: '房租大考',
+      icon: '🍽️',
+      tone: 'boss',
+      summary: '大考：普通评价 -¥2，但满意 / 完美整单收入 ×1.25！',
+      normalPenalty: 2,
+      goodOrderMult: 1.25
+    }
+  ];
+
+  var BY_ID = {};
+  BY_ID[OPENING_EVENT.id] = OPENING_EVENT;
+  DAILY_EVENTS.forEach(function (e) { BY_ID[e.id] = e; });
+  BOSS_EVENTS.forEach(function (e) { BY_ID[e.id] = e; });
+
+  function get(id) { return BY_ID[id] || OPENING_EVENT; }
+
+  function rollDaily(prevId, rng) {
+    var pool = DAILY_EVENTS.filter(function (e) { return e.id !== prevId; });
+    return rng.choice(pool).id;
+  }
+
+  function rollBoss(usedIds, rng) {
+    var used = {};
+    (usedIds || []).forEach(function (id) { used[id] = true; });
+    var pool = BOSS_EVENTS.filter(function (e) { return !used[e.id]; });
+    if (!pool.length) pool = BOSS_EVENTS.slice();
+    return rng.choice(pool).id;
+  }
+
+  root.MinitoolEvents = {
+    OPENING: OPENING_EVENT,
+    DAILY: DAILY_EVENTS,
+    BOSS: BOSS_EVENTS,
+    BY_ID: BY_ID,
+    get: get,
+    rollDaily: rollDaily,
+    rollBoss: rollBoss
+  };
+}(typeof window !== 'undefined' ? window : globalThis));
+
+(function (root) {
+  'use strict';
+  var R = root.MinitoolRules;
+  var CAT = R.CAT;
+  var DT = 0.025;
+  function clone(value) { return JSON.parse(JSON.stringify(value)); }
+  function own(obj, key, fallback) { return Object.prototype.hasOwnProperty.call(obj, key) ? obj[key] : fallback; }
+  function values(obj) { return Object.keys(obj).map(function (key) { return obj[key]; }); }
+  function truth(value) { return Array.isArray(value) ? value.length > 0 : !!value; }
+  function remaining(line) { return line.orders.reduce(function (n, order) { return n + order.cups - order.done; }, 0); }
+  function attachLine(line) {
+    Object.defineProperty(line, 'remaining', { configurable: true, enumerable: false, get: function () { return remaining(this); } });
+    return line;
+  }
+  function makeLine(id, level) {
+    return attachLine({ id: id, level: level, orders: [], work: 0, haste: 0, idle: 0, ready: 0, prep: 0,
+      sugar_progress: 0, sugar: 0, syrup_cup: false, duration: 0, cup_bonus: 0, pending_aroma: false, counters: {}, flags: {} });
+  }
+  function makeOrder(customer, id, quality, saved) {
+    return { customer: customer, drink: id, cups: customer.cups, done: 0, amount: 0, quality: quality,
+      addon: '', devices: new Set(), mixed: false, saved: saved, flags: {} };
+  }
+  function randoms(rng) {
+    var out = [];
+    for (var i = 0; i < 8; i += 1) out.push(rng.random());
+    return out;
+  }
+  function Sim(options) {
+    options = options || {};
+    var drinks = options.drinks || [];
+    var staff = options.staff || [];
+    var equipment = options.equipment || [];
+    var level = options.level === undefined ? 1 : options.level;
+    var days_carry = R.round_seconds(options.days_carry || 0);
+    var selected = options.selected || [];
+    this.catalog = CAT;
+    this.card_levels = options.levels || {};
+    this.relics = options.relics ? options.relics.slice() : [];
+    this.relicSet = {};
+    this.relics.forEach(function (id) { this.relicSet[id] = true; }, this);
+    this.refresh_count = options.refresh_count || 0;
+    this.event = options.event || null;
+    this.ev = this.event;
+    var baseMarket = clone(options.market || {});
+    if (this.ev) {
+      if (this.ev.cupWeights) baseMarket.cup_weights = this.ev.cupWeights.slice();
+      if (this.ev.studentShare !== undefined) baseMarket.student_share = this.ev.studentShare;
+      if (this.ev.milkShare !== undefined) baseMarket.milk_share = this.ev.milkShare;
+      if (this.ev.arrivalGap !== undefined) baseMarket.arrival_gap = this.ev.arrivalGap;
+    }
+    this.market = baseMarket;
+    this.isolate_market = options.isolate_market === undefined ? true : options.isolate_market;
+    this.params = R.parameters(selected);
+    this.keyword_trace = [];
+    this.events = [];
+    var nodes = {};
+    var available = drinks.concat(staff, equipment);
+    selected.forEach(function (uid) {
+      var parts = uid.split('_'), tier = Number(parts[parts.length - 2]);
+      var cid = parts.slice(0, -2).join('_');
+      if (!CAT[cid] || available.indexOf(cid) < 0 || tier > own(this.card_levels, cid, level)) throw new Error('choice unavailable: ' + uid);
+      var node = cid + '_' + tier;
+      if (nodes[node]) throw new Error('multiple choices for one level');
+      nodes[node] = true;
+    }, this);
+    this.lines = {};
+    drinks.forEach(function (id) { this.lines[id] = makeLine(id, own(this.card_levels, id, level)); }, this);
+    this.staff = staff.slice();
+    this.equipment = equipment.slice();
+    this.level = level;
+    this.scene = options.scene || 'mixed';
+    this.rng = new R.Rng(options.seed || 0);
+    this.time = 0;
+    var limitDelta = this.ev && this.ev.limitDelta ? this.ev.limitDelta : 0;
+    this.limit = Math.max(12, 20 + limitDelta) + days_carry + staff.reduce(function (n, id) { return n + CAT[id].ordinary_growth[own(this.card_levels, id, level) - 1]; }.bind(this), 0);
+    this.efficiency = (this.ev && this.ev.efficiencyAdd ? this.ev.efficiencyAdd : 0) + equipment.reduce(function (n, id) { return n + CAT[id].ordinary_growth[own(this.card_levels, id, level) - 1]; }.bind(this), 0);
+    this.customers = [];
+    this.processed = 0;
+    this.receipts = [];
+    this.stats = { cups: 0, orders: 0, income: 0, failed: 0, recommended: 0, addons: 0, charge: 0, haste: 0, proc: 0, max_depth: 0, mixer: 0, closing_income: 0 };
+    this.finished = false;
+    this.batch_depth = 0;
+    this.flushing = false;
+    this.pending = {};
+    this.next_pulse = 6;
+    this.added = 0;
+    this.staff_init(days_carry);
+    var baseDemand = options.demand === undefined ? 18 : options.demand;
+    if (this.ev && this.ev.demandMult) baseDemand = Math.max(3, Math.round(baseDemand * this.ev.demandMult));
+    if (options.customers) this.customers = clone(options.customers);
+    else this.make_market(baseDemand);
+    if (options.random_tape) { this.rng.tape = options.random_tape.slice(); this.rng.tape_index = 0; this.rng.tapeIndex = 0; }
+    if (staff.indexOf('promoter') >= 0) for (var i = 0; i < 1 + Math.trunc(this.sp('promoter', 'open_guests')); i += 1) this.add_customer('promoter');
+    values(this.lines).forEach(function (line) {
+      if (staff.indexOf('prep') >= 0 && CAT[line.id].line === '果茶') {
+        line.prep = 1 + this.sp('prep', 'fruit_open_prep');
+        if (this.sp('prep', 'all_fruit_full')) line.prep = this.cap(line);
+      }
+      if (this.ev && this.ev.fruitOpenPrep && CAT[line.id].line === '果茶') {
+        line.prep = Math.min(this.cap(line), line.prep + this.ev.fruitOpenPrep);
+      }
+      line.prep = Math.min(this.cap(line), line.prep + own(options.prep_carry || {}, line.id, 0));
+      line.prep = Math.min(this.cap(line), line.prep + this.p(line, 'open_prep'));
+      if (this.p(line, 'open_full_prep')) line.prep = this.cap(line);
+      line.sugar_progress = Math.trunc(this.p(line, 'open_sugar_progress'));
+      if (line.id === 'brown') {
+        var portions = Math.floor(line.sugar_progress / 3);
+        line.sugar_progress %= 3;
+        line.sugar = Math.min(2, portions) * Math.trunc(this.p(line, 'syrup_uses', 1));
+      }
+    }, this);
+    this.gear_init();
+  }
+  var P = Sim.prototype;
+  P.hasRelic = function (id) { return !!(this.relicSet && this.relicSet[id]); };
+  P.p = function (line, key, fallback) { return own(this.params[line.id] || {}, key, fallback === undefined ? 0 : fallback); };
+  P.cap = function (line) { return 3 + (this.hasRelic('fruit_vault') ? 2 : 0) + Math.trunc(this.p(line, 'prep_cap')); };
+  P.gain_prep = function (line, amount) {
+    var overflow = Math.max(0, line.prep + amount - this.cap(line));
+    line.prep = Math.min(this.cap(line), line.prep + amount);
+    this.staff_redirect(line, overflow);
+    return overflow;
+  };
+  P.extra_quality = function (customer, line, cups) {
+    var bonus = (line.id === 'osmanthus' ? 1 : 0) + this.p(line, 'quality_add');
+    if (cups > 1) bonus += this.p(line, 'multi_quality');
+    if (!line.counters.admitted) bonus += this.p(line, 'first_quality');
+    if (!line.orders.length && line.idle >= 3) bonus += this.p(line, 'idle_quality');
+    return bonus;
+  };
+  P.make_market = function (n) {
+    var choices = this.scene === 'orchard' ? ['果茶'] : ['纯茶', '奶茶', '果茶'];
+    if (this.isolate_market && Object.keys(this.lines).length === 1) choices = [CAT[Object.keys(this.lines)[0]].line];
+    for (var i = 0; i < n; i += 1) {
+      var r = randoms(this.rng);
+      var cups = this.scene === 'single' || this.scene === 'sparse' ? 1 : this.scene === 'bulk' ? 3 : 1 + (r[0] > .55 ? 1 : 0) + (r[0] > .88 ? 1 : 0);
+      var arrival = this.scene === 'sparse' ? i * 2.5 : this.scene === 'waves' ? Math.floor(i / 3) * 7 : i * .25;
+      var grade = this.scene === 'quality' ? this.level + 1 + (r[1] > .5 ? 1 : 0) : Math.max(1, this.level - Math.trunc(r[1] * 4));
+      var line = choices[Math.min(choices.length - 1, Math.trunc(r[2] * choices.length))];
+      if (this.scene === 'gap' && r[2] > .7) line = '未覆盖产品线';
+      var customer = { id: i, arrival: arrival, cups: cups, line: line, grade: grade, student: r[3] < (this.scene === 'campus' ? .65 : .3), milk: r[4] < .5, rolls: r, source: '' };
+      this.customers.push(this.market_override(customer, r, i));
+    }
+  };
+  P.weighted_pick = function (items, weights, roll) {
+    var threshold = 0;
+    for (var i = 0; i < Math.min(items.length, weights.length); i += 1) { threshold += weights[i]; if (roll < threshold) return items[i]; }
+    return items[items.length - 1];
+  };
+  Sim.weighted_pick = P.weighted_pick;
+  P.market_override = function (customer, rolls, index) {
+    var market = this.market;
+    if (market.line_weights) customer.line = this.weighted_pick(['纯茶', '奶茶', '果茶'], market.line_weights, rolls[2]);
+    if (market.cup_weights) customer.cups = this.weighted_pick([1, 2, 3], market.cup_weights, rolls[0]);
+    if (market.grade_range) { var low = market.grade_range[0], high = market.grade_range[1]; customer.grade = low + Math.min(high - low, Math.trunc(rolls[1] * (high - low + 1))); }
+    if (market.student_share !== undefined) customer.student = customer.source === 'student' || rolls[3] < market.student_share;
+    if (market.milk_share !== undefined) customer.milk = rolls[4] < market.milk_share;
+    if (index !== undefined && market.arrival_gap !== undefined) customer.arrival = index * market.arrival_gap;
+    return customer;
+  };
+  P.add_customer = function (source) {
+    this.added += 1;
+    var r = randoms(this.rng);
+    var choices = this.scene === 'orchard' ? ['果茶'] : ['纯茶', '奶茶', '果茶'];
+    if (this.isolate_market && Object.keys(this.lines).length === 1) choices = [CAT[Object.keys(this.lines)[0]].line];
+    var cups = this.scene === 'single' || this.scene === 'sparse' ? 1 : this.scene === 'bulk' ? 3 : 1 + (r[0] > .55 ? 1 : 0) + (r[0] > .88 ? 1 : 0);
+    var grade = this.scene === 'quality' ? this.level + 1 + (r[1] > .5 ? 1 : 0) : Math.max(1, this.level - Math.trunc(r[1] * 4));
+    var customer = { id: 1000 + this.added, arrival: 0, cups: cups, line: choices[Math.trunc(r[2] * choices.length)], grade: grade,
+      student: source === 'student' || r[3] < (this.scene === 'campus' ? .65 : .3), milk: r[4] < .5, rolls: r, source: source };
+    this.customers.push(this.market_override(customer, r));
+  };
+  P.active = function () { return values(this.lines).reduce(function (sum, line) { return sum + line.orders.length; }, 0); };
+  P.busy = function () {
+    return values(this.lines).filter(function (line) { return line.orders.length; }).sort(function (a, b) {
+      return a.orders[0].customer.id - b.orders[0].customer.id || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    });
+  };
+  P.rating = function (customer, line, saved, cups) {
+    var grade = line.level + this.extra_quality(customer, line, cups === undefined ? customer.cups : cups) + this.staff_quality(customer, saved);
+    var pass_grade = grade >= this.required_grade(customer);
+    var pass_flavor = (CAT[line.id].line === '奶茶') === customer.milk;
+    var result = pass_grade && pass_flavor ? 'perfect' : pass_grade || pass_flavor ? 'satisfied' : 'normal';
+    return saved && result === 'perfect' ? 'satisfied' : result;
+  };
+  P.fill = function () {
+    if (this.time >= this.normal_limit) return;
+    while (this.active() < 5 && this.processed < this.customers.length) {
+      var customer = this.customers[this.processed];
+      if (customer.arrival > this.time + 1e-8) break;
+      this.processed += 1;
+      var candidates = values(this.lines).filter(function (line) { return CAT[line.id].line === customer.line; });
+      var saved = false;
+      if (!candidates.length && this.recommend(customer)) { candidates = values(this.lines); saved = true; this.stats.recommended += 1; }
+      if (!candidates.length && this.hasRelic('house_special') && this.rng.random() < 0.6) {
+        var allLines = values(this.lines);
+        var maxLv = allLines.reduce(function (m, l) { return Math.max(m, l.level); }, 0);
+        candidates = allLines.filter(function (l) { return l.level === maxLv; });
+        this.stats.recommended += 1;
+      }
+      if (!candidates.length) { this.stats.failed += 1; continue; }
+      var rank = { normal: 0, satisfied: 1, perfect: 2 }, best = -1, tied = [];
+      candidates.forEach(function (line) {
+        var score = rank[this.rating(customer, line, saved)];
+        if (score > best) { best = score; tied = []; }
+        if (score === best) tied.push(line);
+      }, this);
+      var line = tied[Math.min(tied.length - 1, Math.trunc(customer.rolls[6] * tied.length))];
+      var order = makeOrder(customer, line.id, this.rating(customer, line, saved), saved);
+      this.staff_addon(customer, order);
+      order.quality = this.rating(customer, line, saved, order.cups);
+      order.flags.first = !line.counters.admitted;
+      order.flags.idle = line.idle >= 3 && !line.orders.length;
+      order.flags.virtual_quality = line.level < this.required_grade(customer) && this.required_grade(customer) <= line.level + this.extra_quality(customer, line, order.cups) + this.staff_quality(customer, saved);
+      line.counters.admitted = (line.counters.admitted || 0) + 1;
+      this.staff_admitted(line, order);
+      var empty = !line.orders.length;
+      line.orders.push(order);
+      if (empty) this.start(line, new Set(), true);
+      this.gear_arrival(line, !empty, new Set());
+      if (line.remaining >= 3 && !line.flags.queue_proc) {
+        line.flags.queue_proc = true;
+        this.effect(line, 'haste', this.p(line, 'queue_first_haste'), line.id, new Set());
+        this.effect(line, 'charge', this.p(line, 'queue_first_charge'), line.id, new Set());
+      }
+    }
+  };
+  P.effect = function (line, kind, value, source, ancestors) {
+    if (!line.orders.length || ancestors.has(source) || value <= 0) return;
+    this.batch_depth += 1;
+    var path = new Set(ancestors); path.add(source);
+    value = this.gear_modify(line, kind, value, source, ancestors);
+    if (this.hasRelic('turbo_gear') && CAT[source] && CAT[source].kind === '设备') value *= 1.4;
+    if (kind === 'charge' && source !== line.id && line.haste > 0) value *= 1 + this.p(line, 'hasted_charge_bonus');
+    this.events.push({ at: this.time, source: source, target: line.id, kind: kind, value: value });
+    if (this.events.length > 100) this.events = this.events.slice(-100);
+    this.stats.proc += 1;
+    this.stats.max_depth = Math.max(this.stats.max_depth, path.size);
+    if (kind === 'charge') { line.work += value; this.stats.charge += value; }
+    else { line.haste += value; this.stats.haste += value; }
+    this.gear_react(line, kind, value, source, path);
+    if (!this.pending[line.id]) this.pending[line.id] = new Set();
+    path.forEach(function (id) { this.pending[line.id].add(id); }, this);
+    this.batch_depth -= 1;
+    this.flush();
+  };
+  P.flush = function () {
+    if (this.batch_depth || this.flushing) return;
+    this.flushing = true;
+    var count = 0;
+    try {
+      while (Object.keys(this.pending).length) {
+        var ids = Object.keys(this.pending), cid = ids[ids.length - 1], path = this.pending[cid];
+        delete this.pending[cid];
+        this.drain(this.lines[cid], path);
+        count += 1;
+        if (count > 10000) throw new Error('event queue failed to terminate');
+      }
+    } finally { this.flushing = false; }
+  };
+  P.start = function (line, ancestors, from_idle) {
+    if (!line.orders.length) return;
+    this.batch_depth += 1;
+    var order = line.orders[0];
+    var free_syrup = line.id === 'brown' && this.p(line, 'open_syrup_cup') && !line.counters.started;
+    line.syrup_cup = !!(line.id === 'brown' && (line.sugar > 0 || free_syrup));
+    if (line.syrup_cup) { if (!free_syrup) line.sugar -= 1; line.counters.syrup_started = (line.counters.syrup_started || 0) + 1; }
+    line.cup_bonus = line.id === 'jasmine' && line.pending_aroma && order.done === 0 ? 2 + this.p(line, 'aroma_price') : 0;
+    line.counters.started = (line.counters.started || 0) + 1;
+    if (line.id === 'jasmine' && order.done === 0) line.pending_aroma = false;
+    var lemon = line.id === 'lemon' && line.prep >= this.p(line, 'spend_threshold', 3);
+    line.flags.spent_this_cup = lemon;
+    if (lemon) {
+      var cost = this.p(line, 'spend_cost', Math.max(1, 2 - this.p(line, 'spend_reduction')));
+      line.prep = Math.max(0, line.prep - cost); order.flags.spent = true; line.counters.spent = (line.counters.spent || 0) + 1;
+    }
+    line.flags.full_at_start = line.prep >= this.cap(line);
+    var prep_factor = CAT[line.id].line === '果茶' ? 1 - line.prep * (.1 + this.p(line, 'prep_reduction')) : 1;
+    if (prep_factor <= 0) throw new Error('prep reduction must leave positive production time');
+    line.duration = CAT[line.id].seconds * prep_factor / (1 + this.efficiency) * this.p(line, 'time_mult', 1);
+    if (line.id === 'tangerine' && order.done === order.cups - 1) this.effect(line, 'charge', .4 + this.p(line, 'tail_charge'), 'tangerine', ancestors);
+    var charge = 0, haste = 0;
+    if (lemon) {
+      var amount = 1.2 + this.p(line, 'spend_charge');
+      if (line.counters.spent === 1) amount += this.p(line, 'first_spend_charge');
+      this.effect(line, 'charge', amount, 'lemon', ancestors);
+      haste = this.p(line, 'spend_haste') + (order.cups > 1 ? this.p(line, 'spend_multi_haste') : 0) + (line.orders.length > 1 ? this.p(line, 'spend_queued_haste') : 0);
+      this.effect(line, 'haste', haste, 'lemon', ancestors);
+      this.busy().slice().forEach(function (other) { if (other.id !== line.id) this.effect(other, 'charge', this.p(line, 'spend_other_charge'), 'lemon', ancestors); }, this);
+    }
+    charge = 0; haste = 0;
+    if (order.done === 0) {
+      charge += this.p(line, 'start_order_charge'); haste += this.p(line, 'start_order_haste');
+      if (order.cups > 1) { charge += this.p(line, 'multi_first_charge'); haste += this.p(line, 'multi_first_haste'); }
+      if (line.prep >= 2) charge += this.p(line, 'two_prep_first_charge');
+      if (line.flags.full_at_start) charge += this.p(line, 'full_prep_first_charge');
+    }
+    if (order.done >= 1) { charge += this.p(line, 'repeat_charge'); haste += this.p(line, 'repeat_haste'); }
+    if (order.done === order.cups - 1) {
+      if (this.active() === 5) charge += this.p(line, 'full_window_tail_charge');
+      if (this.normal_limit - this.time <= 5) charge += this.p(line, 'late_tail_charge');
+      if (order.cups > 1) { charge += this.p(line, 'multi_tail_charge'); haste += this.p(line, 'multi_tail_haste'); }
+    }
+    if (line.syrup_cup) { charge += this.p(line, 'syrup_charge'); haste += this.p(line, 'syrup_haste'); }
+    this.effect(line, 'charge', charge, line.id, ancestors);
+    this.effect(line, 'haste', haste, line.id, ancestors);
+    if (this.hasRelic('quick_open') && order.done === 0 && !order.flags.quick_open_used && (this.staff_counts.quick_open_count || 0) < 4) {
+      this.staff_counts.quick_open_count = (this.staff_counts.quick_open_count || 0) + 1;
+      order.flags.quick_open_used = true;
+      this.effect(line, 'charge', 1.2, 'relic_quick_open', ancestors);
+      this.effect(line, 'haste', 2.0, 'relic_quick_open', ancestors);
+    }
+    if (this.hasRelic('twin_cup') && order.flags.twin_cup) {
+      this.effect(line, 'charge', 0.4, 'relic_twin_cup', ancestors);
+    }
+    this.staff_start(line, order, ancestors);
+    this.gear_start(line, order, !!from_idle, ancestors);
+    this.keyword_event('start', line, order, ancestors, false, !!from_idle);
+    line.idle = 0;
+    this.batch_depth -= 1;
+    this.flush();
+  };
+  P.drain = function (line, ancestors) {
+    if (!line.orders.length || line.work + 1e-9 < line.duration) return;
+    line.work -= line.duration;
+    this.complete_cup(line, ancestors);
+    if (line.orders.length && line.work + 1e-9 >= line.duration) {
+      if (!this.pending[line.id]) this.pending[line.id] = new Set();
+      ancestors.forEach(function (id) { this.pending[line.id].add(id); }, this);
+    }
+  };
+  P.complete_cup = function (line, ancestors) {
+    this.batch_depth += 1;
+    var order = line.orders[0], was_hasted = line.haste > 0;
+    var sale = CAT[line.id].ordinary_growth[line.level - 1] + line.cup_bonus + this.staff_cup_price(line, order);
+    sale += this.p(line, order.cups === 1 ? 'single_price' : 'multi_price');
+    if (order.cups === 2) sale += this.p(line, 'two_cup_price');
+    if (order.done === order.cups - 1) sale += this.p(line, 'tail_price') + (order.cups > 1 ? this.p(line, 'multi_tail_price') : 0);
+    if (line.haste > 0) sale += this.p(line, 'hasted_price');
+    if (line.remaining >= 3) sale += this.p(line, 'queue_price');
+    if (order.customer.milk) sale += this.p(line, 'milk_price') + (order.quality === 'perfect' ? this.p(line, 'perfect_milk_price') : 0);
+    if (line.level >= this.required_grade(order.customer)) sale += this.p(line, 'actual_quality_price');
+    if (order.flags.virtual_quality) sale += this.p(line, 'virtual_quality_price');
+    if (line.level - this.required_grade(order.customer) >= this.p(line, 'overquality_threshold', 999)) sale += this.p(line, 'overquality_price');
+    if (order.flags.idle) sale += this.p(line, 'idle_order_price');
+    if (line.flags.full_at_start) sale += (line.id === 'grape' ? 1 : 0) + this.p(line, 'full_prep_price') + (order.cups === 1 ? this.p(line, 'full_prep_single_price') : 0);
+    if (line.flags.spent_this_cup) sale += this.p(line, 'spend_cup_price');
+    if (line.id === 'pearl' && order.done >= 1) sale += 1 + this.p(line, 'repeat_price');
+    if (line.id === 'cream' && order.customer.milk) sale += 1;
+    if (line.syrup_cup) {
+      sale += 3 + this.p(line, 'syrup_price');
+      if (order.customer.milk) sale += this.p(line, 'syrup_milk_price');
+      if (line.counters.syrup_started === 1) sale += this.p(line, 'first_syrup_price');
+      order.flags.had_syrup = true;
+    } else sale += this.p(line, 'nonsyrup_price');
+    if (this.hasRelic('refresh_gold') && this.refresh_count > 0) sale += 0.5 * this.refresh_count;
+    if (this.ev && this.ev.milkCupBonus && CAT[line.id].line === '奶茶') sale += this.ev.milkCupBonus;
+    if (was_hasted && this.hasRelic('haste_mint')) {
+      sale += 3;
+      if (this.rng.random() < 0.25) {
+        sale *= 2;
+        order.flags.crit = true;
+        this.events.push({ at: this.time, source: 'relic_haste_mint', target: line.id, kind: 'crit', value: Math.round(sale * 100) / 100 });
+        if (this.events.length > 100) this.events = this.events.slice(-100);
+      }
+    }
+    order.amount += sale; order.done += 1; this.stats.cups += 1;
+    if (CAT[line.id].line === '果茶') {
+      var gained = 1 + this.p(line, 'cup_prep');
+      if (order.flags.spent && order.done === 1) gained += this.p(line, 'spend_first_refund');
+      var cup_overflow = this.gain_prep(line, gained);
+      order.amount += Math.min(cup_overflow * this.p(line, 'overflow_price'), this.p(line, 'overflow_price_cap'));
+    }
+    if (line.id === 'brown') {
+      line.sugar_progress += 1;
+      if (line.sugar_progress === 3) { line.sugar_progress = 0; var uses = Math.trunc(this.p(line, 'syrup_uses', 1)); line.sugar = Math.min(2 * uses, line.sugar + uses); }
+    }
+    this.staff_cup(line, order, ancestors);
+    var completed = order.done === order.cups;
+    var perfectBellProc = false;
+    if (completed) {
+      line.counters.completed = (line.counters.completed || 0) + 1;
+      var order_gained = this.p(line, 'order_prep') + (line.id === 'orange' ? 1 : 0);
+      if (order.cups > 1) order_gained += this.p(line, 'multi_order_prep');
+      if (order.flags.spent) order_gained += this.p(line, 'spend_order_refund');
+      var overflow = this.gain_prep(line, order_gained);
+      var ratingBonus = order.quality === 'perfect' && this.hasRelic('perfect_bell') ? 8 : R.RATING_BONUS[order.quality];
+      if (order.quality === 'perfect' && this.ev && this.ev.perfectBonusMult) ratingBonus *= this.ev.perfectBonusMult;
+      if (order.quality === 'perfect' && this.ev && this.ev.perfectFlatBonus) ratingBonus += this.ev.perfectFlatBonus;
+      if (order.quality === 'normal' && this.ev && this.ev.normalPenalty) ratingBonus -= this.ev.normalPenalty;
+      var reward = ratingBonus + this.p(line, 'order_cash') + Math.min(overflow * this.p(line, 'order_overflow_cash'), this.p(line, 'order_overflow_cap'));
+      if (line.counters.completed >= 3) reward += this.p(line, 'third_order_cash');
+      if (order.quality === 'perfect') {
+        reward += this.p(line, 'perfect_cash');
+        if (order.cups > 1) reward += this.p(line, 'perfect_multi_cash');
+        if (order.flags.first) reward += this.p(line, 'first_perfect_cash');
+      } else if (order.quality === 'satisfied') reward += this.p(line, 'satisfied_cash') + (order.cups > 1 ? this.p(line, 'satisfied_multi_cash') : 0);
+      if (order.cups > 1) reward += this.p(line, 'multi_cash');
+      if (line.prep >= this.cap(line)) { reward += this.p(line, 'full_prep_order_cash'); line.counters.full_paid = (line.counters.full_paid || 0) + 1; }
+      if (line.orders.length === 1) reward += this.p(line, 'idle_order_cash') + Math.min(line.haste * this.p(line, 'idle_haste_cash_rate'), this.p(line, 'idle_haste_cash_cap'));
+      if (this.staff.indexOf('service') >= 0 && order.quality === 'perfect') reward += 2;
+      reward += this.staff_order_reward(line, order);
+      var rawCupsAmount = order.amount;
+      if (this.hasRelic('bulk_feast') && order.cups >= 2) rawCupsAmount *= 1 + 0.25 * (order.cups - 1);
+      var subtotal = Math.max(0, rawCupsAmount + reward);
+      if (order.quality !== 'normal' && this.ev && this.ev.goodOrderMult) subtotal *= this.ev.goodOrderMult;
+      var inOvertime = this.time >= this.normal_limit;
+      if (this.hasRelic('overtime_neon') && inOvertime) subtotal *= 1.5;
+      if (this.ev && this.ev.incomeMult) subtotal *= this.ev.incomeMult;
+      if (this.hasRelic('vip_tip') && order.quality !== 'normal') subtotal += Math.ceil(subtotal * 0.15);
+      var finalTotal = Math.round(subtotal * 100) / 100;
+      var cleanCups = Math.round(order.amount * 100) / 100;
+      var cleanExtra = Math.round((finalTotal - cleanCups - ratingBonus) * 100) / 100;
+      this.stats.income = Math.round((this.stats.income + finalTotal) * 100) / 100;
+      this.stats.orders += 1;
+      this.receipts.push({
+        customer: order.customer.id,
+        drink: line.id,
+        cups: order.cups,
+        amount: finalTotal,
+        quality: order.quality,
+        cups_amount: cleanCups,
+        rating_bonus: ratingBonus,
+        extra: cleanExtra,
+        crit: !!order.flags.crit,
+        overtime: !!(this.hasRelic('overtime_neon') && inOvertime)
+      });
+      line.orders.shift();
+      if (line.id === 'jasmine') line.pending_aroma = true;
+      perfectBellProc = order.quality === 'perfect' && this.hasRelic('perfect_bell') && !ancestors.has('relic_perfect_bell');
+    }
+    var has_remaining = !!line.orders.length;
+    if (completed) { this.staff_order(line, order, has_remaining, ancestors); this.keyword_event('order', line, order, ancestors, true); }
+    this.keyword_event('cup', line, order, ancestors, true);
+    if (has_remaining) {
+      this.start(line, ancestors);
+      if (completed) {
+        var charge = this.p(line, 'order_charge'), haste = this.p(line, 'order_haste');
+        if (order.quality === 'satisfied') charge += this.p(line, 'satisfied_order_charge');
+        if (order.quality === 'perfect') haste += this.p(line, 'perfect_order_haste');
+        if (was_hasted) haste += this.p(line, 'hasted_order_haste');
+        this.effect(line, 'charge', charge, line.id, ancestors);
+        this.effect(line, 'haste', haste, line.id, ancestors);
+      }
+      if (line.prep >= this.cap(line)) this.effect(line, 'charge', this.p(line, 'full_prep_cup_charge'), line.id, ancestors);
+    } else {
+      var unused_external = ancestors.size && !ancestors.has('cooler') ? line.work : 0;
+      this.gear_idle(line, line.haste, unused_external, ancestors);
+      line.work = 0; line.haste = 0; line.idle = 0; delete line.flags.queue_proc;
+      if (completed) this.gain_prep(line, this.p(line, 'idle_order_prep'));
+    }
+    if (perfectBellProc) {
+      var self = this;
+      this.busy().slice().forEach(function (other) {
+        self.effect(other, 'charge', 0.5, 'relic_perfect_bell', ancestors);
+      });
+    }
+    this.staff_after_cup(line, order, completed, ancestors);
+    this.gear_cup(line, order, completed, has_remaining, was_hasted, ancestors);
+    this.keyword_event('cup', line, order, ancestors);
+    if (completed) this.keyword_event('order', line, order, ancestors);
+    this.batch_depth -= 1;
+  };
+  P.advance = function (seconds) {
+    var target = Math.min(this.limit, this.time + Math.max(0, seconds));
+    while (this.time < target - 1e-8 && !this.finished) {
+      this.fill();
+      if (this.processed === this.customers.length && !this.active()) { this.finished = true; break; }
+      if (this.time >= this.normal_limit && !this.active()) break;
+      this.staff_tick(); this.gear_tick(DT);
+      var step = Math.min(DT, this.limit - this.time, target - this.time);
+      values(this.lines).forEach(function (line) {
+        if (line.orders.length) {
+          var old_haste = line.haste, boosted = Math.min(step, line.haste);
+          line.haste = Math.max(0, line.haste - step);
+          line.work += step + boosted * .5;
+          if (!this.pending[line.id]) this.pending[line.id] = new Set();
+          this.flush();
+          if (old_haste > 0 && line.haste === 0 && line.orders.length) { this.effect(line, 'charge', this.p(line, 'haste_end_charge'), line.id, new Set()); this.gear_haste_end(line); }
+        } else line.idle += step;
+      }, this);
+      this.time += step;
+    }
+    return this.finished || this.time >= this.limit - 1e-8 || (this.time >= this.normal_limit && !this.active());
+  };
+  P.run = function () { this.advance(this.limit + 1); return this.result(); };
+  P.result = function () {
+    if (this._result) return this._result;
+    var left = this.finished ? Math.max(0, this.normal_limit - this.time) : 0;
+    this.staff_close(left);
+    values(this.lines).forEach(function (line) { var bonus = Math.min(line.sugar * this.p(line, 'sugar_close_cash'), this.p(line, 'sugar_close_cap')); this.stats.income += bonus; this.stats.closing_income += bonus; }, this);
+    var timedOut = this.active();
+    var unprocessed = this.customers.length - this.processed;
+    var bossBonus = 0;
+    if (this.ev && this.ev.rushGoalOrders && this.stats.orders >= this.ev.rushGoalOrders) {
+      bossBonus = this.ev.rushGoalBonus || 0;
+    } else if (this.ev && this.ev.cleanGoalBonus && this.stats.failed === 0 && timedOut === 0 && unprocessed === 0) {
+      bossBonus = this.ev.cleanGoalBonus || 0;
+    }
+    if (bossBonus > 0) {
+      this.stats.income = Math.round((this.stats.income + bossBonus) * 100) / 100;
+      this.stats.closing_income = Math.round((this.stats.closing_income + bossBonus) * 100) / 100;
+    }
+    var result = clone(this.stats);
+    result.boss_bonus = bossBonus;
+    result.elapsed = Math.round(this.time * 1000) / 1000;
+    result.left = Math.round(left * 1000) / 1000;
+    result.carry = R.round_seconds(left * this.carry_ratio);
+    result.timed_out = timedOut; result.unprocessed = unprocessed;
+    result.event_id = this.ev ? this.ev.id : null;
+    this._result = result;
+    return result;
+  };
+  function encode(value) {
+    if (value instanceof Set) return { $set: Array.from(value) };
+    if (Array.isArray(value)) return value.map(encode);
+    if (value && typeof value === 'object') {
+      var result = {};
+      Object.keys(value).forEach(function (key) { if (typeof value[key] !== 'function') result[key] = encode(value[key]); });
+      return result;
+    }
+    return value;
+  }
+  function decode(value) {
+    if (Array.isArray(value)) return value.map(decode);
+    if (value && typeof value === 'object') {
+      if (value.$set) return new Set(value.$set);
+      var result = {};
+      Object.keys(value).forEach(function (key) { result[key] = decode(value[key]); });
+      return result;
+    }
+    return value;
+  }
+  P.toJSON = function () {
+    var result = {};
+    Object.keys(this).forEach(function (key) { if (key !== 'catalog' && key !== 'ev') result[key] = encode(this[key]); }, this);
+    result.schema = 3;
+    return result;
+  };
+  Sim.fromJSON = function (payload) {
+    var sim = Object.create(P), decoded = decode(payload);
+    Object.keys(decoded).forEach(function (key) { if (key !== 'schema') sim[key] = decoded[key]; });
+    sim.catalog = CAT;
+    sim.ev = sim.event || null;
+    sim.relicSet = {};
+    (sim.relics || []).forEach(function (id) { sim.relicSet[id] = true; });
+    values(sim.lines).forEach(attachLine);
+    var rng = new R.Rng(0);
+    Object.keys(sim.rng || {}).forEach(function (key) { rng[key] = sim.rng[key]; });
+    sim.rng = rng;
+    return sim;
+  };
+  root.MinitoolSimulation = { Sim: Sim, DT: DT };
+}(typeof window !== 'undefined' ? window : this));
+
+(function (root) {
+  'use strict';
+  var P = root.MinitoolSimulation.Sim.prototype;
+  function own(dict, key, fallback) { return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : fallback; }
+  function has(sim, id) { return sim.equipment.indexOf(id) >= 0; }
+  function others(sim, line) { return sim.busy().filter(function (other) { return other.id !== line.id; }); }
+  P.sp = function (cid, key, fallback) {
+    if (fallback === undefined) fallback = 0;
+    return this.params[cid] ? own(this.params[cid], key, fallback) : fallback;
+  };
+  P.gear_init = function () {
+    this.gear_clocks = {};
+    this.next_pulse = this.sp('pulse', 'first_pulse_time', 6);
+    this.last_pulse_done = false;
+    var self = this;
+    Object.keys(this.lines).forEach(function (id) {
+      var line = self.lines[id];
+      if (has(self, 'cooler')) {
+        line.ready = Math.trunc(self.sp('cooler', 'open_ready'));
+        line.flags.cold_progress = 0;
+        line.flags.cold_deep_time = 0;
+      }
+    });
+  };
+  P.weakest = function (lines) {
+    if (!lines.length) return null;
+    return lines.reduce(function (best, line) {
+      var rate = line.work / Math.max(0.001, line.duration);
+      var bestRate = best.work / Math.max(0.001, best.duration);
+      return rate < bestRate || (rate === bestRate && line.orders[0].customer.id < best.orders[0].customer.id) ? line : best;
+    }, lines[0]);
+  };
+  P.ready_cap = function () { return this.sp('cooler', 'double_ready') || this.sp('cooler', 'open_ready') >= 2 ? 2 : 1; };
+  P.cold_gain = function (line, amount) {
+    var progress = (line.flags.cold_progress || 0) + amount;
+    while (progress >= 3 && line.ready < this.ready_cap()) { line.ready += 1; progress -= 3; }
+    line.flags.cold_progress = Math.min(3, progress);
+  };
+  P.gear_start = function (line, order, from_idle, ancestors) {
+    var charge, haste, self = this;
+    if (has(this, 'batch')) {
+      charge = 0; haste = 0;
+      if (order.done >= 1) {
+        charge = 0.8 + this.sp('batch', 'repeat_charge');
+        haste += this.sp('batch', 'repeat_haste');
+        if (this.active() === 5) charge += this.sp('batch', 'full_repeat_charge');
+      }
+      if (order.done >= 2) charge += this.sp('batch', 'third_charge');
+      if (order.cups > 1) {
+        if (order.done === 0) haste += this.sp('batch', 'multi_first_haste');
+        if (order.done === order.cups - 1) charge += this.sp('batch', 'multi_tail_charge');
+      }
+      this.effect(line, 'charge', charge, 'batch', ancestors);
+      this.effect(line, 'haste', haste, 'batch', ancestors);
+    }
+    if (has(this, 'starter') && order.cups === 1) {
+      charge = this.sp('starter', 'single_charge');
+      if (from_idle) charge += this.sp('starter', 'idle_single_charge');
+      if (this.active() === 5) charge += this.sp('starter', 'full_single_charge');
+      if (!line.counters.first_single) {
+        line.counters.first_single = 1;
+        charge += this.sp('starter', 'first_single_charge');
+      }
+      this.effect(line, 'charge', charge, 'starter', ancestors);
+      this.effect(line, 'haste', 0.8 + this.sp('starter', 'single_haste'), 'starter', ancestors);
+    }
+    if (has(this, 'cooler') && from_idle) {
+      charge = this.sp('cooler', 'idle_start_charge'); haste = 0;
+      if (line.ready) {
+        line.ready -= 1;
+        charge += 1 + this.sp('cooler', 'ready_charge');
+        haste = this.sp('cooler', 'ready_haste');
+        var deep = line.flags.deep_ready;
+        delete line.flags.deep_ready;
+        if (deep) charge += this.sp('cooler', 'deep_cold_charge');
+        if (line.remaining >= 2) haste += this.sp('cooler', 'ready_multi_haste');
+        line.flags.rearm_pending = true;
+      } else if (this.sp('cooler', 'partial_cold')) charge += Math.min(1, (line.flags.cold_progress || 0) / 3);
+      line.flags.cold_progress = 0;
+      line.flags.cold_deep_time = 0;
+      if (!line.counters.first_idle_start) {
+        line.counters.first_idle_start = 1;
+        charge += this.sp('cooler', 'first_idle_start_charge');
+      }
+      this.effect(line, 'charge', charge, 'cooler', ancestors);
+      this.effect(line, 'haste', haste, 'cooler', ancestors);
+    }
+    if (has(this, 'linkage') && from_idle) {
+      var peers = others(this, line);
+      peers.forEach(function (other) { self.effect(other, 'charge', self.sp('linkage', 'idle_start_other_charge'), 'linkage', ancestors); });
+      if (peers.length === 2) {
+        this.effect(line, 'charge', this.sp('linkage', 'third_line_start_charge'), 'linkage', ancestors);
+        [line].concat(peers).forEach(function (other) { self.effect(other, 'charge', self.sp('linkage', 'third_line_all_charge'), 'linkage', ancestors); });
+      }
+    }
+  };
+  P.gear_arrival = function (line, was_busy, ancestors) {
+    if (!has(this, 'shaker')) return;
+    if (line.remaining >= 3 && !line.flags.shaker_queue) {
+      line.flags.shaker_queue = true;
+      this.effect(line, 'haste', this.sp('shaker', 'queue_first_haste'), 'shaker', ancestors);
+      this.effect(line, 'charge', this.sp('shaker', 'queue_first_charge'), 'shaker', ancestors);
+    }
+    if (was_busy) {
+      var charge = this.sp('shaker', 'arrival_charge');
+      if ((line.counters.shaker_storm || 0) < this.sp('shaker', 'limited_arrival_cap')) {
+        charge += this.sp('shaker', 'limited_arrival_charge');
+        line.counters.shaker_storm = (line.counters.shaker_storm || 0) + 1;
+      }
+      if (line.remaining >= 3) charge += this.sp('shaker', 'deep_arrival_charge');
+      this.effect(line, 'charge', charge, 'shaker', ancestors);
+      if (line.haste > 0) this.effect(line, 'haste', this.sp('shaker', 'hasted_arrival_haste'), 'shaker', ancestors);
+    }
+  };
+  P.gear_modify = function (line, kind, value, source, ancestors) {
+    if (!has(this, 'shaker')) return value;
+    if (kind === 'charge' && source !== 'shaker' && line.haste > 0) value *= 1 + this.sp('shaker', 'hasted_charge_bonus');
+    if (kind === 'haste' && this.sp('shaker', 'haste_overflow_convert')) {
+      var excess = Math.min(value, Math.max(0, line.haste + value - 3));
+      if (excess && !ancestors.has('shaker')) {
+        var parents = source === 'shaker' ? ancestors : new Set(ancestors).add(source);
+        this.effect(line, 'charge', excess * 0.5, 'shaker', parents);
+        value -= excess;
+      }
+    }
+    return value;
+  };
+  P.gear_react = function (line, kind, value, source, path) {
+    if (value <= 0) return;
+    if (has(this, 'shaker') && source !== 'shaker' && kind === 'charge' && line.haste > 0) {
+      var copied = Math.min(value, this.sp('shaker', 'charge_haste_copy_cap'));
+      if (this.sp('shaker', 'charge_haste_copy')) this.effect(line, 'haste', copied, 'shaker', path);
+    }
+    if (!has(this, 'linkage') || path.has('linkage')) return;
+    var peers = others(this, line), self = this;
+    if (!peers.length) return;
+    var key = kind === 'charge' ? 'link_charge_share' : 'link_haste_share';
+    var ratio = this.sp('linkage', kind === 'charge' ? 'charge_share' : 'haste_share');
+    var cap = this.sp('linkage', kind === 'charge' ? 'charge_share_cap' : 'haste_share_cap');
+    if (ratio && this.time - own(this.gear_clocks, key, -100) >= 2) {
+      this.gear_clocks[key] = this.time;
+      peers.forEach(function (other) { self.effect(other, kind, Math.min(value * ratio, cap), 'linkage', path); });
+    }
+    if (kind === 'haste' && this.sp('linkage', 'haste_other_charge') && this.time - own(this.gear_clocks, 'haste_help', -100) >= 2) {
+      this.gear_clocks.haste_help = this.time;
+      this.effect(this.weakest(peers), 'charge', this.sp('linkage', 'haste_other_charge'), 'linkage', path);
+    }
+  };
+  P.gear_cup = function (line, order, completed, remaining, was_hasted, ancestors) {
+    var haste, charge, self = this;
+    if (has(this, 'shaker') && remaining) {
+      haste = 0.8 + this.sp('shaker', 'cup_haste');
+      if (line.remaining >= 3) haste += this.sp('shaker', 'deep_cup_haste');
+      if (was_hasted) haste += this.sp('shaker', 'hasted_cup_haste');
+      line.counters.hasted_chain = was_hasted ? (line.counters.hasted_chain || 0) + 1 : 0;
+      charge = 0;
+      if (line.counters.hasted_chain >= 2 && !line.flags.two_hasted_proc) {
+        line.flags.two_hasted_proc = true;
+        charge = this.sp('shaker', 'two_hasted_cups_charge');
+      }
+      if (was_hasted && ancestors.size && !ancestors.has('shaker')) haste += this.sp('shaker', 'charged_cup_haste');
+      this.effect(line, 'haste', haste, 'shaker', ancestors);
+      this.effect(line, 'charge', charge, 'shaker', ancestors);
+    }
+    if (has(this, 'linkage')) {
+      var peers = others(this, line);
+      var targets = this.sp('linkage', 'single_link_base') && peers.length ? [this.weakest(peers)] : peers;
+      var busyCount = peers.length + (remaining ? 1 : 0);
+      charge = this.sp('linkage', 'single_link_base', 0.2) + this.sp('linkage', 'link_charge');
+      if (busyCount >= 3) charge += this.sp('linkage', 'three_line_charge');
+      if (busyCount === 2) charge += this.sp('linkage', 'two_line_charge');
+      var weak = this.weakest(targets);
+      targets.forEach(function (other) {
+        var amount = charge + (other === weak ? self.sp('linkage', 'weak_extra_charge') : 0);
+        var duration = self.sp('linkage', 'link_haste');
+        if (busyCount >= 3) duration += self.sp('linkage', 'three_line_link_haste');
+        self.effect(other, 'charge', amount, 'linkage', ancestors);
+        self.effect(other, 'haste', duration, 'linkage', ancestors);
+      });
+      if (completed) peers.forEach(function (other) {
+        self.effect(other, 'charge', self.sp('linkage', 'order_other_charge'), 'linkage', ancestors);
+        self.effect(other, 'haste', self.sp('linkage', 'order_other_haste'), 'linkage', ancestors);
+      });
+    }
+    if (completed && remaining) {
+      if (order.cups > 1 && has(this, 'batch')) {
+        this.effect(line, 'charge', this.sp('batch', 'multi_order_charge'), 'batch', ancestors);
+        this.effect(line, 'haste', this.sp('batch', 'multi_order_haste'), 'batch', ancestors);
+      }
+      if (order.cups === 1 && has(this, 'starter')) {
+        this.effect(line, 'charge', this.sp('starter', 'single_order_charge'), 'starter', ancestors);
+        this.effect(line, 'haste', this.sp('starter', 'single_order_haste'), 'starter', ancestors);
+      }
+    }
+  };
+  P.gear_idle = function (line, old_haste, unused_work, ancestors) {
+    if (has(this, 'cooler')) {
+      var credit = this.sp('cooler', 'idle_cold_progress') + old_haste * this.sp('cooler', 'idle_haste_to_cold');
+      credit += Math.min(unused_work, this.sp('cooler', 'idle_charge_to_cold_cap'));
+      this.cold_gain(line, credit);
+      var cap = this.sp('cooler', 'rearm_ready_cap');
+      var pending = line.flags.rearm_pending;
+      delete line.flags.rearm_pending;
+      if (pending && (line.counters.rearmed || 0) < cap) {
+        line.ready = Math.min(this.ready_cap(), line.ready + 1);
+        line.counters.rearmed = (line.counters.rearmed || 0) + 1;
+      }
+    }
+    if (has(this, 'linkage')) {
+      var peers = others(this, line), self = this;
+      peers.forEach(function (other) {
+        self.effect(other, 'charge', self.sp('linkage', 'idle_other_charge'), 'linkage', ancestors);
+        self.effect(other, 'haste', self.sp('linkage', 'idle_other_haste'), 'linkage', ancestors);
+      });
+      if (peers.length) {
+        var amount = Math.min(old_haste * this.sp('linkage', 'idle_haste_transfer'), this.sp('linkage', 'idle_haste_transfer_cap'));
+        this.effect(this.weakest(peers), 'haste', amount, 'linkage', ancestors);
+      }
+    }
+    ['shaker_queue', 'two_hasted_proc', 'shaker_recovered'].forEach(function (key) { delete line.flags[key]; });
+    line.counters.hasted_chain = 0;
+    line.counters.shaker_storm = 0;
+  };
+  P.gear_haste_end = function (line) {
+    if (has(this, 'shaker') && !line.flags.shaker_recovered) {
+      if (this.sp('shaker', 'haste_end_charge')) line.flags.shaker_recovered = true;
+      this.effect(line, 'charge', this.sp('shaker', 'haste_end_charge'), 'shaker', new Set());
+    }
+  };
+  P.emit_pulse = function () {
+    var targets = this.busy().slice(), self = this;
+    targets.forEach(function (line) {
+      var haste = 1 + self.sp('pulse', 'pulse_haste');
+      var charge = self.sp('pulse', 'pulse_charge');
+      if (targets.length >= 2) haste += self.sp('pulse', 'two_line_pulse_haste');
+      if (targets.length >= 3) {
+        haste += self.sp('pulse', 'three_line_pulse_haste');
+        charge += self.sp('pulse', 'three_line_pulse_charge');
+      }
+      if (line.remaining >= 3) charge += self.sp('pulse', 'deep_pulse_charge');
+      if (self.normal_limit - self.time <= 5) charge += self.sp('pulse', 'late_pulse_charge');
+      self.effect(line, 'haste', haste, 'pulse', new Set());
+      self.effect(line, 'charge', charge, 'pulse', new Set());
+    });
+  };
+  P.gear_tick = function (dt) {
+    if (has(this, 'pulse')) {
+      if (this.time + 1e-8 >= this.next_pulse) {
+        this.next_pulse += this.sp('pulse', 'pulse_interval', 6);
+        this.emit_pulse();
+      }
+      if (this.sp('pulse', 'last_pulse') && !this.last_pulse_done && this.normal_limit - this.time <= 3) {
+        this.last_pulse_done = true;
+        this.emit_pulse();
+      }
+    }
+    if (has(this, 'cooler')) {
+      var self = this;
+      Object.keys(this.lines).forEach(function (id) {
+        var line = self.lines[id];
+        if (!line.orders.length) {
+          if (!line.ready) self.cold_gain(line, dt);
+          else {
+            line.flags.cold_deep_time = (line.flags.cold_deep_time || 0) + dt;
+            if (line.flags.cold_deep_time >= 3) {
+              line.flags.deep_ready = true;
+              if (self.sp('cooler', 'double_ready')) {
+                line.ready = Math.min(2, line.ready + 1);
+                line.flags.cold_deep_time = 0;
+              }
+            }
+          }
+        }
+      });
+    }
+  };
+}(typeof window !== 'undefined' ? window : this));
+
+(function (root) {
+  'use strict';
+  var P = root.MinitoolSimulation.Sim.prototype;
+  function family(sim, line) { return sim.catalog[line.id].line; }
+  function own(dict, key, fallback) { return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : fallback; }
+  P.MIXER_BASE_HASTE = 0.6;
+  P.ENTHUSIAST_BASE_HASTE = 0.8;
+  P.staff_init = function (days_carry) {
+    this.staff_counts = {};
+    this.staff_device_seen = new Set();
+    this.prep_redirecting = false;
+    this.previous_carry = days_carry;
+    this.end_prep = {};
+    var self = this;
+    Object.keys(this.params).forEach(function (id) { self.limit += self.params[id].normal_time || 0; });
+    if (days_carry > 0) this.limit += this.sp('veteran', 'carry_time');
+    if (days_carry >= 5) this.limit += this.sp('veteran', 'carry5_time');
+    var fruitCount = Object.keys(this.lines).filter(function (id) { return family(self, self.lines[id]) === '果茶'; }).length;
+    if (fruitCount >= 2) this.limit += this.sp('prep', 'two_fruit_time');
+    this.normal_limit = this.limit;
+    this.limit += (this.staff.indexOf('veteran') >= 0 ? 1 : 0) + this.sp('veteran', 'overtime') + (this.hasRelic('overtime_neon') ? 4 : 0);
+    this.carry_ratio = Math.max(0.5, this.sp('veteran', 'carry_ratio'));
+    this.late_staff_done = false;
+    this.overtime_staff_done = false;
+  };
+  P.band = function (cid, key, ordinal) {
+    return this.sp(cid, key, []).reduce(function (sum, pair) { return sum + (ordinal <= pair[0] ? pair[1] : 0); }, 0);
+  };
+  P.required_grade = function (customer) {
+    var delta = (this.ev && this.ev.gradeAdd ? this.ev.gradeAdd : 0) - (this.hasRelic('vip_tip') ? 1 : 0);
+    return Math.max(1, customer.grade + delta - (customer.source === 'promoter' ? this.sp('promoter', 'guest_grade_reduce') : 0));
+  };
+  P.staff_quality = function (customer, saved) {
+    return customer.student ? this.sp('student', 'student_quality') : 0;
+  };
+  P.recommend = function (customer) { return false; };
+  P.staff_addon = function (customer, order) {
+    order.flags.original_cups = order.cups;
+    if (order.cups >= 4) return;
+    var salesCount = this.staff_counts.sales_addon || 0;
+    var studentCount = this.staff_counts.student_addon || 0;
+    var available = this.staff.indexOf('sales') >= 0;
+    var guarantee = (this.staff_counts.guarantee_earned || 0) > (this.staff_counts.guarantee_used || 0);
+    var head = this.sp('sales', 'first_addon_guaranteed') && salesCount === 0;
+    var chance = Math.min(1, 0.2 + this.sp('sales', 'addon_chance') + (order.cups === 1 ? this.sp('sales', 'single_addon_chance') : 0));
+    var salesSuccess = available && (guarantee || head || customer.rolls[7] < chance);
+    var studentSuccess = this.staff.indexOf('student') >= 0 && customer.student && customer.rolls[6] < this.sp('student', 'student_addon');
+    if (salesSuccess) {
+      order.addon = 'sales';
+      this.staff_counts.sales_addon = salesCount + 1;
+      if (guarantee) this.staff_counts.guarantee_used = (this.staff_counts.guarantee_used || 0) + 1;
+    } else if (studentSuccess) {
+      order.addon = 'student';
+      this.staff_counts.student_addon = studentCount + 1;
+    }
+    if (order.addon) {
+      order.cups += 1;
+      this.stats.addons += 1;
+    } else if (this.hasRelic('twin_cup') && order.flags.original_cups === 1 && customer.rolls[5] < 0.35) {
+      order.cups += 1;
+      order.flags.twin_cup = true;
+      this.stats.addons += 1;
+    }
+  };
+  P.staff_admitted = function (line, order) {
+    if (family(this, line) === '果茶') this.gain_prep(line, this.band('prep', 'fruit_arrival_prep_band', line.counters.admitted || 0));
+  };
+  P.staff_start = function (line, order, ancestors) {
+    if (this.staff.indexOf('student') >= 0 && order.customer.student) {
+      var charge = 0.5 + this.sp('student', 'student_charge');
+      if (order.cups > 1 && order.done === order.cups - 1) charge += this.sp('student', 'student_multi_tail_charge');
+      this.effect(line, 'charge', charge, 'student', ancestors);
+    }
+    if (order.customer.source === 'promoter' && order.done === 0) this.effect(line, 'charge', this.sp('promoter', 'guest_first_charge'), 'promoter', ancestors);
+    if (order.addon === 'sales' && order.done === order.cups - 1) this.effect(line, 'charge', this.sp('sales', 'addon_charge'), 'sales', ancestors);
+  };
+  P.staff_cup_price = function (line, order) {
+    var extra = order.customer.student && line.haste > 0 ? this.sp('student', 'student_hasted_price') : 0;
+    if (order.addon === 'sales' && order.done === order.cups - 1) {
+      extra += this.sp('sales', 'addon_price');
+      if (order.flags.original_cups === 2) extra += this.sp('sales', 'original_two_addon_price');
+    }
+    return extra;
+  };
+  P.staff_redirect = function (line, overflow) {
+    if (!overflow || this.prep_redirecting || !this.sp('prep', 'redirect_prep')) return;
+    if (this.time - own(this.staff_counts, 'last_redirect', -100) < 2) return;
+    var self = this;
+    var others = Object.keys(this.lines).map(function (id) { return self.lines[id]; }).filter(function (other) {
+      return other.id !== line.id && family(self, other) === '果茶' && other.prep < self.cap(other);
+    });
+    if (!others.length) return;
+    others.sort(function (a, b) { return a.prep / self.cap(a) - b.prep / self.cap(b) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+    this.staff_counts.last_redirect = this.time;
+    this.prep_redirecting = true;
+    this.gain_prep(others[0], this.sp('prep', 'redirect_prep'));
+    this.prep_redirecting = false;
+  };
+  P.staff_cup = function (line, order, ancestors) {
+    order.flags.rhythm_due = this.staff.indexOf('mixer') >= 0 && this.stats.cups % 3 === 0 && !ancestors.has('mixer');
+    var self = this;
+    if (order.flags.rhythm_due) {
+      Object.keys(this.lines).forEach(function (id) {
+        var target = self.lines[id];
+        if (family(self, target) === '果茶') self.gain_prep(target, Math.trunc(self.sp('mixer', 'rhythm_fruit_prep')));
+      });
+    }
+    if (family(this, line) === '果茶' && line.flags.full_at_start && !line.flags.prep_first_full) {
+      line.flags.prep_first_full = true;
+      this.busy().slice().forEach(function (other) {
+        if (other.id !== line.id) self.effect(other, 'charge', self.sp('prep', 'first_full_other_charge'), 'prep', ancestors);
+      });
+    }
+  };
+  P.staff_after_cup = function (line, order, completed, ancestors) {
+    var due = order.flags.rhythm_due;
+    delete order.flags.rhythm_due;
+    var self = this;
+    if (due) {
+      this.stats.mixer += 1;
+      this.busy().slice().forEach(function (other) {
+        var charge = self.sp('mixer', 'rhythm_charge');
+        var haste = self.MIXER_BASE_HASTE + self.sp('mixer', 'rhythm_haste');
+        if (family(self, other) === '纯茶') charge += self.sp('mixer', 'rhythm_tea_charge');
+        if (family(self, other) === '奶茶') haste += self.sp('mixer', 'rhythm_milk_haste');
+        self.effect(other, 'charge', charge, 'mixer', ancestors);
+        self.effect(other, 'haste', haste, 'mixer', ancestors);
+      });
+    }
+    if (completed && this.staff.indexOf('enthusiast') >= 0) this.effect(line, 'haste', this.ENTHUSIAST_BASE_HASTE, 'enthusiast', ancestors);
+  };
+  P.staff_order_reward = function (line, order) {
+    var reward = this.normal_limit - this.time <= 5 ? this.sp('veteran', 'late_order_cash') : 0;
+    var perfect = this.staff_counts.perfect || 0;
+    var normal = this.staff_counts.normal || 0;
+    if (order.quality === 'perfect') {
+      reward += this.sp('service', 'perfect_tip');
+      reward += this.sp('service', 'service_ladder', []).reduce(function (sum, pair) { return sum + Math.min(Math.floor(perfect / pair[0]), pair[1]); }, 0);
+      if (!perfect) reward += this.sp('service', 'first_perfect_tip');
+      if (order.cups > 1) reward += this.sp('service', 'perfect_multi_tip');
+      if (order.customer.student) reward += this.sp('student', 'student_perfect_cash');
+      this.staff_counts.perfect = perfect + 1;
+    } else if (order.quality === 'satisfied') reward += this.sp('service', 'satisfied_tip');
+    else {
+      reward += this.band('service', 'normal_tip_band', normal + 1);
+      this.staff_counts.normal = normal + 1;
+    }
+    reward += this.sp('enthusiast', 'all_order_tip');
+    if (order.customer.source === 'promoter') {
+      reward += this.sp('promoter', 'guest_order_cash');
+      if (!(this.staff_counts.guest_completed || 0)) reward += this.sp('promoter', 'first_guest_cash');
+      this.staff_counts.guest_completed = (this.staff_counts.guest_completed || 0) + 1;
+    }
+    return reward;
+  };
+  P.staff_order = function (line, order, remaining, ancestors) {
+    var self = this;
+    if (family(this, line) === '果茶') {
+      this.gain_prep(line, this.band('prep', 'fruit_order_prep_band', line.counters.completed || 0));
+      if (line.prep >= this.cap(line)) this.busy().slice().forEach(function (other) {
+        if (other.id !== line.id) self.effect(other, 'charge', self.sp('prep', 'full_fruit_order_other_charge'), 'prep', ancestors);
+      });
+    }
+    if (order.customer.student && order.cups > 1) this.busy().slice().forEach(function (other) {
+      if (other.id !== line.id && other.orders[0].customer.student) self.effect(other, 'haste', self.sp('student', 'student_order_other_haste'), 'student', ancestors);
+    });
+    var original = (this.staff_counts.counted_completed || 0) + 1;
+    this.staff_counts.counted_completed = original;
+    var step = this.sp('sales', 'sales_guarantee_step', 999);
+    this.staff_counts.guarantee_earned = Math.floor(original / step);
+    if (this.time >= this.normal_limit) return;
+    if (order.customer.student && order.quality !== 'normal') {
+      var count = this.staff_counts.student_referred || 0;
+      if (count < this.sp('student', 'student_refer_cap') && this.rng.random() < this.sp('student', 'student_refer')) {
+        this.staff_counts.student_referred = count + 1;
+        this.add_customer('student');
+      }
+    }
+    if (order.quality === 'perfect') {
+      var referred = this.staff_counts.guests_referred || 0;
+      if (referred < this.sp('promoter', 'guest_refer_cap') && this.rng.random() < this.sp('promoter', 'guest_refer')) {
+        this.staff_counts.guests_referred = referred + 1;
+        this.add_customer('promoter');
+      }
+      var spare = this.staff_counts.spare_guests || 0;
+      if (this.normal_limit - this.time >= 10 && spare < this.sp('promoter', 'spare_guest_cap')) {
+        this.staff_counts.spare_guests = spare + 1;
+        this.add_customer('promoter');
+      }
+    }
+    step = this.sp('promoter', 'completed_guest_step', 999);
+    var desired = Math.min(Math.floor(original / step), this.sp('promoter', 'completed_guest_cap'));
+    var guests = this.staff_counts.completed_guests || 0;
+    while (guests < desired) { this.add_customer('promoter'); guests += 1; }
+    this.staff_counts.completed_guests = guests;
+  };
+  P.staff_tick = function () {
+    var self = this;
+    if (!this.late_staff_done && this.normal_limit - this.time <= 5) {
+      this.late_staff_done = true;
+      this.busy().slice().forEach(function (line) { self.effect(line, 'haste', self.sp('veteran', 'late_all_haste'), 'veteran', new Set()); });
+    }
+    if (!this.overtime_staff_done && this.time >= this.normal_limit) {
+      this.overtime_staff_done = true;
+      this.busy().slice().forEach(function (line) { self.effect(line, 'charge', self.sp('veteran', 'overtime_charge'), 'veteran', new Set()); });
+    }
+  };
+  P.staff_close = function (left) {
+    var bonus = Math.min(Math.floor(left / 3) * this.sp('veteran', 'left_cash_rate'), this.sp('veteran', 'left_cash_cap'));
+    this.stats.income += bonus;
+    this.stats.closing_income += bonus;
+    var self = this;
+    Object.keys(this.lines).forEach(function (id) {
+      var line = self.lines[id];
+      if (family(self, line) === '果茶') {
+        self.end_prep[line.id] = self.hasRelic('fruit_vault') ? line.prep : Math.min(line.prep, self.sp('prep', 'fruit_carry_cap'));
+      }
+    });
+  };
+}(typeof window !== 'undefined' ? window : this));
+
+(function (root) {
+  'use strict';
+  var P = root.MinitoolSimulation.Sim.prototype;
+  var EVENT_RULES = {
+    event_cup_self_charge: ['cup', 'always', 'self', 'charge'],
+    event_order_self_haste: ['order', 'always', 'self', 'haste'],
+    event_order_self_charge: ['order', 'always', 'self', 'charge'],
+    event_order_other_charge: ['order', 'always', 'other', 'charge'],
+    event_single_order_self_haste: ['order', 'single', 'self', 'haste'],
+    event_student_order_self_haste: ['order', 'student', 'self', 'haste'],
+    event_saved_order_self_haste: ['order', 'saved', 'self', 'haste'],
+    event_addon_order_self_haste: ['order', 'addon', 'self', 'haste'],
+    event_perfect_order_self_haste: ['order', 'perfect', 'self', 'haste'],
+    event_perfect_order_self_charge: ['order', 'perfect', 'self', 'charge'],
+    event_fruit_order_self_prep: ['order', 'fruit', 'self', 'prep'],
+    event_fruit_order_other_haste: ['order', 'fruit', 'other', 'haste'],
+    event_cup_other_fruit_prep: ['cup', 'always', 'other_fruit', 'prep'],
+    event_start_order_self_haste: ['start', 'first_cup', 'self', 'haste'],
+    event_idle_start_self_haste: ['start', 'idle_start', 'self', 'haste']
+  };
+  P.keyword_event = function (event, line, order, ancestors, resources, from_idle) {
+    var self = this;
+    resources = resources === true;
+    Object.keys(this.params).forEach(function (cid) {
+      if ((self.lines[cid] && cid !== line.id) || ancestors.has(cid)) return;
+      var params = self.params[cid];
+      Object.keys(params).forEach(function (key) {
+        var value = params[key], rule = EVENT_RULES[key];
+        if (!rule || value <= 0 || rule[0] !== event || (rule[3] === 'prep') !== resources) return;
+        var condition = rule[1];
+        var eligible = condition === 'always' ||
+          (condition === 'single' && order.cups === 1) ||
+          (condition === 'student' && order.customer.student) ||
+          (condition === 'saved' && order.saved) ||
+          (condition === 'addon' && order.addon === cid) ||
+          (condition === 'perfect' && order.quality === 'perfect') ||
+          (condition === 'fruit' && self.catalog[line.id].line === '果茶') ||
+          (condition === 'first_cup' && order.done === 0) ||
+          (condition === 'idle_start' && from_idle);
+        if (!eligible) return;
+        var pool = rule[2] === 'other_fruit' ? Object.keys(self.lines).map(function (id) { return self.lines[id]; }) : self.busy();
+        var targets = rule[2] === 'self' ? [line] : pool.filter(function (actual) { return actual.id !== line.id; });
+        if (rule[2] === 'other_fruit') targets = targets.filter(function (actual) { return self.catalog[actual.id].line === '果茶'; });
+        targets.forEach(function (actual) {
+          var applied;
+          if (rule[3] === 'prep') {
+            var before = actual.prep;
+            self.gain_prep(actual, Math.trunc(value));
+            applied = actual.prep - before;
+          } else {
+            applied = actual.orders.length ? value : 0;
+            self.effect(actual, rule[3], value, cid, ancestors);
+          }
+          if (applied) self.keyword_trace.push({ source: cid, key: key, event: event, target: actual.id, value: applied });
+        });
+      });
+    });
+  };
+  root.MinitoolSimulation.EVENT_RULES = EVENT_RULES;
+}(typeof window !== 'undefined' ? window : this));
+
+(function (root) {
+  'use strict';
+  var R = root.MinitoolRules,
+      CAT = R.CAT,
+      C = R.constants,
+      Sim = root.MinitoolSimulation.Sim,
+      Relics = root.MinitoolRelics,
+      Events = root.MinitoolEvents;
+
+  var KINDS = C.KINDS;
+  var FIELDS = [
+    'day', 'cash', 'store', 'carry', 'prep_carry', 'owned', 'active', 'selected',
+    'phase', 'pending', 'history', 'focus', 'locked', 'shop', 'free', 'freeLeft',
+    'refreshes', 'refreshTotal', 'version', 'remainder',
+    'relics', 'pendingRelic', 'freeUpgradePending',
+    'dayEvent', 'cycleBoss', 'usedBosses'
+  ];
+
+  function requireOK(ok, message) { if (!ok) throw Error(message); }
+  function finite(value) { return typeof value === 'number' && isFinite(value); }
+  function integer(value, lo, hi) { return finite(value) && Math.floor(value) === value && value >= lo && value <= hi; }
+  function plain(value) { return value && typeof value === 'object' && !Array.isArray(value); }
+  function money(value) { return Math.round(value * 100) / 100; }
+
+  function Game(catalog, seed) {
+    this.rng = new R.Rng(seed === undefined ? Date.now() + Math.floor(Math.random() * 2147483646) : seed);
+    this.day = 1;
+    this.cash = 120;
+    this.store = 1;
+    this.carry = 0;
+    this.prep_carry = {};
+    this.owned = {};
+    this.active = {};
+    KINDS.forEach(function (k) { this.active[k] = []; }, this);
+    this.selected = {};
+    this.phase = 'prep';
+    this.pending = null;
+    this.history = [];
+    this.sim = null;
+    this.focus = this.rng.int(3);
+    this.locked = [false, false, false, false];
+    this.shop = [];
+    this.free = true;
+    this.freeLeft = 1;
+    this.refreshes = 0;
+    this.refreshTotal = 0;
+    this.version = 0;
+    this.remainder = 0;
+    this.relics = [];
+    this.pendingRelic = null;
+    this.freeUpgradePending = false;
+    this.dayEvent = Events.OPENING.id;
+    this.cycleBoss = Events.rollBoss([], this.rng);
+    this.usedBosses = [this.cycleBoss];
+    this.roll(true, true);
+  }
+
+  var P = Game.prototype;
+
+  P.hasRelic = function (id) {
+    return this.relics.indexOf(id) >= 0;
+  };
+
+  P.currentEvent = function () {
+    return Events.get(this.dayEvent);
+  };
+
+  P.cardPrice = function (cid) {
+    var base = CAT[cid].purchase_price;
+    var mult = 1;
+    if (this.hasRelic('bargain_badge')) mult *= 0.8;
+    var ev = this.currentEvent();
+    if (ev && ev.shopMult) mult *= ev.shopMult;
+    return Math.max(1, Math.round(base * mult));
+  };
+
+  P.hasUpgradeable = function () {
+    var self = this;
+    return Object.keys(this.owned).some(function (id) { return self.owned[id] < 9; });
+  };
+
+  P.draw = function (kind) {
+    kind = kind || this.rng.weighted(KINDS, [0.48, 0.28, 0.24]);
+    var all = Object.keys(CAT).filter(function (id) { return CAT[id].kind === kind; });
+    var eligible = all.filter(function (id) { return (this.owned[id] || 0) < 9; }, this);
+    var ids = eligible.length ? eligible : all;
+    return this.rng.weighted(ids, ids.map(function (id) {
+      var lv = this.owned[id] || 0;
+      if (lv >= 9) return 0.01;
+      if (!lv) return 1;
+      // #1 Early Progression: boost owned cards & near-breakpoint cards (Lv.2 / 5 / 8)
+      return 2.0 * ([2, 5, 8].indexOf(lv) >= 0 ? 2.0 : 1);
+    }, this));
+  };
+
+  P.roll = function (first, isNewDay) {
+    if (first) {
+      var line = ['纯茶', '奶茶', '果茶'][this.focus];
+      this.shop = [
+        this.rng.choice(Object.keys(CAT).filter(function (id) { return CAT[id].line === line; })),
+        this.rng.choice(Object.keys(CAT).filter(function (id) { return CAT[id].kind === '饮品' && CAT[id].line !== line; })),
+        this.draw('员工'),
+        this.draw('设备')
+      ];
+      return;
+    }
+    this.shop = this.shop.map(function (id, i) { return this.locked[i] ? id : this.draw(); }, this);
+    // Day 2 guarantee: at least 1 unlocked slot offers an active owned drink < Lv.3
+    if (isNewDay && this.day === 2) {
+      var targets = this.active['饮品'].filter(function (id) { return (this.owned[id] || 0) < 3; }, this);
+      if (targets.length) {
+        var alreadyHas = this.shop.some(function (id) { return targets.indexOf(id) >= 0; });
+        if (!alreadyHas) {
+          var openSlot = -1;
+          for (var i = 0; i < this.shop.length; i += 1) {
+            if (!this.locked[i]) { openSlot = i; break; }
+          }
+          if (openSlot >= 0) {
+            this.shop[openSlot] = this.rng.choice(targets);
+          }
+        }
+      }
+    }
+  };
+
+  P.choices = function () {
+    var result = [];
+    KINDS.forEach(function (k) {
+      this.active[k].forEach(function (id) {
+        result = result.concat(this.selected[id] || []);
+      }, this);
+    }, this);
+    return result;
+  };
+
+  P.options = function (cid, level) {
+    return CAT[cid].upgrades.filter(function (u) {
+      return u.level === level && R.preview_changes(cid, this.selected[cid] || [], u.id).some(function (d) {
+        return Math.abs(d.after - d.before) > 1e-9;
+      });
+    }, this).map(function (u) { return u.id; });
+  };
+
+  P.refreshFee = function () {
+    if (this.freeLeft > 0) return 0;
+    return 4 + this.refreshes * (this.refreshes + 5) / 2;
+  };
+
+  P.triggerUpgradeResearch = function (cid, newLevel, afterReward) {
+    if ([3, 6, 9].indexOf(newLevel) >= 0) {
+      var options = this.options(cid, newLevel);
+      requireOK(options.length >= 3, '研发候选不足。');
+      this.pending = {
+        card: cid,
+        level: newLevel,
+        options: this.rng.sample(options, 3),
+        afterReward: !!afterReward
+      };
+      return true;
+    }
+    return false;
+  };
+
+  P.command = function (action, arg) {
+    arg = arg || {};
+    requireOK(this.phase !== 'business', '营业中不能调整店铺。');
+    if (this.pending) requireOK(action === 'choose', '请先完成本次研发。');
+    if (this.phase === 'reward' && !this.pending) {
+      requireOK(['choose_relic', 'free_upgrade', 'skip_upgrade'].indexOf(action) >= 0, '请先领取本轮奖励。');
+    }
+    if (['buy', 'refresh', 'lock', 'activate', 'sell', 'expand', 'start'].indexOf(action) >= 0) {
+      requireOK(this.phase === 'prep', '请先进入下一天。');
+    }
+
+    var cid, kind, slot, level, fee;
+    if (action === 'buy') {
+      slot = arg.slot;
+      requireOK(integer(slot, 0, 3), '货架无效。');
+      cid = this.shop[slot];
+      requireOK(!!cid, '这件商品已经售出。');
+      level = this.owned[cid] || 0;
+      fee = this.cardPrice(cid);
+      requireOK(level < 9, '已达到Lv.9。');
+      requireOK(this.cash >= fee, '现金不足。');
+      this.cash -= fee;
+      this.owned[cid] = level + 1;
+      this.shop[slot] = null;
+      this.locked[slot] = false;
+      kind = CAT[cid].kind;
+      if (!level && this.active[kind].length < C.CAPS[this.store][KINDS.indexOf(kind)]) {
+        this.active[kind].push(cid);
+      }
+      this.triggerUpgradeResearch(cid, level + 1, false);
+    } else if (action === 'choose') {
+      requireOK(!!this.pending, '没有待选研发。');
+      requireOK(this.pending.options.indexOf(arg.id) >= 0, '只能选择当前展示的候选。');
+      cid = this.pending.card;
+      var finishReward = !!this.pending.afterReward;
+      (this.selected[cid] || (this.selected[cid] = [])).push(arg.id);
+      this.pending = null;
+      if (finishReward && this.phase === 'reward' && !this.pendingRelic && !this.freeUpgradePending) {
+        this.next_day();
+      }
+    } else if (action === 'refresh') {
+      fee = this.refreshFee();
+      requireOK(this.cash >= fee, '现金不足。');
+      this.cash -= fee;
+      if (this.freeLeft > 0) {
+        this.freeLeft -= 1;
+        this.free = this.freeLeft > 0;
+      } else {
+        this.refreshes += 1;
+      }
+      this.refreshTotal += 1;
+      this.roll(false, false);
+    } else if (action === 'lock') {
+      slot = arg.slot;
+      requireOK(integer(slot, 0, 3) && !!this.shop[slot], '货架为空。');
+      this.locked[slot] = !this.locked[slot];
+    } else if (action === 'activate') {
+      cid = arg.id;
+      requireOK(!!this.owned[cid], '尚未拥有。');
+      kind = CAT[cid].kind;
+      slot = this.active[kind].indexOf(cid);
+      if (slot >= 0) this.active[kind].splice(slot, 1);
+      else {
+        requireOK(this.active[kind].length < C.CAPS[this.store][KINDS.indexOf(kind)], '阵容已满，请先撤下一张。');
+        this.active[kind].push(cid);
+      }
+    } else if (action === 'sell') {
+      cid = arg.id;
+      requireOK(!!this.owned[cid], '尚未拥有。');
+      this.cash += CAT[cid].purchase_price * this.owned[cid] * 0.5;
+      delete this.owned[cid];
+      delete this.selected[cid];
+      kind = CAT[cid].kind;
+      slot = this.active[kind].indexOf(cid);
+      if (slot >= 0) this.active[kind].splice(slot, 1);
+    } else if (action === 'expand') {
+      requireOK(this.store < 6, '店铺已满级。');
+      fee = C.EXPAND[this.store + 1];
+      requireOK(this.cash >= fee, '现金不足。');
+      this.cash -= fee;
+      this.store += 1;
+    } else if (action === 'start') {
+      requireOK(this.active['饮品'].length > 0, '请至少上阵一款饮品。');
+      this.sim = new Sim({
+        drinks: this.active['饮品'],
+        staff: this.active['员工'],
+        equipment: this.active['设备'],
+        levels: R.clone(this.owned),
+        selected: this.choices(),
+        seed: this.rng.int(2147483647),
+        days_carry: this.carry,
+        prep_carry: this.prep_carry,
+        demand: C.COUNTS[this.day - 1],
+        market: R.market_for(this.day, this.focus),
+        isolate_market: false,
+        relics: this.relics.slice(),
+        refresh_count: this.refreshTotal,
+        event: R.clone(this.currentEvent())
+      });
+      this.phase = 'business';
+      this.remainder = 0;
+      this.tick(0.025);
+    } else if (action === 'continue') {
+      requireOK(this.phase === 'settlement', '当前没有结算。');
+      if (C.RENTS[this.day]) this.phase = 'rent';
+      else this.next_day();
+    } else if (action === 'pay') {
+      requireOK(this.phase === 'rent', '尚未到交租日。');
+      fee = C.RENTS[this.day];
+      if (this.cash < fee) {
+        this.phase = 'lost';
+      } else {
+        this.cash -= fee;
+        if (this.day === 16) {
+          this.phase = 'won';
+        } else {
+          var choices = Relics.rollChoices(this.relics, this.rng, 3);
+          this.pendingRelic = choices.length ? choices : null;
+          this.freeUpgradePending = this.hasUpgradeable();
+          if (this.pendingRelic || this.freeUpgradePending) {
+            this.phase = 'reward';
+          } else {
+            this.next_day();
+          }
+        }
+      }
+    } else if (action === 'choose_relic') {
+      requireOK(this.phase === 'reward' && !!this.pendingRelic, '当前没有待选镇店之宝。');
+      requireOK(this.pendingRelic.indexOf(arg.id) >= 0, '只能选择当前展示的镇店之宝。');
+      this.relics.push(arg.id);
+      this.pendingRelic = null;
+      if (!this.freeUpgradePending && !this.pending) {
+        this.next_day();
+      }
+    } else if (action === 'free_upgrade') {
+      requireOK(this.phase === 'reward' && !this.pendingRelic && this.freeUpgradePending, '当前无法使用免费特训券。');
+      cid = arg.id;
+      requireOK(!!this.owned[cid] && this.owned[cid] < 9, '请选择尚未满级的已拥有卡牌。');
+      this.owned[cid] += 1;
+      this.freeUpgradePending = false;
+      var spawned = this.triggerUpgradeResearch(cid, this.owned[cid], true);
+      if (!spawned) {
+        this.next_day();
+      }
+    } else if (action === 'skip_upgrade') {
+      requireOK(this.phase === 'reward' && !this.pendingRelic, '请先选择镇店之宝。');
+      this.freeUpgradePending = false;
+      this.next_day();
+    } else {
+      throw Error('未知操作。');
+    }
+
+    this.version += 1;
+    this.cash = money(this.cash);
+  };
+
+  P.tick = function (seconds) {
+    requireOK(finite(seconds) && seconds >= 0, '无效的营业时间。');
+    if (this.phase !== 'business' || seconds === 0) return;
+    var total = this.remainder + Math.min(seconds, this.sim.limit + 1);
+    var steps = Math.floor((total + 1e-9) / 0.025);
+    this.remainder = Math.max(0, total - steps * 0.025);
+    if (steps && this.sim.advance(steps * 0.025)) {
+      var result = this.sim.result();
+      this.cash = money(this.cash + result.income);
+      this.carry = result.carry;
+      this.prep_carry = R.clone(this.sim.end_prep || {});
+      var record = R.clone(result);
+      record.day = this.day;
+      this.history.push(record);
+      this.phase = 'settlement';
+      this.remainder = 0;
+    }
+  };
+
+  P.next_day = function () {
+    this.day += 1;
+    this.phase = 'prep';
+    this.freeLeft = this.hasRelic('bargain_badge') ? 2 : 1;
+    this.free = true;
+    this.refreshes = 0;
+    this.sim = null;
+    this.remainder = 0;
+    this.pendingRelic = null;
+    this.freeUpgradePending = false;
+    if ([5, 9, 13].indexOf(this.day) >= 0) {
+      this.focus = this.rng.int(3);
+      this.cycleBoss = Events.rollBoss(this.usedBosses, this.rng);
+      this.usedBosses.push(this.cycleBoss);
+    }
+    if (C.RENTS[this.day]) {
+      this.dayEvent = this.cycleBoss;
+    } else {
+      this.dayEvent = Events.rollDaily(this.dayEvent, this.rng);
+    }
+    this.roll(false, true);
+  };
+
+  P.view = function () {
+    var data = {};
+    FIELDS.forEach(function (k) { data[k] = R.clone(this[k]); }, this);
+    data.caps = C.CAPS[this.store].slice();
+    data.rent = C.RENTS[this.day] || null;
+    data.expand = this.store < 6 ? C.EXPAND[this.store + 1] : null;
+    data.next_caps = this.store < 6 ? C.CAPS[this.store + 1].slice() : null;
+    data.refresh_fee = this.refreshFee();
+    data.shop_prices = this.shop.map(function (id) { return id ? this.cardPrice(id) : null; }, this);
+    data.event_info = R.clone(this.currentEvent());
+    data.boss_info = R.clone(Events.get(this.cycleBoss));
+    data.relic_infos = this.relics.map(function (id) { return R.clone(Relics.get(id)); }).filter(Boolean);
+    if (this.pendingRelic) {
+      data.pending_relic_infos = this.pendingRelic.map(function (id) { return R.clone(Relics.get(id)); }).filter(Boolean);
+    }
+    if (this.pending) {
+      data.option_changes = {};
+      this.pending.options.forEach(function (uid) {
+        data.option_changes[uid] = R.preview_changes(this.pending.card, this.selected[this.pending.card] || [], uid);
+      }, this);
+    }
+    var selected = [];
+    Object.keys(this.selected).forEach(function (id) { selected = selected.concat(this.selected[id]); }, this);
+    var params = R.parameters(selected);
+    var efficiency = this.active['设备'].reduce(function (n, id) {
+      return n + CAT[id].ordinary_growth[this.owned[id] - 1];
+    }.bind(this), 0);
+    data.current_stats = {};
+    Object.keys(this.owned).forEach(function (id) {
+      var card = CAT[id],
+          growth = card.ordinary_growth[this.owned[id] - 1],
+          p = params[id] || {},
+          effective = {};
+      Object.keys(p).forEach(function (k) { effective[k] = R.effective_value(id, k, p); });
+      var current = { level: this.owned[id], params: effective };
+      if (card.kind === '饮品') {
+        current.sale = growth + (this.hasRelic('refresh_gold') ? 0.5 * this.refreshTotal : 0);
+        current.seconds = card.seconds * (p.time_mult === undefined ? 1 : p.time_mult) / (1 + efficiency);
+      } else if (card.kind === '员工') {
+        current.normal_time = growth + (p.normal_time || 0);
+      } else {
+        current.efficiency = growth;
+      }
+      data.current_stats[id] = current;
+    }, this);
+
+    if (this.sim) {
+      var s = this.sim;
+      data.business = {
+        elapsed: s.time,
+        limit: s.limit,
+        normal_limit: s.normal_limit,
+        income: s.stats.income,
+        remaining: s.customers.length - s.processed + s.active(),
+        waiting: s.customers.length - s.processed,
+        lines: {},
+        receipts: R.clone(s.receipts),
+        events: R.clone(s.events.slice(-30)),
+        overtime: s.time >= s.normal_limit
+      };
+      Object.keys(s.lines).forEach(function (id) {
+        var l = s.lines[id];
+        data.business.lines[id] = {
+          id: id,
+          level: l.level,
+          progress: l.orders.length ? Math.min(1, l.work / l.duration) : 0,
+          prep: l.prep,
+          prepCap: s.cap(l),
+          sugar: l.sugar,
+          haste: l.haste,
+          idle: l.idle,
+          ready: l.ready,
+          orders: l.orders.map(function (o) {
+            return {
+              id: o.customer.id,
+              cups: o.cups,
+              done: o.done,
+              student: o.customer.student,
+              milk: o.customer.milk,
+              grade: s.required_grade(o.customer)
+            };
+          })
+        };
+      });
+    }
+    return data;
+  };
+
+  P.toJSON = function () {
+    var data = {
+      schema: 3,
+      fingerprint: root.MINITOOL_FINGERPRINT,
+      rng: this.rng.toJSON(),
+      sim: this.sim ? this.sim.toJSON() : null
+    };
+    FIELDS.forEach(function (k) { data[k] = R.clone(this[k]); }, this);
+    return data;
+  };
+
+  function validate(data) {
+    var bad = '存档数据版本已更新或已损坏，请重新开店。';
+    requireOK(plain(data) && data.schema === 3 && data.fingerprint === root.MINITOOL_FINGERPRINT, bad);
+    requireOK(integer(data.day, 1, 16) && integer(data.store, 1, 6) && finite(data.cash) && data.cash >= 0, bad);
+    requireOK(['prep', 'business', 'settlement', 'rent', 'reward', 'won', 'lost'].indexOf(data.phase) >= 0, bad);
+    requireOK(plain(data.owned) && plain(data.active) && plain(data.selected) && Array.isArray(data.history), bad);
+    requireOK(Array.isArray(data.shop) && data.shop.length === 4 && Array.isArray(data.locked) && data.locked.length === 4, bad);
+    requireOK(plain(data.rng) && integer(data.rng.state, 1, 2147483646), bad);
+    requireOK(Array.isArray(data.relics) && data.relics.every(function (id) { return !!Relics.get(id); }), bad);
+    requireOK(data.pendingRelic === null || (Array.isArray(data.pendingRelic) && data.pendingRelic.length > 0), bad);
+    requireOK((data.phase === 'prep' && !data.sim) || (data.phase !== 'prep' && (plain(data.sim) || data.phase === 'reward' || data.phase === 'won' || data.phase === 'lost')), bad);
+    if (data.sim) {
+      requireOK(plain(data.sim.lines) && Array.isArray(data.sim.customers) && Array.isArray(data.sim.receipts), bad);
+    }
+  }
+
+  Game.fromJSON = function (catalog, payload) {
+    validate(payload);
+    var game = Object.create(P);
+    FIELDS.forEach(function (k) { game[k] = R.clone(payload[k]); }, this);
+    if (!Array.isArray(game.relics)) game.relics = [];
+    if (!Array.isArray(game.usedBosses)) game.usedBosses = [];
+    if (typeof game.freeLeft !== 'number') game.freeLeft = game.free ? 1 : 0;
+    if (typeof game.refreshTotal !== 'number') game.refreshTotal = 0;
+    if (!game.dayEvent) game.dayEvent = Events.OPENING.id;
+    if (!game.cycleBoss) game.cycleBoss = Events.BOSS[0].id;
+    game.rng = R.Rng.fromJSON(payload.rng);
+    game.sim = payload.sim ? Sim.fromJSON(payload.sim) : null;
+    return game;
+  };
+
+  root.MinitoolGame = { Game: Game, constants: C };
+}(typeof window !== 'undefined' ? window : globalThis));
+
+(function (global) {
+  'use strict';
+
+  var catalog = global.MINITOOL_CATALOG;
+  var Game = global.MinitoolGame.Game;
+  var Relics = global.MinitoolRelics;
+  var Events = global.MinitoolEvents;
+  var SAVE_KEY = 'street-tea-pwa-v1';
+
+  var liveGame = null;
+
+  function buildView(game) {
+    return game.view();
+  }
+
+  function loadRaw() {
+    var local = global.localStorage;
+    if (!local) return null;
+    return local.getItem(SAVE_KEY);
+  }
+
+  function save(gameOrState) {
+    try {
+      var local = global.localStorage;
+      if (!local) return false;
+      var g = liveGame || (gameOrState && gameOrState._save ? Game.fromJSON(catalog, gameOrState._save) : null);
+      if (!g) return false;
+      local.setItem(SAVE_KEY, JSON.stringify(g.toJSON()));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function load() {
+    return new Promise(function (resolve) {
+      try {
+        var raw = loadRaw();
+        if (!raw) {
+          liveGame = new Game(catalog);
+          save(liveGame);
+          resolve(buildView(liveGame));
+          return;
+        }
+        var parsed = JSON.parse(raw);
+        liveGame = Game.fromJSON(catalog, parsed);
+        resolve(buildView(liveGame));
+      } catch (e) {
+        // Older schema or corrupted save: start cleanly on a fresh run.
+        liveGame = new Game(catalog);
+        save(liveGame);
+        resolve(buildView(liveGame));
+      }
+    });
+  }
+
+  function command(state, action, arg) {
+    arg = arg || {};
+    if (action === 'new') {
+      liveGame = new Game(catalog);
+      save(liveGame);
+      return buildView(liveGame);
+    }
+    if (!liveGame) {
+      liveGame = new Game(catalog);
+    }
+    if (action === 'buy' && arg.id && arg.slot === undefined) {
+      arg.slot = liveGame.shop.indexOf(arg.id);
+    }
+    liveGame.command(action, arg);
+    save(liveGame);
+    return buildView(liveGame);
+  }
+
+  function tick(state, seconds) {
+    if (!liveGame) return state;
+    if (liveGame.phase !== 'business' || !(seconds > 0)) return buildView(liveGame);
+    var prevPhase = liveGame.phase;
+    liveGame.tick(seconds);
+    if (liveGame.phase !== prevPhase) save(liveGame);
+    return buildView(liveGame);
+  }
+
+  global.MiniGameCore = {
+    catalog: catalog,
+    relics: Relics ? Relics.LIST : [],
+    events: Events ? { opening: Events.OPENING, daily: Events.DAILY, boss: Events.BOSS } : {},
+    constants: global.MinitoolGame.constants,
+    load: load,
+    save: save,
+    command: command,
+    tick: tick,
+    tickLive: tick
+  };
+}(typeof window !== 'undefined' ? window : globalThis));
