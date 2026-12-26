@@ -8,8 +8,8 @@
       "source": "batch-concept-v2.png",
       "width": 256,
       "height": 256,
-      "bytes": 13130,
-      "bridge_outline": true
+      "bytes": 16646,
+      "bridge_outline": false
     },
     {
       "id": "brown",
@@ -44,8 +44,8 @@
       "source": "enthusiast-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 13618,
-      "bridge_outline": true
+      "bytes": 15984,
+      "bridge_outline": false
     },
     {
       "id": "grape",
@@ -80,8 +80,8 @@
       "source": "linkage-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 14614,
-      "bridge_outline": true
+      "bytes": 18838,
+      "bridge_outline": false
     },
     {
       "id": "mixer",
@@ -89,8 +89,8 @@
       "source": "mixer-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 14294,
-      "bridge_outline": true
+      "bytes": 16156,
+      "bridge_outline": false
     },
     {
       "id": "orange",
@@ -98,8 +98,8 @@
       "source": "orange-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 14394,
-      "bridge_outline": true
+      "bytes": 19654,
+      "bridge_outline": false
     },
     {
       "id": "osmanthus",
@@ -125,8 +125,8 @@
       "source": "prep-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 13992,
-      "bridge_outline": true
+      "bytes": 16202,
+      "bridge_outline": false
     },
     {
       "id": "promoter",
@@ -134,8 +134,8 @@
       "source": "promoter-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 14580,
-      "bridge_outline": true
+      "bytes": 16786,
+      "bridge_outline": false
     },
     {
       "id": "pulse",
@@ -161,8 +161,8 @@
       "source": "service-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 10836,
-      "bridge_outline": true
+      "bytes": 14402,
+      "bridge_outline": false
     },
     {
       "id": "shaker",
@@ -170,8 +170,8 @@
       "source": "shaker-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 14896,
-      "bridge_outline": true
+      "bytes": 19500,
+      "bridge_outline": false
     },
     {
       "id": "starter",
@@ -188,8 +188,8 @@
       "source": "student-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 12212,
-      "bridge_outline": true
+      "bytes": 14736,
+      "bridge_outline": false
     },
     {
       "id": "tangerine",
@@ -206,8 +206,8 @@
       "source": "veteran-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 12352,
-      "bridge_outline": true
+      "bytes": 14236,
+      "bridge_outline": false
     }
   ]
 }
