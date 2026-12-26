@@ -312,7 +312,7 @@
       var canBuy = state.cash >= price && own < 9;
       return (
         '<article class="shop-card ' + (locked ? 'locked' : '') + '">' +
-          (isEvo ? '<span class="evo-badge">可研发 Lv.' + nextLv + '!</span>' : '') +
+          (isEvo ? '<span class="evo-badge">' + (Icons && Icons.burstBg ? Icons.burstBg('#FFE93B') : '') + '<span class="evo-txt">可研发<br>Lv.' + nextLv + '!</span></span>' : '') +
           '<button type="button" class="shop-card-hit" data-action="detail" data-arg="' + E(JSON.stringify({ id: id })) + '">' +
             '<div class="shop-art ' + th.burst + '">' + artImg(id) + '</div>' +
             '<div class="shop-meta">' +
@@ -476,7 +476,13 @@
     node.className = 'payout-pop ' + cls;
     node.style.left = x + 'px';
     node.style.top = y + 'px';
-    node.innerHTML = '<small>' + qLabel + '</small>+' + money(receipt.amount);
+    if ((cls === 'perfect' || cls === 'crit') && Icons && Icons.burstBg) {
+      node.innerHTML =
+        Icons.burstBg(cls === 'crit' ? '#EC5F43' : '#FFE93B') +
+        '<span class="pop-inner"><small>' + qLabel + '</small>+' + money(receipt.amount) + '</span>';
+    } else {
+      node.innerHTML = '<small>' + qLabel + '</small>+' + money(receipt.amount);
+    }
     fxLayer.appendChild(node);
     setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 1180);
   }

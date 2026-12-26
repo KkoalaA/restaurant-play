@@ -237,6 +237,32 @@
       '<path d="M3.5 7v10M20.5 7v10"/>'
   };
 
+  var BURST_POINTS = (function () {
+    var pts = [];
+    var spikes = 14;
+    var cx = 70, cy = 36;
+    for (var i = 0; i < spikes * 2; i += 1) {
+      var ang = (i * Math.PI) / spikes - Math.PI / 2;
+      var outer = i % 2 === 0;
+      var rx = outer ? 66 : 51;
+      var ry = outer ? 32 : 22;
+      var x = (cx + Math.cos(ang) * rx).toFixed(1);
+      var y = (cy + Math.sin(ang) * ry).toFixed(1);
+      pts.push(x + ',' + y);
+    }
+    return pts.join(' ');
+  }());
+
+  function burstBg(fill, cls) {
+    var f = fill || '#FFE93B';
+    return (
+      '<svg class="burst-bg' + (cls ? ' ' + cls : '') + '" viewBox="0 0 140 76" preserveAspectRatio="none" aria-hidden="true">' +
+        '<polygon points="' + BURST_POINTS + '" fill="' + INK + '" transform="translate(0, 4)"/>' +
+        '<polygon points="' + BURST_POINTS + '" fill="' + f + '" stroke="' + INK + '" stroke-width="3.6" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/>' +
+      '</svg>'
+    );
+  }
+
   global.TeaIcons = {
     UI_KEYS: Object.keys(UI),
     RELIC_KEYS: Object.keys(RELICS),
@@ -249,6 +275,7 @@
     },
     event: function (id, cls) {
       return wrap(EVENTS[id] || UI.fire, cls);
-    }
+    },
+    burstBg: burstBg
   };
 }(window));

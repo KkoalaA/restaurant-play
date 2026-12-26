@@ -2537,3 +2537,186 @@ body {
   height: 13px;
 }
 
+/* ---------- Visual Style Guide v1.0 · Polish v4 ---------- */
+:root {
+  --stroke-sm:
+    -1.4px -1.4px 0 var(--ink),
+     1.4px -1.4px 0 var(--ink),
+    -1.4px  1.4px 0 var(--ink),
+     1.4px  1.4px 0 var(--ink),
+     0     -1.4px 0 var(--ink),
+     0      1.4px 0 var(--ink),
+    -1.4px  0     0 var(--ink),
+     1.4px  0     0 var(--ink),
+     0      2.5px 0 var(--ink);
+  --stroke-lg:
+    -2px -2px 0 var(--ink),
+     2px -2px 0 var(--ink),
+    -2px  2px 0 var(--ink),
+     2px  2px 0 var(--ink),
+     0   -2px 0 var(--ink),
+     0    2px 0 var(--ink),
+    -2px  0   0 var(--ink),
+     2px  0   0 var(--ink),
+     0    4.5px 0 var(--ink);
+}
+
+/* 1. True jagged SVG comic starburst badges */
+.burst-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+.shelf-head {
+  position: relative;
+  z-index: 1;
+}
+
+.shelf-grid {
+  position: relative;
+  z-index: 3;
+}
+
+.evo-badge {
+  position: absolute;
+  top: -14px;
+  right: -4px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 10px 15px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-7deg);
+  z-index: 10;
+  animation: popPulse 0.72s ease infinite alternate;
+}
+
+.evo-badge .burst-bg polygon[stroke] {
+  stroke-width: 2.2;
+}
+
+.evo-badge::before {
+  display: none;
+}
+
+.evo-txt {
+  position: relative;
+  z-index: 1;
+  font-size: 9px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.05;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.payout-pop.perfect,
+.payout-pop.crit {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 15px 22px 17px;
+  overflow: visible;
+}
+
+.payout-pop.perfect {
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.payout-pop.crit {
+  color: #FFFDF5;
+  font-size: 18px;
+}
+
+.payout-pop .pop-inner {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+.payout-pop.crit .pop-inner {
+  text-shadow: var(--stroke-sm);
+}
+
+/* 2. 8-way comic ink text outlines (keeps Chinese inner strokes crisp) */
+.title-poster h1 {
+  color: #FFFDF2;
+  letter-spacing: 0.08em;
+  text-shadow: var(--stroke-lg);
+}
+
+.receipt-total-num {
+  color: var(--gold);
+  letter-spacing: 0.02em;
+  text-shadow: var(--stroke-lg);
+}
+
+.receipt-total-num.coral {
+  color: var(--coral);
+  text-shadow: var(--stroke-lg);
+}
+
+.topbar-title h1 {
+  color: #FFFDF2;
+  text-shadow: var(--stroke-sm);
+}
+
+.btn.primary {
+  color: #FFFDF2;
+  text-shadow: var(--stroke-sm);
+}
+
+.receipt-banner:not(.gold) .receipt-banner-title,
+.modal-head:not(.tone-gold) h2 {
+  text-shadow: var(--stroke-sm);
+}
+
+/* 3. Card-corner & header print halftone dot overlays */
+.prep-art-box,
+.lane-art-col,
+.shop-art,
+.title-cup-sticker {
+  position: relative;
+  overflow: hidden;
+}
+
+.prep-art-box img,
+.lane-art-col img,
+.shop-art img,
+.title-cup-sticker img {
+  position: relative;
+  z-index: 1;
+}
+
+.prep-art-box::after,
+.lane-art-col::after,
+.shop-art::after,
+.title-cup-sticker::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(31, 27, 22, 0.17) 1.5px, transparent 1.65px);
+  background-size: 7px 7px;
+  -webkit-mask-image: radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 38%, transparent 74%);
+  mask-image: radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 38%, transparent 74%);
+}
+
+.topbar,
+.title-poster {
+  background-image: radial-gradient(rgba(255, 248, 226, 0.11) 1.3px, transparent 1.45px);
+  background-size: 8px 8px;
+}
+
+
