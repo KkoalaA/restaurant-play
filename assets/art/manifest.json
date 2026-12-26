@@ -143,8 +143,8 @@
       "source": "pulse-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 14478,
-      "bridge_outline": true
+      "bytes": 19894,
+      "bridge_outline": false
     },
     {
       "id": "sales",
@@ -179,8 +179,8 @@
       "source": "starter-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 15502,
-      "bridge_outline": true
+      "bytes": 20290,
+      "bridge_outline": false
     },
     {
       "id": "student",

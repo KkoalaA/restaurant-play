@@ -41,6 +41,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+button {
+  color: var(--ink);
+  font-family: inherit;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -2718,5 +2723,276 @@ body {
   background-image: radial-gradient(rgba(255, 248, 226, 0.11) 1.3px, transparent 1.45px);
   background-size: 8px 8px;
 }
+
+/* ---------- Gameplay & UX Fixes v6 ---------- */
+/* High-contrast relic chips on darker colors (prevents muddied text on iOS) */
+.relic-chip.dark-bg {
+  color: #FFFDF5;
+  text-shadow: 0 1px 0 rgba(31, 27, 22, 0.55);
+}
+
+/* Strict 3-column grid for Staff & Equipment rows */
+.support-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.support-card {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+.support-slot {
+  width: 100%;
+  min-height: 38px;
+  border-radius: 10px;
+  border: 2px dashed rgba(31, 27, 22, 0.34);
+  background: rgba(255, 251, 240, 0.5);
+  color: rgba(31, 27, 22, 0.55);
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 2px;
+}
+
+button.support-slot.empty {
+  cursor: pointer;
+}
+
+button.support-slot.empty:active {
+  background: rgba(255, 207, 72, 0.35);
+}
+
+.support-slot.locked {
+  border-style: dotted;
+  background: rgba(31, 27, 22, 0.06);
+  color: rgba(31, 27, 22, 0.35);
+}
+
+.support-slot.locked .ui-ico {
+  width: 13px;
+  height: 13px;
+  opacity: 0.45;
+}
+
+/* Symmetric 3+2 layout for 5 active drinks */
+.prep-drinks.count-5 {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.prep-drinks.count-5 .prep-drink-card:nth-child(-n+3) {
+  grid-column: span 2;
+}
+
+.prep-drinks.count-5 .prep-drink-card:nth-child(n+4) {
+  grid-column: span 3;
+}
+
+/* Compact visual 备料 charge pips (replaces wordy -30% badge) */
+.mini-tag.prep {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border: 1.8px solid var(--ink);
+  border-radius: 999px;
+  background: var(--cream-2);
+  color: var(--ink);
+  font-size: 9.5px;
+  font-weight: 900;
+  line-height: 1.1;
+  box-shadow: 0 1.5px 0 var(--ink);
+}
+
+.mini-tag.prep.has {
+  background: #D8F5C4;
+}
+
+.mini-tag.prep.full {
+  background: var(--yellow-zap);
+}
+
+.prep-pips {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.prep-pip {
+  width: 7px;
+  height: 9px;
+  border-radius: 2px;
+  border: 1.4px solid var(--ink);
+  background: rgba(255, 251, 240, 0.75);
+  display: inline-block;
+}
+
+.prep-pip.on {
+  background: var(--forest);
+}
+
+.mini-tag.prep.full .prep-pip.on {
+  background: var(--coral);
+}
+
+.mini-tag.prep .ui-ico {
+  width: 11px;
+  height: 11px;
+}
+
+/* Research modal inline clickable keywords */
+.kw-inline,
+.choice-card span.kw-inline {
+  display: inline;
+  color: var(--forest-dark);
+  font-weight: 900;
+  border-bottom: 1.8px dashed var(--forest);
+  padding: 0 1px;
+  cursor: pointer;
+}
+
+.kw-inline-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #FFF6CC;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 7px 9px;
+  box-shadow: var(--shadow-sm);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.kw-inline-tip-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.kw-inline-dismiss {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1.8px solid var(--ink);
+  border-radius: 6px;
+  background: var(--cream-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.kw-inline-dismiss .ui-ico {
+  width: 12px;
+  height: 12px;
+}
+
+.modal-head-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+/* History interactive SVG revenue line chart */
+.hist-chart-card {
+  background: var(--cream-2);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 8px 8px 5px;
+  box-shadow: var(--shadow-sm);
+}
+
+.hist-chart-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 3px;
+  color: rgba(31, 27, 22, 0.78);
+}
+
+.hist-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.hist-dot {
+  cursor: pointer;
+}
+
+.hist-detail-strip {
+  background: #FFF6CC;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.hist-detail-strip b {
+  font-size: 15px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.hist-detail-strip small {
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(31, 27, 22, 0.78);
+}
+
+.hist-scroll-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 170px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.hist-row-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--cream-2);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.hist-row-btn.on {
+  background: var(--mint);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.hist-row-btn small {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: rgba(31, 27, 22, 0.72);
+}
+
+.hist-row-btn b {
+  font-size: 13.5px;
+  font-weight: 900;
+}
+
 
 

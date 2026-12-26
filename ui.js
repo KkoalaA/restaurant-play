@@ -34,6 +34,8 @@
   var filter = '饮品';
   var kinds = ['饮品', '员工', '设备'];
   var expandedReceipt = -1;
+  var chooseKw = null;
+  var selectedHistIdx = -1;
 
   var rafId = null;
   var lastFrame = 0;
@@ -46,6 +48,7 @@
   var lastProcAt = {};
   var bizMountedDay = 0;
   var bizOrderSig = {};
+  var bizTagSig = {};
 
   function onceTip(key, message) {
     var k = 'tea-pwa-tip-' + key;
@@ -63,7 +66,15 @@
   }
 
   function money(v) {
-    return '¥' + Number(v || 0).toLocaleString('zh-CN', { maximumFractionDigits: 2 });
+    return '¥' + Math.round(Number(v || 0)).toLocaleString('zh-CN');
+  }
+
+  function isDarkHex(hex) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+    if (!m) return false;
+    var n = parseInt(m[1], 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) < 158;
   }
 
   function card(id) {
@@ -174,7 +185,7 @@
         '</div>' +
         (isBiz && showSpeed
           ? '<button type="button" class="speed-btn ' + (speedMult === 2 ? 'fast' : '') + '" data-action="toggleSpeed">' + speedMult + '×</button>'
-          : '<div class="coin-badge"><span class="coin-dot">¥</span>' + Number(state.cash || 0).toLocaleString('zh-CN', { maximumFractionDigits: 1 }) + '</div>') +
+          : '<div class="coin-badge"><span class="coin-dot">¥</span>' + Math.round(Number(state.cash || 0)).toLocaleString('zh-CN') + '</div>') +
         (!isBiz ? btn(ico('help'), 'help', {}, 'icon-btn quiet') : '') +
         sfxBtn() +
         btn(ico('menu'), 'menu', {}, 'icon-btn quiet') +
@@ -191,7 +202,9 @@
         if (r.id === 'refresh_gold' && state.refreshTotal > 0) {
           extra = ' +¥' + (state.refreshTotal * 0.5).toFixed(1).replace(/\.0$/, '');
         }
-        return '<button type="button" class="relic-chip" style="background:' + E(r.color || '#FFCF48') +
+        var bg = r.color || '#FFCF48';
+        var darkCls = isDarkHex(bg) ? ' dark-bg' : '';
+        return '<button type="button" class="relic-chip' + darkCls + '" style="background:' + E(bg) +
           '" data-action="relicDetail" data-arg="' + E(JSON.stringify({ id: r.id })) + '">' +
           relicIco(r.id) + ' ' + E(r.name) + E(extra) + '</button>';
       }).join('') +
@@ -200,7 +213,7 @@
 
   function eventStripHtml() {
     var due = Math.min(16, Math.ceil(state.day / 4) * 4);
-    var rents = (Core.constants && Core.constants.RENTS) || { 4: 130, 8: 300, 12: 550, 16: 850 };
+    var rents = (Core.constants && Core.constants.RENTS) || { 4: 130, 8: 340, 12: 720, 16: 1650 };
     var left = due - state.day;
     var focusName = ['纯茶', '奶茶', '果茶'][Number(state.focus || 0)];
     var ev = state.event_info;
@@ -233,19 +246,30 @@
   function supportRowHtml(kind, live) {
     var ids = (state.active && state.active[kind]) || [];
     var cls = kind === '员工' ? 'staff' : 'gear';
-    var itemsHtml = ids.length
-      ? ids.map(function (id) {
-          var lv = state.owned[id] || 1;
-          var key = 'data-support="' + E(id) + '"';
-          return (
-            '<button type="button" ' + key + ' class="support-card ' + cls + '" data-action="detail" data-arg="' + E(JSON.stringify({ id: id })) + '">' +
-              artImg(id) +
-              '<span class="sc-text"><b>' + E(nameOf(id)) + '</b><small>Lv.' + lv + '</small></span>' +
-            '</button>'
-          );
-        }).join('')
-      : '<div class="support-empty">' + (live ? '未上阵' : '尚未上阵' + kind) + '</div>';
-    return '<div class="support-row"><span class="support-label">' + kind + '</span><div class="support-list">' + itemsHtml + '</div></div>';
+    var kIdx = kind === '员工' ? 1 : 2;
+    var cap = (state.caps && state.caps[kIdx]) || 1;
+    var slots = [];
+    for (var i = 0; i < 3; i += 1) {
+      if (i < ids.length) {
+        var id = ids[i];
+        var lv = state.owned[id] || 1;
+        slots.push(
+          '<button type="button" data-support="' + E(id) + '" class="support-card ' + cls + '" data-action="detail" data-arg="' + E(JSON.stringify({ id: id })) + '">' +
+            artImg(id) +
+            '<span class="sc-text"><b>' + E(nameOf(id)) + '</b><small>Lv.' + lv + '</small></span>' +
+          '</button>'
+        );
+      } else if (i < cap) {
+        if (live) {
+          slots.push('<div class="support-slot empty">空位</div>');
+        } else {
+          slots.push('<button type="button" class="support-slot empty" data-action="roster">+空位</button>');
+        }
+      } else {
+        slots.push('<div class="support-slot locked" aria-label="扩店解锁">' + ico('lock') + '</div>');
+      }
+    }
+    return '<div class="support-row"><span class="support-label">' + kind + '</span><div class="support-list">' + slots.join('') + '</div></div>';
   }
 
   function renderTitle() {
@@ -454,6 +478,7 @@
     seenReceipts = (b.receipts || []).length;
     seenEventCount = (b.events || []).length;
     bizOrderSig = {};
+    bizTagSig = {};
     lastProcAt = {};
     fxLayer.innerHTML = '';
   }
@@ -565,19 +590,39 @@
       var tagsEl = laneEl.querySelector('[data-tags="' + id + '"]');
       if (tagsEl) {
         var c = card(id);
-        var tags = [];
-        if (l.haste > 0 && orders.length > 0) {
-          tags.push('<button type="button" class="mini-tag haste clickable" data-action="kwTip" data-arg=\'{"k":"加速"}\'>↑' + l.haste.toFixed(1) + 's</button>');
+        var hasHaste = l.haste > 0 && orders.length > 0;
+        var hasteLabel = hasHaste ? l.haste.toFixed(1) : '';
+        var isFruit = !!(c && c.line === '果茶');
+        var capN = isFruit ? (l.prepCap || 3) : 0;
+        var prepVal = isFruit ? (l.prep || 0) : 0;
+        var prepPct = isFruit ? (l.prepReductionPct || 0) : 0;
+        var sugarVal = (id === 'brown' && l.sugar > 0) ? l.sugar : 0;
+        var tSig = hasteLabel + '|' + (isFruit ? (prepVal + '/' + capN + '/' + prepPct) : '') + '|' + sugarVal;
+        if (bizTagSig[id] !== tSig) {
+          bizTagSig[id] = tSig;
+          var tags = [];
+          if (hasHaste) {
+            tags.push('<button type="button" class="mini-tag haste clickable" data-action="kwTip" data-arg="' + E(JSON.stringify({ k: '加速' })) + '">↑' + hasteLabel + 's</button>');
+          }
+          if (isFruit) {
+            var isFull = prepVal >= capN;
+            var pips = '';
+            for (var pi = 0; pi < capN; pi += 1) {
+              pips += '<span class="prep-pip' + (pi < prepVal ? ' on' : '') + '"></span>';
+            }
+            var tipArg = JSON.stringify({ k: '备料', prep: prepVal, cap: capN, pct: prepPct });
+            tags.push(
+              '<button type="button" class="mini-tag prep clickable' + (prepVal > 0 ? ' has' : '') + (isFull ? ' full' : '') +
+              '" data-action="kwTip" data-arg="' + E(tipArg) + '">' +
+              '备料<span class="prep-pips">' + pips + '</span>' + (isFull ? ico('bolt') : '') +
+              '</button>'
+            );
+          }
+          if (sugarVal > 0) {
+            tags.push('<button type="button" class="mini-tag sugar clickable" data-action="kwTip" data-arg="' + E(JSON.stringify({ k: '糖浆' })) + '">糖浆×' + sugarVal + '</button>');
+          }
+          tagsEl.innerHTML = tags.join('');
         }
-        if (c && c.line === '果茶') {
-          var pctTxt = l.prep > 0 ? ' (-' + l.prepReductionPct + '%)' : '';
-          tags.push('<button type="button" class="mini-tag prep clickable" data-action="kwTip" data-arg=\'{"k":"备料"}\'>备料' + l.prep + '/' + (l.prepCap || 3) + pctTxt + '</button>');
-        }
-        if (id === 'brown' && l.sugar > 0) {
-          tags.push('<button type="button" class="mini-tag sugar clickable" data-action="kwTip" data-arg=\'{"k":"糖浆"}\'>糖浆×' + l.sugar + '</button>');
-        }
-        var nextTagHtml = tags.join('');
-        if (tagsEl.innerHTML !== nextTagHtml) tagsEl.innerHTML = nextTagHtml;
       }
 
       var ordersEl = laneEl.querySelector('[data-orders="' + id + '"]');
@@ -891,7 +936,7 @@
       img: './assets/guide/guide-business.webp',
       items: [
         { n: '1', cls: 'g', text: '纯自动营业无需狂点！右上角「1× / 2×」随时切换倍速，右上角喇叭可开关音效。' },
-        { n: '2', cls: 'y', text: '卡底糖果斜纹进度条代表正在「加速」（+50% 速度）；果茶「备料」会直接标出减耗时比例。' },
+        { n: '2', cls: 'y', text: '卡底糖果斜纹进度条代表正在「加速」（+50% 速度）；果茶「备料」亮起绿/金能量格，每格加快 10%，点格子可看当前效果。' },
         { n: '3', cls: 'b', text: '顾客标签：学/客＝身份，奶＝要奶茶，清＝要纯茶或果茶，L数字＝等级要求，星/勾/叹号＝预计评价提示；点任意顾客可看详情！' },
         { n: '4', cls: 'p', text: '底部员工/设备金框弹跳＋目标饮品角标闪电火花表示正在触发联动；上方弹出金黄气泡代表真实出单收入（含暴击翻倍）。' }
       ]
@@ -1019,10 +1064,151 @@
     return html;
   }
 
+  function linkKeywords(escapedText) {
+    return String(escapedText || '').replace(/(开张|出杯|交单|空闲|充能|加速|备料|糖浆|加班|继承)/g, function (k) {
+      return '<span class="kw-inline" data-action="chooseKw" data-arg="' + E(JSON.stringify({ k: k })) + '">' + k + '</span>';
+    });
+  }
+
+  function eventNameById(id) {
+    if (!id || !Core.events) return '';
+    var evs = Core.events;
+    if (evs.opening && evs.opening.id === id) return evs.opening.name;
+    var lists = [evs.daily || [], evs.boss || []];
+    for (var i = 0; i < lists.length; i += 1) {
+      for (var j = 0; j < lists[i].length; j += 1) {
+        if (lists[i][j].id === id) return lists[i][j].name;
+      }
+    }
+    return '';
+  }
+
+  function historyChartHtml() {
+    var list = (state && state.history) || [];
+    if (!list.length) {
+      return '<div class="note-box">暂无经营记录，先完成第 1 天营业吧！</div>';
+    }
+    var idx = Math.max(0, Math.min(list.length - 1, selectedHistIdx < 0 ? list.length - 1 : selectedHistIdx));
+    selectedHistIdx = idx;
+    var rents = (Core.constants && Core.constants.RENTS) || { 4: 130, 8: 340, 12: 720, 16: 1650 };
+    var W = 320, H = 154, PL = 34, PR = 14, PT = 16, PB = 26;
+    var cw = W - PL - PR, ch = H - PT - PB;
+    var minDay = 1;
+    var maxDay = Math.max(4, list[list.length - 1].day);
+    var maxVal = 120;
+    for (var i = 0; i < list.length; i += 1) {
+      if (Number(list[i].income || 0) > maxVal) maxVal = Number(list[i].income || 0);
+    }
+    var rentDays = [4, 8, 12, 16].filter(function (d) { return d <= maxDay; });
+    rentDays.forEach(function (d) {
+      if (d === list[list.length - 1].day || rents[d] <= maxVal * 1.35) {
+        if (rents[d] > maxVal) maxVal = rents[d];
+      }
+    });
+    maxVal = Math.ceil((maxVal * 1.16) / 20) * 20;
+
+    function xFor(day) {
+      if (maxDay === minDay) return PL + cw / 2;
+      return PL + ((day - minDay) / (maxDay - minDay)) * cw;
+    }
+    function yFor(val) {
+      return PT + ch - (Math.max(0, val) / maxVal) * ch;
+    }
+
+    var gridSvg = '';
+    [0, 0.5, 1].forEach(function (f) {
+      var v = Math.round(maxVal * f);
+      var y = yFor(v).toFixed(1);
+      gridSvg += '<line x1="' + PL + '" y1="' + y + '" x2="' + (W - PR) + '" y2="' + y + '" stroke="rgba(31,27,22,0.13)" stroke-width="1"/>' +
+        '<text x="' + (PL - 5) + '" y="' + (Number(y) + 3.5).toFixed(1) + '" text-anchor="end" font-size="9" font-weight="800" fill="rgba(31,27,22,0.62)">' + v + '</text>';
+    });
+
+    var rentSvg = '';
+    rentDays.forEach(function (d) {
+      var rv = rents[d];
+      if (!rv || rv > maxVal) return;
+      var rx = xFor(d);
+      var x1 = Math.max(PL, rx - (cw / Math.max(3, maxDay - 1)) * 1.15);
+      var x2 = Math.min(W - PR, rx + 6);
+      var ry = yFor(rv).toFixed(1);
+      rentSvg += '<line x1="' + x1.toFixed(1) + '" y1="' + ry + '" x2="' + x2.toFixed(1) + '" y2="' + ry + '" stroke="#EB645A" stroke-width="1.8" stroke-dasharray="4 3"/>' +
+        '<text x="' + x2.toFixed(1) + '" y="' + (Number(ry) + 10.5).toFixed(1) + '" text-anchor="end" font-size="8.5" font-weight="900" fill="#B8332A" stroke="#FFFBF0" stroke-width="3" stroke-linejoin="round" paint-order="stroke">D' + d + '租' + rv + '</text>';
+    });
+
+    var pts = list.map(function (r) {
+      return { x: xFor(r.day), y: yFor(Number(r.income || 0)), r: r };
+    });
+    var linePts = pts.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+    var areaPts = pts.length
+      ? (pts[0].x.toFixed(1) + ',' + (PT + ch).toFixed(1) + ' ' + linePts + ' ' + pts[pts.length - 1].x.toFixed(1) + ',' + (PT + ch).toFixed(1))
+      : '';
+
+    var xLabelsSvg = list.map(function (r, i) {
+      var show = list.length <= 8 || r.day === 1 || r.day % 4 === 0 || i === list.length - 1 || i === idx;
+      if (!show) return '';
+      return '<text x="' + xFor(r.day).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9" font-weight="' + (i === idx ? '900' : '800') + '" fill="' + (i === idx ? '#1F1B16' : 'rgba(31,27,22,0.62)') + '">D' + r.day + '</text>';
+    }).join('');
+
+    var dotsSvg = pts.map(function (p, i) {
+      var sel = i === idx;
+      return '<g class="hist-dot" data-action="pickHist" data-arg="' + E(JSON.stringify({ idx: i })) + '">' +
+        '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="11" fill="transparent"/>' +
+        '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (sel ? 5.6 : 3.6) + '" fill="' + (sel ? '#FFCF48' : '#FFFFFF') + '" stroke="#1F1B16" stroke-width="' + (sel ? 2.6 : 2) + '"/>' +
+      '</g>';
+    }).join('');
+
+    var cur = list[idx];
+    var evName = eventNameById(cur.event_id);
+    var chartSvg =
+      '<div class="hist-chart-card">' +
+        '<div class="hist-chart-legend">' +
+          '<span><span style="display:inline-block;width:10px;height:3px;background:#237D5E;vertical-align:middle;margin-right:3px;border-radius:2px"></span>日营收</span>' +
+          '<span><span style="display:inline-block;width:10px;border-top:2px dashed #EB645A;vertical-align:middle;margin-right:3px"></span>房租线（点圆点看明细）</span>' +
+        '</div>' +
+        '<svg class="hist-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="每日营收折线图">' +
+          gridSvg +
+          rentSvg +
+          (pts.length > 1 ? '<polygon points="' + areaPts + '" fill="rgba(35,125,94,0.16)"/>' : '') +
+          (pts.length > 1 ? '<polyline points="' + linePts + '" fill="none" stroke="#1F1B16" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>' : '') +
+          (pts.length > 1 ? '<polyline points="' + linePts + '" fill="none" stroke="#237D5E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>' : '') +
+          xLabelsSvg +
+          dotsSvg +
+        '</svg>' +
+      '</div>';
+
+    var detailHtml =
+      '<div class="hist-detail-strip">' +
+        '<div>' +
+          '<b>第 ' + cur.day + ' 天</b>' + (evName ? ' <small>· ' + E(evName) + '</small>' : '') +
+          '<br><small>' + cur.orders + '单 · ' + cur.cups + '杯' + (cur.carry > 0 ? ' · 继承+' + Math.round(cur.carry) + 's' : '') + '</small>' +
+        '</div>' +
+        '<b>' + money(cur.income) + '</b>' +
+      '</div>';
+
+    var listHtml = '<div class="hist-scroll-list">' +
+      list.slice().reverse().map(function (r) {
+        var rIdx = list.indexOf(r);
+        var eName = eventNameById(r.event_id);
+        return '<button type="button" class="hist-row-btn' + (rIdx === idx ? ' on' : '') + '" data-action="pickHist" data-arg="' + E(JSON.stringify({ idx: rIdx })) + '">' +
+          '<div><b style="font-size:12.5px">D' + r.day + '</b>' + (eName ? ' <small>' + E(eName) + '</small>' : '') +
+            '<br><small>' + r.orders + '单 · ' + r.cups + '杯' + (r.carry > 0 ? ' · 继承+' + Math.round(r.carry) + 's' : '') + '</small></div>' +
+          '<b>' + money(r.income) + '</b>' +
+        '</button>';
+      }).join('') +
+    '</div>';
+
+    return chartSvg + detailHtml + listHtml;
+  }
+
   function openModal(type, arg) {
-    if (state && state.pending && type !== 'choose') {
+    if (state && state.pending && type !== 'choose' && type !== 'keywords') {
       type = 'choose';
       arg = {};
+    }
+    if (type === 'choose') chooseKw = null;
+    if (type === 'history') {
+      var hl = (state && state.history) || [];
+      selectedHistIdx = Math.max(0, hl.length - 1);
     }
     modal = { type: type, arg: arg || {} };
     page = 0;
@@ -1033,6 +1219,10 @@
   }
 
   function closeModal() {
+    if (state && state.pending && modal && modal.type !== 'choose') {
+      openModal('choose', {});
+      return;
+    }
     if (state && state.pending) return showToast('请先选择一项研发');
     modal = null;
     overlay.hidden = true;
@@ -1048,17 +1238,23 @@
       tone = 'tone-purple';
       titleIcon = ico('star');
       title = c.name + ' · Lv.' + p.level + ' 研发';
-      body = '<p style="margin:0;font-size:12px;font-weight:800">选择一项永久强化（原有能力保留）：</p>' +
+      var kwObj = chooseKw ? KEYWORDS.filter(function (x) { return x.k === chooseKw; })[0] : null;
+      body = '<p style="margin:0;font-size:12px;font-weight:800">选择一项永久强化（原有能力保留，点虚线词看解释）：</p>' +
         p.options.map(function (uid) {
           var u = findUpgrade(c, uid);
           var changes = (state.option_changes && state.option_changes[uid]) || [];
-          return '<button type="button" class="choice-card" data-action="choose" data-arg="' + E(JSON.stringify({ id: uid })) + '">' +
+          return '<div role="button" tabindex="0" class="choice-card" data-action="choose" data-arg="' + E(JSON.stringify({ id: uid })) + '">' +
             '<b>' + E(u.name) + '</b>' +
-            '<span>' + E(u.text) + '</span>' +
+            '<span>' + linkKeywords(E(u.text)) + '</span>' +
             (changes.length ? '<small>' + changes.map(function (d) { return E(d.label) + '：' + statText(d.before, d) + ' → ' + statText(d.after, d); }).join('；') + '</small>' : '') +
-          '</button>';
+          '</div>';
         }).join('') +
-        btn('看不懂关键词？点此速查', 'keywords', {}, 'quiet');
+        (kwObj
+          ? '<div class="kw-inline-tip">' +
+              '<div class="kw-inline-tip-body"><b>[' + E(kwObj.k) + ']</b>：' + E(kwObj.desc) + '</div>' +
+              '<button type="button" class="kw-inline-dismiss" data-action="clearChooseKw" aria-label="收起提示">' + ico('close') + '</button>' +
+            '</div>'
+          : '');
     } else if (type === 'help') {
       var hp = renderHelpPage();
       tone = 'tone-gold';
@@ -1071,9 +1267,15 @@
       body = kwGlossaryHtml();
     } else if (type === 'kwTip') {
       var found = KEYWORDS.filter(function (x) { return x.k === arg.k; })[0] || KEYWORDS[0];
+      var liveNote = '';
+      if (arg.k === '备料' && arg.cap) {
+        var prepVal = Number(arg.prep || 0), capVal = Number(arg.cap || 3), pctVal = Number(arg.pct || 0);
+        liveNote = '<div class="note-box" style="background:#dff7e7;font-size:12.5px">当前备料 <b>' + prepVal + '/' + capVal + '</b>' +
+          (pctVal > 0 ? '，下杯制作加快 <b>' + pctVal + '%</b>。' : '，果茶每出 1 杯充 1 格。') + '</div>';
+      }
       tone = 'tone-gold';
       title = found.k + ' · 机制说明';
-      body = '<div class="note-box" style="font-size:13px">' + E(found.desc) + '</div>' +
+      body = liveNote + '<div class="note-box" style="font-size:13px">' + E(found.desc) + '</div>' +
         btn('查看全部关键词', 'keywords', {}, 'quiet');
     } else if (type === 'focusDetail') {
       var focusName = ['纯茶', '奶茶', '果茶'][Number(state.focus || 0)];
@@ -1177,10 +1379,9 @@
         '</div>';
       });
     } else if (type === 'history') {
+      tone = 'tone-green';
       title = '本轮经营记录';
-      body = pagesHtml(state.history || [], 5, function (r) {
-        return '<div class="receipt-row"><div><b>第 ' + r.day + ' 天</b><br><small>' + r.orders + '单 · ' + r.cups + '杯' + (r.carry > 0 ? ' · 继承+' + Math.round(r.carry) + 's' : '') + '</small></div><b>' + money(r.income) + '</b></div>';
-      });
+      body = historyChartHtml();
     } else if (type === 'order') {
       tone = 'tone-gold';
       titleIcon = ico(arg.student ? 'student' : 'guest');
@@ -1217,8 +1418,12 @@
         btn('重新开局', 'reset', {}, 'danger', state.phase === 'business');
     }
 
+    var headActs = type === 'choose'
+      ? '<div class="modal-head-acts">' + btn(ico('help'), 'keywords', {}, 'icon-btn quiet') + '</div>'
+      : btn(ico('close'), 'close', {}, 'icon-btn quiet');
+
     panel.innerHTML =
-      '<div class="modal-head ' + tone + '"><h2>' + titleIcon + E(title) + '</h2>' + (type === 'choose' ? '' : btn(ico('close'), 'close', {}, 'icon-btn quiet')) + '</div>' +
+      '<div class="modal-head ' + tone + '"><h2>' + titleIcon + E(title) + '</h2>' + headActs + '</div>' +
       '<div class="modal-body">' + body + '</div>';
     overlay.hidden = false;
   }
@@ -1319,6 +1524,21 @@
     }
     if (action === 'toggleReceipt') {
       expandedReceipt = expandedReceipt === arg.idx ? -1 : arg.idx;
+      if (Sfx) Sfx.playClick();
+      return renderModal();
+    }
+    if (action === 'chooseKw') {
+      chooseKw = arg.k;
+      if (Sfx) Sfx.playClick();
+      return renderModal();
+    }
+    if (action === 'clearChooseKw') {
+      chooseKw = null;
+      if (Sfx) Sfx.playClick();
+      return renderModal();
+    }
+    if (action === 'pickHist') {
+      selectedHistIdx = Number(arg.idx);
       if (Sfx) Sfx.playClick();
       return renderModal();
     }
