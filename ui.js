@@ -294,7 +294,7 @@
             '<div class="title-row">' +
               (progress ? btn('重新开局', 'reset', {}, 'amber') : btn('镇店之宝', 'relicBook', {}, 'amber')) +
               btn('全卡图鉴', 'collection', {}, 'quiet') +
-              btn('图文教程', 'help', {}, 'quiet') +
+              btn('玩法教程', 'help', {}, 'quiet') +
             '</div>' +
           '</div>' +
           '<div class="title-foot">23 张卡牌 · 12 件镇店之宝 · 离线可玩 PWA</div>' +
@@ -920,86 +920,143 @@
     '</div>';
   }
 
-  var GUIDE_PAGES = [
-    {
-      title: '备店页图解（1/5）',
-      img: './assets/guide/guide-prep.webp',
-      items: [
-        { n: '1', cls: 'g', text: '顶栏下方显示「交租倒计时」与「热卖品类」；点「热卖」可看客流倾向，有继承秒数时这里也会标出。' },
-        { n: '2', cls: 'y', text: '每天随机一张「商圈奇遇」贴纸，右侧提前预告本轮 4 天周期的「房租大考」，点贴纸可看规则。' },
-        { n: '3', cls: 'b', text: '「纯 / 奶 / 果」小圆点代表已上阵饮品覆盖的品类；买进备战席的卡会标红点在「阵容」上。' },
-        { n: '4', cls: 'p', text: '货架买同名卡直接 +1 级，亮起「可研发 Lv.3!」表示再买一次立刻三选一；锁按钮可把卡留到刷新和次日。' }
-      ]
-    },
-    {
-      title: '营业页图解（2/5）',
-      img: './assets/guide/guide-business.webp',
-      items: [
-        { n: '1', cls: 'g', text: '纯自动营业无需狂点！右上角「1× / 2×」随时切换倍速，右上角喇叭可开关音效。' },
-        { n: '2', cls: 'y', text: '卡底糖果斜纹进度条代表正在「加速」（+50% 速度）；果茶「备料」亮起绿/金能量格，每格加快 10%，点格子可看当前效果。' },
-        { n: '3', cls: 'b', text: '顾客标签：学/客＝身份，奶＝要奶茶，清＝要纯茶或果茶，L数字＝等级要求，星/勾/叹号＝预计评价提示；点任意顾客可看详情！' },
-        { n: '4', cls: 'p', text: '底部员工/设备金框弹跳＋目标饮品角标闪电火花表示正在触发联动；上方弹出金黄气泡代表真实出单收入（含暴击翻倍）。' }
-      ]
-    },
-    {
-      title: '结算与奖励图解（3/5）',
-      img: './assets/guide/guide-settlement.webp',
-      items: [
-        { n: '1', cls: 'g', text: '「明日继承」：只有提前清场时，才会把剩余正常营业时间的 50%（四舍五入）加到明天。' },
-        { n: '2', cls: 'y', text: '「缺品流失」＝顾客想喝的品类店里没上阵；「未接/未完成」＝产能或时间不够。' },
-        { n: '3', cls: 'b', text: '点「查看账单明细」再点任意一单，即可展开基础杯价、评价奖励与遗物/暴击加成。' },
-        { n: '4', cls: 'p', text: '第 4 / 8 / 12 天底部按钮会变成「去交房租 →」，付清必得「镇店之宝 3 选 1」＋「免费 +1 级特训券」！' }
-      ]
-    },
-    {
-      title: '核心机制：评价与口味（4/5）',
-      textOnly: true,
+  var GUIDE_TOTAL = 3;
+
+  function renderGuidePage1() {
+    var rents = (Core.constants && Core.constants.RENTS) || { 4: 130, 8: 340, 12: 720, 16: 1650 };
+    var steps = [
+      { n: '1', cls: 'tea', icon: ico('cup'), title: '备店买卡', desc: '买饮品、员工、设备' },
+      { n: '2', cls: 'sky', icon: ico('play'), title: '自动营业', desc: '无需操作，看客出杯' },
+      { n: '3', cls: 'coral', icon: ico('calendar'), title: '每4天交租', desc: '第 4/8/12/16 天大考' },
+      { n: '4', cls: 'gold', icon: ico('star'), title: '领强力奖励', desc: '镇店之宝 + 免费升1级' }
+    ];
+    var milestones = [4, 8, 12, 16];
+    return {
+      title: '一局怎么玩（1/3）',
       html:
-        '<div class="rule-formula">' + ico('target') + ' <b>每单同时看两个条件：</b><br>① <b>等级达标</b>：饮品有效等级 ≥ 顾客要求的 L 数字<br>② <b>口味对口</b>：要「奶」→ <b>奶茶类</b>；要「清」→ <b>纯茶 / 果茶类</b></div>' +
-        '<div class="kw-grid">' +
-          '<div class="kw-card"><span class="kw-badge" style="background:#FFF8BE">' + ico('star') + ' 完美</span><div>两个条件<b>都满足</b> → 评价奖金 <b>+¥2</b>（搭配「贴心招待 / 完美金铃」更高！）。</div></div>' +
-          '<div class="kw-card"><span class="kw-badge green">' + ico('check') + ' 满意</span><div>只满足<b>其中一个</b>条件 → 评价奖金 <b>+¥1</b>。</div></div>' +
-          '<div class="kw-card"><span class="kw-badge coral">' + ico('warn') + ' 普通</span><div>两个条件<b>都不满足</b> → 评价奖金 +¥0（部分大考甚至会扣钱）。</div></div>' +
-        '</div>' +
-        '<div class="note-box"><b>为什么会有「缺品流失」？</b><br>若顾客想喝「果茶」，但你上阵的菜单里一款果茶都没有，就会直接离开（除非拥有「霸王招牌」镇店之宝）。所以看备店页面的「纯 / 奶 / 果」小圆点就能一眼预防！</div>' +
-        '<div class="note-box" style="background:#dff7e7"><b>学生顾客（学）有啥特殊？</b><br>普通情况下与「客」相同；只有上阵「学生兼职」等专属卡牌时，学生顾客会额外触发充能或拉新。</div>'
-    },
-    {
-      title: '核心机制：关键词速查（5/5）',
-      textOnly: true,
-      html: kwGlossaryHtml()
-    }
-  ];
-
-  function renderHelpPage() {
-    var total = GUIDE_PAGES.length;
-    page = Math.max(0, Math.min(total - 1, page));
-    var g = GUIDE_PAGES[page];
-    var dots = '<div class="guide-dots">' + GUIDE_PAGES.map(function (_, i) {
-      return '<span class="guide-dot ' + (i === page ? 'on' : '') + '"></span>';
-    }).join('') + '</div>';
-
-    var body = '';
-    if (g.textOnly) {
-      body = g.html;
-    } else {
-      body =
-        '<div class="guide-shot-wrap"><img class="guide-shot-img" src="' + E(g.img) + '" alt="' + E(g.title) + '"></div>' +
-        '<div class="guide-legend">' +
-          g.items.map(function (it) {
-            return '<div class="guide-item"><span class="guide-num ' + it.cls + '">' + E(it.n) + '</span><span>' + E(it.text) + '</span></div>';
+        '<div class="guide-flow-grid">' +
+          steps.map(function (s) {
+            return '<div class="guide-flow-step ' + s.cls + '">' +
+              '<span class="guide-step-badge">' + s.n + '</span>' +
+              '<div class="guide-step-ico">' + s.icon + '</div>' +
+              '<b>' + E(s.title) + '</b>' +
+              '<small>' + E(s.desc) + '</small>' +
+            '</div>';
           }).join('') +
-        '</div>';
+        '</div>' +
+        '<div class="guide-rent-card">' +
+          '<div class="guide-rent-head">' + ico('coin') + ' 四次交租目标</div>' +
+          '<div class="guide-rent-track">' +
+            milestones.map(function (d, idx) {
+              return (idx > 0 ? '<span class="guide-rent-arrow">' + ico('arrow_right') + '</span>' : '') +
+                '<div class="guide-rent-pill' + (d === 16 ? ' final' : '') + '"><span>D' + d + '</span><b>¥' + rents[d] + '</b></div>';
+            }).join('') +
+          '</div>' +
+        '</div>' +
+        '<div class="guide-takeaway">熬过 <b>16 天</b>交完 4 次房租即通关！每次交租必得「<b>镇店之宝</b>」与「<b>免费 +1 级</b>」。</div>'
+    };
+  }
+
+  function renderGuidePage2() {
+    var burst = Icons && Icons.burstBg ? Icons.burstBg('#FFE93B') : '';
+    return {
+      title: '怎么变强不翻车（2/3）',
+      html:
+        '<div class="guide-build-stage">' +
+          '<div class="guide-demo-card">' +
+            '<span class="evo-badge">' + burst + '<span class="evo-txt">可研发<br>Lv.3!</span></span>' +
+            '<div class="guide-demo-art burst-tea">' + artImg('jasmine') + '</div>' +
+            '<div class="guide-demo-meta">' +
+              '<b>续香茉莉</b>' +
+              '<small class="upg">Lv.2→3</small>' +
+              '<span class="guide-demo-price">买同名 +1级</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="guide-build-side">' +
+            '<div class="guide-cov-box">' +
+              '<div class="guide-cov-dots">' +
+                '<span class="line-dot tea on">纯</span>' +
+                '<span class="line-dot milk on">奶</span>' +
+                '<span class="line-dot fruit on">果</span>' +
+              '</div>' +
+              '<small>三品类覆盖</small>' +
+            '</div>' +
+            '<div class="guide-sup-pair">' +
+              '<div class="guide-sup-chip staff">' + artImg('sales') + '<span><b>员工</b><small>延长营业时长</small></span></div>' +
+              '<div class="guide-sup-chip gear">' + artImg('cooler') + '<span><b>设备</b><small>提升出杯效率</small></span></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="guide-bullets">' +
+          '<div class="guide-bullet"><span class="guide-b-num g">1</span><span>买<b>同名卡</b>自动 +1 级，<b>Lv.3 / 6 / 9</b> 触发研发三选一。</span></div>' +
+          '<div class="guide-bullet"><span class="guide-b-num y">2</span><span>尽量凑齐 <b>纯 / 奶 / 果</b> 三品类，避免「缺品流失」。</span></div>' +
+          '<div class="guide-bullet"><span class="guide-b-num b">3</span><span>员工延时长、设备提效率，<b>扩店</b>解锁更多空位。</span></div>' +
+        '</div>'
+    };
+  }
+
+  function renderGuidePage3() {
+    var pips = '';
+    for (var i = 0; i < 3; i += 1) {
+      pips += '<span class="prep-pip on"></span>';
     }
     return {
+      title: '营业一眼看懂（3/3）',
+      html:
+        '<div class="guide-anatomy-card">' +
+          '<div class="guide-anatomy-kicker">放大示例 · 顾客订单胶囊</div>' +
+          '<div class="guide-big-token">' +
+            '<span class="order-avatar student">学</span>' +
+            '<b>2杯</b>' +
+            '<span class="order-flavor milk">奶</span>' +
+            '<span class="guide-big-lv">L3</span>' +
+            '<span class="guide-big-star">' + ico('star') + '</span>' +
+          '</div>' +
+          '<div class="guide-anno-grid">' +
+            '<div class="guide-anno"><span class="guide-anno-tick"></span><b>身份</b><small>学 / 客</small></div>' +
+            '<div class="guide-anno"><span class="guide-anno-tick"></span><b>杯数</b><small>待做杯数</small></div>' +
+            '<div class="guide-anno"><span class="guide-anno-tick"></span><b>口味</b><small>奶=奶茶<br>清=纯/果</small></div>' +
+            '<div class="guide-anno"><span class="guide-anno-tick"></span><b>等级/评价</b><small>对比饮品Lv<br>星=完美</small></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="guide-rate-row">' +
+          '<div class="guide-rate-pill perfect"><b>' + ico('star') + ' 完美 +¥2</b><small>口味+等级都对</small></div>' +
+          '<div class="guide-rate-pill satisfied"><b>' + ico('check') + ' 满意 +¥1</b><small>只对其中 1 项</small></div>' +
+          '<div class="guide-rate-pill normal"><b>' + ico('warn') + ' 普通 +¥0</b><small>两项都未满足</small></div>' +
+        '</div>' +
+        '<div class="guide-buff-row">' +
+          '<div class="guide-buff-pill">' +
+            '<span class="guide-mini-bar"></span>' +
+            '<span><b>加速</b><small>+50% 速度</small></span>' +
+          '</div>' +
+          '<div class="guide-buff-pill">' +
+            '<span class="mini-tag prep has full">备料<span class="prep-pips">' + pips + '</span>' + ico('bolt') + '</span>' +
+            '<span><small>越满越快</small></span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="guide-takeaway">营业全自动；<b>顾客、备料、奇遇、遗物</b>都能点看详情。</div>'
+    };
+  }
+
+  function renderHelpPage() {
+    var total = GUIDE_TOTAL;
+    page = Math.max(0, Math.min(total - 1, page));
+    var g = page === 0 ? renderGuidePage1() : (page === 1 ? renderGuidePage2() : renderGuidePage3());
+    var dots = '<div class="guide-dots">' + [0, 1, 2].map(function (i) {
+      return '<button type="button" class="guide-dot ' + (i === page ? 'on' : '') +
+        '" data-action="guidePage" data-arg="' + E(JSON.stringify({ page: i })) +
+        '" aria-label="第 ' + (i + 1) + ' 页"></button>';
+    }).join('') + '</div>';
+
+    return {
       title: g.title,
-      body: body + dots +
+      body: '<div class="guide-stage">' + g.html + '</div>' + dots +
         '<nav class="pagination">' +
           btn('← 上一页', 'page', { delta: -1 }, 'quiet', page === 0) +
           '<span>' + (page + 1) + ' / ' + total + '</span>' +
           (page < total - 1
             ? btn('下一页 →', 'page', { delta: 1 }, 'amber')
-            : btn('我学会了 ' + ico('check'), 'close', {}, 'primary')) +
+            : btn('开始开店 ' + ico('check'), 'close', {}, 'primary')) +
         '</nav>'
     };
   }
@@ -1410,7 +1467,7 @@
       titleIcon = ico('cup');
       title = '街角茶铺';
       body = btn('回到标题页', 'home', {}, 'primary') +
-        btn('图文教程（5页）', 'help', {}, 'amber') +
+        btn('玩法教程（3页）', 'help', {}, 'amber') +
         btn('关键词速查', 'keywords', {}, 'quiet') +
         btn('镇店之宝图鉴', 'relicBook', {}, 'quiet') +
         btn('全卡图鉴', 'collection', {}, 'quiet') +
@@ -1559,6 +1616,7 @@
       return;
     }
     if (action === 'page') { page += arg.delta; if (Sfx) Sfx.playClick(); return renderModal(); }
+    if (action === 'guidePage') { page = Number(arg.page || 0); if (Sfx) Sfx.playClick(); return renderModal(); }
     if (action === 'tab') { tab = arg.tab; page = 0; if (Sfx) Sfx.playClick(); return renderModal(); }
     if (action === 'filter') { filter = arg.kind; page = 0; if (Sfx) Sfx.playClick(); return renderModal(); }
     if (['menu', 'detail', 'roster', 'collection', 'relicBook', 'help', 'keywords', 'kwTip', 'focusDetail', 'expansion', 'bill', 'history', 'confirmSell', 'order', 'reset', 'eventDetail', 'relicDetail'].indexOf(action) >= 0) {
@@ -1569,6 +1627,28 @@
   }
 
   document.addEventListener('click', handleClick);
+
+  var swipeStartX = 0, swipeStartY = 0;
+  panel.addEventListener('touchstart', function (e) {
+    if (!modal || modal.type !== 'help' || !e.touches || !e.touches.length) return;
+    swipeStartX = e.touches[0].clientX;
+    swipeStartY = e.touches[0].clientY;
+  }, { passive: true });
+  panel.addEventListener('touchend', function (e) {
+    if (!modal || modal.type !== 'help' || !swipeStartX || !e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - swipeStartX;
+    var dy = e.changedTouches[0].clientY - swipeStartY;
+    swipeStartX = 0;
+    swipeStartY = 0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      var next = page + (dx < 0 ? 1 : -1);
+      if (next >= 0 && next < GUIDE_TOTAL) {
+        page = next;
+        if (Sfx) Sfx.playClick();
+        renderModal();
+      }
+    }
+  }, { passive: true });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
       hiddenAt = Date.now();
