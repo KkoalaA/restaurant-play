@@ -3,15 +3,27 @@
 
   var Core = global.MiniGameCore;
   var Sfx = global.TeaSfx;
+  var Icons = global.TeaIcons;
   var catalog = (Core && Core.catalog) || { cards: [] };
 
   var viewport = document.getElementById('viewport');
   var app = document.getElementById('app');
   var fxLayer = document.getElementById('fx-layer');
-  var arcLayer = document.getElementById('arc-layer');
   var overlay = document.getElementById('modal');
   var panel = document.getElementById('panel');
   var toastNode = document.getElementById('toast');
+
+  function ico(name, cls) {
+    return Icons && Icons.svg ? Icons.svg(name, cls) : '';
+  }
+
+  function relicIco(id, cls) {
+    return Icons && Icons.relic ? Icons.relic(id, cls) : ico('star', cls);
+  }
+
+  function eventIco(id, cls) {
+    return Icons && Icons.event ? Icons.event(id, cls) : ico('fire', cls);
+  }
 
   var state = null;
   var screen = 'title';
@@ -110,7 +122,7 @@
 
   function sfxBtn() {
     var muted = Sfx && Sfx.isMuted();
-    return btn(muted ? '🔇' : '🔊', 'toggleSfx', {}, 'icon-btn quiet');
+    return btn(ico(muted ? 'sound_off' : 'sound_on'), 'toggleSfx', {}, 'icon-btn quiet');
   }
 
   function findUpgrade(c, uid) {
@@ -163,9 +175,9 @@
         (isBiz && showSpeed
           ? '<button type="button" class="speed-btn ' + (speedMult === 2 ? 'fast' : '') + '" data-action="toggleSpeed">' + speedMult + '×</button>'
           : '<div class="coin-badge"><span class="coin-dot">¥</span>' + Number(state.cash || 0).toLocaleString('zh-CN', { maximumFractionDigits: 1 }) + '</div>') +
-        (!isBiz ? btn('?', 'help', {}, 'icon-btn quiet') : '') +
+        (!isBiz ? btn(ico('help'), 'help', {}, 'icon-btn quiet') : '') +
         sfxBtn() +
-        btn('☰', 'menu', {}, 'icon-btn quiet') +
+        btn(ico('menu'), 'menu', {}, 'icon-btn quiet') +
       '</header>'
     );
   }
@@ -179,9 +191,9 @@
         if (r.id === 'refresh_gold' && state.refreshTotal > 0) {
           extra = ' +¥' + (state.refreshTotal * 0.5).toFixed(1).replace(/\.0$/, '');
         }
-        return '<button type="button" class="relic-chip" style="background:' + E(r.color || '#ffd452') +
+        return '<button type="button" class="relic-chip" style="background:' + E(r.color || '#FFCF48') +
           '" data-action="relicDetail" data-arg="' + E(JSON.stringify({ id: r.id })) + '">' +
-          E(r.icon) + ' ' + E(r.name) + E(extra) + '</button>';
+          relicIco(r.id) + ' ' + E(r.name) + E(extra) + '</button>';
       }).join('') +
     '</div>';
   }
@@ -198,18 +210,18 @@
     return (
       '<div class="banner-strip">' +
         '<div class="news-bar ' + (bossToday ? 'boss-today' : '') + '">' +
-          '<span>' + (bossToday ? '🔥 今日房租大考 ' + money(rents[due]) : '📅 ' + left + '天后交租 ' + money(rents[due])) +
+          '<span>' + (bossToday ? ico('fire') + ' 今日房租大考 ' + money(rents[due]) : ico('calendar') + ' ' + left + '天后交租 ' + money(rents[due])) +
             (state.carry > 0 ? ' <span class="carry-pill">含继承+' + state.carry + 's</span>' : '') +
           '</span>' +
           '<button type="button" class="news-pill" data-action="focusDetail">' + E(focusName) + '热卖</button>' +
         '</div>' +
         '<div class="event-row">' +
           (ev ? '<button type="button" class="event-sticker ' + E(ev.tone || 'good') + '" data-action="eventDetail" data-arg="' + E(JSON.stringify({ kind: 'day' })) + '">' +
-            '<span class="ev-ico">' + E(ev.icon || '🎉') + '</span>' +
+            '<span class="ev-ico">' + eventIco(ev.id) + '</span>' +
             '<span class="ev-text"><b>' + E(ev.name) + '</b><small>' + E(ev.summary) + '</small></span>' +
           '</button>' : '') +
           (!bossToday && boss ? '<button type="button" class="event-sticker boss" data-action="eventDetail" data-arg="' + E(JSON.stringify({ kind: 'boss' })) + '">' +
-            '<span class="ev-ico">' + E(boss.icon || '🔥') + '</span>' +
+            '<span class="ev-ico">' + eventIco(boss.id) + '</span>' +
             '<span class="ev-text"><b>D' + due + ' ' + E(boss.name) + '</b><small>点看大考规则</small></span>' +
           '</button>' : '') +
         '</div>' +
@@ -253,8 +265,8 @@
           '</div>' +
           '<div class="title-actions">' +
             (progress
-              ? btn('继续经营 · 第 ' + state.day + ' 天 ▶', 'resume', {}, 'primary')
-              : btn('开始开店 ▶', 'resume', {}, 'primary')) +
+              ? btn('继续经营 · 第 ' + state.day + ' 天 ' + ico('play'), 'resume', {}, 'primary')
+              : btn('开始开店 ' + ico('play'), 'resume', {}, 'primary')) +
             '<div class="title-row">' +
               (progress ? btn('重新开局', 'reset', {}, 'amber') : btn('镇店之宝', 'relicBook', {}, 'amber')) +
               btn('全卡图鉴', 'collection', {}, 'quiet') +
@@ -285,7 +297,7 @@
             '</button>'
           );
         }).join('')
-      : '<div class="prep-empty"><span>🧋</span><b>先从下方货架买一杯饮品</b><small>买下就能开始营业啦！</small></div>';
+      : '<div class="prep-empty"><span>' + ico('cup') + '</span><b>先从下方货架买一杯饮品</b><small>买下就能开始营业啦！</small></div>';
 
     var shelfHtml = (state.shop || []).map(function (id, i) {
       if (!id) return '<div class="shop-card sold">已售出</div>';
@@ -313,7 +325,7 @@
             '<button type="button" class="buy-btn" data-action="buy" data-arg="' + E(JSON.stringify({ slot: i })) + '"' + (canBuy ? '' : ' disabled') + '>' +
               (discounted ? '<span class="strike">' + c.purchase_price + '</span>' : '') + '¥' + price +
             '</button>' +
-            '<button type="button" class="lock-btn ' + (locked ? 'on' : '') + '" data-action="lock" data-arg="' + E(JSON.stringify({ slot: i })) + '" aria-label="锁定">' + (locked ? '🔒' : '🔓') + '</button>' +
+            '<button type="button" class="lock-btn ' + (locked ? 'on' : '') + '" data-action="lock" data-arg="' + E(JSON.stringify({ slot: i })) + '" aria-label="锁定">' + ico(locked ? 'lock' : 'unlock') + '</button>' +
           '</div>' +
         '</article>'
       );
@@ -355,7 +367,7 @@
         '</section>' +
         '<footer class="footer-bar">' +
           btn(refreshText, 'refresh', {}, 'amber refresh-cta', state.cash < refreshFee) +
-          btn('开始营业 ▶', 'start', {}, 'primary start-cta', !drinks.length || !!state.pending) +
+          btn('开始营业 ' + ico('play'), 'start', {}, 'primary start-cta', !drinks.length || !!state.pending) +
         '</footer>' +
       '</div>';
     bizMountedDay = 0;
@@ -364,7 +376,11 @@
   function orderTokenHtml(o) {
     var left = Math.max(0, o.cups - (o.done || 0));
     var q = o.estQuality || 'normal';
-    var qDot = q === 'perfect' ? '<span class="order-q-dot ok">★</span>' : q === 'satisfied' ? '<span class="order-q-dot mid">✓</span>' : '<span class="order-q-dot low">!</span>';
+    var qDot = q === 'perfect'
+      ? '<span class="order-q-dot ok">' + ico('star') + '</span>'
+      : q === 'satisfied'
+        ? '<span class="order-q-dot mid">' + ico('check') + '</span>'
+        : '<span class="order-q-dot low">!</span>';
     var arg = {
       id: o.id,
       drink: o.drink,
@@ -440,7 +456,6 @@
     bizOrderSig = {};
     lastProcAt = {};
     fxLayer.innerHTML = '';
-    arcLayer.innerHTML = '';
   }
 
   function spawnPayoutPop(drinkId, receipt) {
@@ -454,7 +469,9 @@
       y = r.top - vpRect.top + r.height * 0.32;
     }
     var cls = receipt.crit ? 'crit' : receipt.quality;
-    var qLabel = receipt.crit ? '💥 暴击翻倍!' : { normal: '完成', satisfied: '满意!', perfect: '★ 完美!' }[receipt.quality];
+    var qLabel = receipt.crit
+      ? ico('crit') + '暴击翻倍!'
+      : { normal: '完成', satisfied: '满意!', perfect: ico('star') + '完美!' }[receipt.quality];
     var node = document.createElement('div');
     node.className = 'payout-pop ' + cls;
     node.style.left = x + 'px';
@@ -475,42 +492,28 @@
     var tag = document.createElement('span');
     tag.className = 'zap-pop';
     var val = Number(ev.value || 0).toFixed(1).replace(/\.0$/, '');
-    tag.textContent = ev.kind === 'crit' ? '💥 暴击!' : (ev.kind === 'charge' ? '⚡ 充能 +' + val + 's' : '↑ 加速 +' + val + 's');
+    tag.innerHTML = ev.kind === 'crit'
+      ? ico('crit') + '暴击!'
+      : (ev.kind === 'charge' ? ico('bolt') + '充能 +' + val + 's' : '↑ 加速 +' + val + 's');
     laneEl.appendChild(tag);
     setTimeout(function () { if (tag.parentNode) tag.parentNode.removeChild(tag); }, 920);
   }
 
-  function spawnEnergyArc(sourceId, targetId) {
-    var srcEl = app.querySelector('[data-support="' + sourceId + '"]') || app.querySelector('[data-lane="' + sourceId + '"] .lane-art-col') || app.querySelector('[data-lane="' + sourceId + '"]');
-    var dstEl = app.querySelector('[data-lane="' + targetId + '"] .lane-art-col') || app.querySelector('[data-lane="' + targetId + '"]');
-    if (!srcEl || !dstEl) return;
-    if (srcEl.hasAttribute('data-support')) {
+  function triggerLinkFx(sourceId, targetId) {
+    var srcEl = app.querySelector('[data-support="' + sourceId + '"]');
+    var dstEl = app.querySelector('[data-lane="' + targetId + '"]');
+    if (srcEl) {
       srcEl.classList.remove('proc');
       void srcEl.offsetWidth;
       srcEl.classList.add('proc');
     }
-    var vpRect = viewport.getBoundingClientRect();
-    var sr = srcEl.getBoundingClientRect();
-    var dr = dstEl.getBoundingClientRect();
-    var x1 = sr.left - vpRect.left + sr.width / 2;
-    var y1 = sr.top - vpRect.top + sr.height / 2;
-    var x2 = dr.left - vpRect.left + dr.width / 2;
-    var y2 = dr.top - vpRect.top + dr.height / 2;
-    var cx = (x1 + x2) / 2 + (x1 < vpRect.width / 2 ? -35 : 35);
-    var cy = (y1 + y2) / 2;
-    var d = 'M ' + x1 + ' ' + y1 + ' Q ' + cx + ' ' + cy + ' ' + x2 + ' ' + y2;
-
-    var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    var pOut = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    pOut.setAttribute('d', d);
-    pOut.setAttribute('class', 'energy-bolt-outline');
-    var pIn = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    pIn.setAttribute('d', d);
-    pIn.setAttribute('class', 'energy-bolt');
-    g.appendChild(pOut);
-    g.appendChild(pIn);
-    arcLayer.appendChild(g);
-    setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); }, 560);
+    if (dstEl) {
+      var spark = document.createElement('span');
+      spark.className = 'spark-bolt-fx';
+      spark.innerHTML = ico('bolt');
+      dstEl.appendChild(spark);
+      setTimeout(function () { if (spark.parentNode) spark.parentNode.removeChild(spark); }, 540);
+    }
   }
 
   function updateBusiness() {
@@ -534,9 +537,9 @@
     if (valRemain) valRemain.textContent = (b.remaining || 0) + '人';
     if (billCnt) billCnt.textContent = String((b.receipts || []).length);
     if (bizNote) {
-      bizNote.textContent = b.overtime
-        ? '🌙 加班中 · 仅做已接订单，完成照常结算'
-        : (state.event_info ? state.event_info.icon + ' ' + state.event_info.name + ' · 点顾客/备料可看说明' : '全自动制作中…');
+      bizNote.innerHTML = b.overtime
+        ? ico('moon') + ' 加班中 · 仅做已接订单，完成照常结算'
+        : (state.event_info ? eventIco(state.event_info.id) + ' ' + E(state.event_info.name) + ' · 点顾客/备料可看说明' : '全自动制作中…');
     }
 
     Object.keys(b.lines || {}).forEach(function (id) {
@@ -605,7 +608,7 @@
         if (nowMs - (lastProcAt[throttleKey] || 0) < 260) return;
         lastProcAt[throttleKey] = nowMs;
         if (ev.source !== ev.target && ev.kind !== 'crit') {
-          spawnEnergyArc(ev.source, ev.target);
+          triggerLinkFx(ev.source, ev.target);
         }
         spawnZapOnLane(ev.target, ev);
         if (Sfx && ev.kind === 'charge') Sfx.playCharge();
@@ -626,6 +629,9 @@
     var failSub = r.failed > 0 && missingNames.length
       ? '缺' + missingNames.join('/')
       : '无缺品';
+    var clearedAll = r.failed + r.unprocessed + r.timed_out === 0;
+    var stampText = clearedAll ? '满单清场' : (r.failed > 0 ? '缺品流失' : '勉强过关');
+    var stampCls = clearedAll ? 'green' : (r.failed > 0 ? '' : 'gold');
 
     if (r.carry > 0) {
       onceTip('carry', '提前清场！剩余正常时间的 50% 已继承至明日');
@@ -634,30 +640,40 @@
     app.innerHTML =
       '<div class="app-shell">' +
         headerHtml('第 ' + state.day + ' 天 · 打烊', false) +
-        '<section class="result-card">' +
-          '<div class="seal-badge green">结</div>' +
-          '<div class="sub">今日营业收入</div>' +
-          '<h2>' + money(r.income) + '</h2>' +
-          (r.boss_bonus > 0 ? '<span class="bonus-pill">🔥 大考达标奖金 +' + money(r.boss_bonus) + '</span>' : '') +
-          '<p class="sub">' + (r.failed + r.unprocessed + r.timed_out > 0
-            ? (r.failed > 0 ? '有顾客想喝的品类未上阵（缺' + missingNames.join('、') + '）；' : '') +
-              (r.unprocessed + r.timed_out > 0 ? '节奏略慢，可升级/加设备提速。' : '')
-            : '今日全员提前清场，剩余时间已按 50% 继承！') + '</p>' +
-          '<div class="metrics-grid">' +
-            '<div class="metric-box"><small>完成订单</small><b>' + r.orders + '单</b><small class="metric-sub">已结账</small></div>' +
-            '<div class="metric-box"><small>出杯数</small><b>' + r.cups + '杯</b><small class="metric-sub">总销量</small></div>' +
-            '<div class="metric-box"><small>明日继承</small><b>+' + Math.round(r.carry || 0) + '秒</b><small class="metric-sub">' + carrySub + '</small></div>' +
-            '<div class="metric-box"><small>未完成</small><b>' + (r.timed_out || 0) + '单</b><small class="metric-sub">超时未交</small></div>' +
-            '<div class="metric-box"><small>未接顾客</small><b>' + (r.unprocessed || 0) + '人</b><small class="metric-sub">未进店</small></div>' +
-            '<div class="metric-box ' + (r.failed > 0 ? 'warn-box' : '') + '"><small>缺品流失</small><b>' + (r.failed || 0) + '人</b><small class="metric-sub">' + E(failSub) + '</small></div>' +
-          '</div>' +
-          '<div class="tabs" style="width:100%">' +
-            btn('查看账单明细', 'bill', {}, 'quiet') +
-            btn('经营记录', 'history', {}, 'quiet') +
-          '</div>' +
-        '</section>' +
+        '<div class="receipt-shell">' +
+          '<section class="result-card receipt-paper">' +
+            '<div class="receipt-banner green">' +
+              '<span class="receipt-banner-title">' + ico('cup') + ' 街角茶铺 · 日结小票</span>' +
+              '<span class="receipt-banner-tag">DAY ' + state.day + '</span>' +
+            '</div>' +
+            '<div class="receipt-body">' +
+              '<span class="stamp-seal ' + stampCls + '">' + stampText + '</span>' +
+              '<div class="receipt-total-label">今日营业收入</div>' +
+              '<h2 class="receipt-total-num">' + money(r.income) + '</h2>' +
+              (r.boss_bonus > 0 ? '<span class="bonus-pill">' + ico('fire') + ' 大考达标奖金 +' + money(r.boss_bonus) + '</span>' : '') +
+              '<div class="receipt-dash"></div>' +
+              '<p class="sub">' + (r.failed + r.unprocessed + r.timed_out > 0
+                ? (r.failed > 0 ? '有顾客想喝的品类未上阵（缺' + missingNames.join('、') + '）；' : '') +
+                  (r.unprocessed + r.timed_out > 0 ? '节奏略慢，可升级/加设备提速。' : '')
+                : '今日全员提前清场，剩余时间已按 50% 继承！') + '</p>' +
+              '<div class="metrics-grid">' +
+                '<div class="metric-box"><small>完成订单</small><b>' + r.orders + '单</b><small class="metric-sub">已结账</small></div>' +
+                '<div class="metric-box"><small>出杯数</small><b>' + r.cups + '杯</b><small class="metric-sub">总销量</small></div>' +
+                '<div class="metric-box"><small>明日继承</small><b>+' + Math.round(r.carry || 0) + '秒</b><small class="metric-sub">' + carrySub + '</small></div>' +
+                '<div class="metric-box"><small>未完成</small><b>' + (r.timed_out || 0) + '单</b><small class="metric-sub">超时未交</small></div>' +
+                '<div class="metric-box"><small>未接顾客</small><b>' + (r.unprocessed || 0) + '人</b><small class="metric-sub">未进店</small></div>' +
+                '<div class="metric-box ' + (r.failed > 0 ? 'warn-box' : '') + '"><small>缺品流失</small><b>' + (r.failed || 0) + '人</b><small class="metric-sub">' + E(failSub) + '</small></div>' +
+              '</div>' +
+              '<div class="receipt-dash"></div>' +
+              '<div class="tabs" style="width:100%">' +
+                btn('查看账单明细', 'bill', {}, 'quiet') +
+                btn('经营记录', 'history', {}, 'quiet') +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+        '</div>' +
         '<footer class="footer-bar">' +
-          btn(isRentDay ? '去交房租 →' : '准备第 ' + (state.day + 1) + ' 天 ▶', 'continue', {}, 'primary start-cta') +
+          btn((isRentDay ? '去交房租 ' + ico('arrow_right') : '准备第 ' + (state.day + 1) + ' 天 ' + ico('play')), 'continue', {}, 'primary start-cta') +
         '</footer>' +
       '</div>';
     bizMountedDay = 0;
@@ -668,15 +684,27 @@
     app.innerHTML =
       '<div class="app-shell">' +
         headerHtml('第 ' + state.day + ' 天 · 交租', false) +
-        '<section class="result-card">' +
-          '<div class="seal-badge">租</div>' +
-          '<div class="sub">第 ' + (state.day / 4) + ' 期房租</div>' +
-          '<h2>' + money(state.rent) + '</h2>' +
-          '<p class="sub">当前现金 ' + money(state.cash) + '</p>' +
-          (enough
-            ? '<span class="bonus-pill">' + (state.day === 16 ? '付清即可通关！' : '付清后领取 镇店之宝 + 免费+1级！') + '</span>'
-            : '<p class="sub" style="color:#c92a2a">现金不足以支付本期房租，本轮经营结束。</p>') +
-        '</section>' +
+        '<div class="receipt-shell">' +
+          '<section class="result-card receipt-paper">' +
+            '<div class="receipt-banner coral">' +
+              '<span class="receipt-banner-title">' + ico('calendar') + ' 房东催租收据</span>' +
+              '<span class="receipt-banner-tag">第 ' + (state.day / 4) + ' 期</span>' +
+            '</div>' +
+            '<div class="receipt-body">' +
+              '<span class="stamp-seal ' + (enough ? 'green' : '') + '">' + (enough ? '可结清' : '资金不足') + '</span>' +
+              '<div class="receipt-total-label">本期应付房租</div>' +
+              '<h2 class="receipt-total-num coral">' + money(state.rent) + '</h2>' +
+              '<div class="receipt-dash"></div>' +
+              '<div class="metrics-grid two">' +
+                '<div class="metric-box"><small>当前现金</small><b>' + money(state.cash) + '</b></div>' +
+                '<div class="metric-box ' + (enough ? '' : 'warn-box') + '"><small>交租后结余</small><b>' + money(state.cash - state.rent) + '</b></div>' +
+              '</div>' +
+              (enough
+                ? '<span class="bonus-pill">' + ico('star') + ' ' + (state.day === 16 ? '付清即可通关！' : '付清后领取 镇店之宝 + 免费+1级！') + '</span>'
+                : '<p class="sub" style="color:#a6321e">现金不足以支付本期房租，本轮经营结束。</p>') +
+            '</div>' +
+          '</section>' +
+        '</div>' +
         '<footer class="footer-bar">' +
           btn(enough ? '支付房租 ' + money(state.rent) : '结束本轮', 'pay', {}, enough ? 'primary start-cta' : 'danger start-cta') +
         '</footer>' +
@@ -687,19 +715,21 @@
   function renderReward() {
     var needRelic = !!(state.pendingRelic && state.pendingRelic.length);
     var needUpgrade = !needRelic && !!state.freeUpgradePending;
+    var bannerCls = needRelic ? 'gold' : 'purple';
+    var bannerTitle = needRelic ? ico('star') + ' 镇店之宝 · 3选1' : ico('bolt') + ' 免费特训券';
+    var bannerTag = needRelic ? '传家宝' : '+1 级';
     var content = '';
 
     if (needRelic) {
       content =
-        '<div class="seal-badge gold">宝</div>' +
-        '<h2 style="font-size:24px">镇店之宝 · 3选1</h2>' +
         '<p class="sub">房租结清！挑一件改变本局玩法的传家宝吧</p>' +
+        '<div class="receipt-dash"></div>' +
         (state.pending_relic_infos || []).map(function (r) {
           return (
             '<button type="button" class="choice-card relic-choice" data-action="choose_relic" data-arg="' + E(JSON.stringify({ id: r.id })) + '">' +
-              '<div class="relic-icon-box" style="background:' + E(r.color || '#ffd452') + '">' + E(r.icon) + '</div>' +
+              '<div class="relic-icon-box" style="background:' + E(r.color || '#FFCF48') + '">' + relicIco(r.id) + '</div>' +
               '<div class="relic-choice-info">' +
-                '<div class="relic-head-row"><b>' + E(r.name) + '</b><span class="mini-tag" style="background:' + E(r.color || '#ffd452') + '">' + E(r.tag) + '</span></div>' +
+                '<div class="relic-head-row"><b>' + E(r.name) + '</b><span class="mini-tag" style="background:' + E(r.color || '#FFCF48') + '">' + E(r.tag) + '</span></div>' +
                 '<span>' + E(r.summary) + '</span>' +
               '</div>' +
             '</button>'
@@ -708,9 +738,8 @@
     } else if (needUpgrade) {
       var upIds = Object.keys(state.owned || {}).filter(function (id) { return state.owned[id] < 9; });
       content =
-        '<div class="seal-badge green">升</div>' +
-        '<h2 style="font-size:24px">免费特训券 · 选1张+1级</h2>' +
         '<p class="sub">选一张已有卡牌免费升 1 级，到达 Lv.3 / 6 / 9 立刻研发！</p>' +
+        '<div class="receipt-dash"></div>' +
         '<div style="width:100%;display:flex;flex-direction:column;gap:6px">' +
           upIds.map(function (id) {
             var lv = state.owned[id];
@@ -720,7 +749,7 @@
               '<button type="button" class="upgrade-ticket-row ' + (hit ? 'breakthrough' : '') + '" data-action="free_upgrade" data-arg="' + E(JSON.stringify({ id: id })) + '">' +
                 artImg(id) +
                 '<div class="inv-info">' +
-                  '<b>' + E(nameOf(id)) + (hit ? ' ⭐ 触发研发!' : '') + '</b>' +
+                  '<b>' + E(nameOf(id)) + (hit ? ' ' + ico('star') + ' 触发研发!' : '') + '</b>' +
                   '<small>Lv.' + lv + ' → Lv.' + nxt + '</small>' +
                 '</div>' +
                 '<span class="btn primary" style="pointer-events:none;font-size:11px;padding:4px 8px">+1级</span>' +
@@ -734,9 +763,17 @@
     app.innerHTML =
       '<div class="app-shell">' +
         headerHtml('交租奖励', false) +
-        '<section class="result-card" style="justify-content:flex-start">' +
-          content +
-        '</section>' +
+        '<div class="receipt-shell top-align">' +
+          '<section class="result-card receipt-paper">' +
+            '<div class="receipt-banner ' + bannerCls + '">' +
+              '<span class="receipt-banner-title">' + bannerTitle + '</span>' +
+              '<span class="receipt-banner-tag">' + bannerTag + '</span>' +
+            '</div>' +
+            '<div class="receipt-body">' +
+              content +
+            '</div>' +
+          '</section>' +
+        '</div>' +
       '</div>';
     bizMountedDay = 0;
   }
@@ -747,19 +784,29 @@
     app.innerHTML =
       '<div class="app-shell">' +
         headerHtml('本轮结算', false) +
-        '<section class="result-card">' +
-          '<div class="seal-badge ' + (won ? 'gold' : '') + '">' + (won ? '胜' : '败') + '</div>' +
-          '<h2>' + (won ? '十六日大圆满！' : '差一点就撑住了') + '</h2>' +
-          '<p class="sub">' + (won ? '四期房租全部付清，换个流派再来一局吧！' : '这一轮积累了不错的经验，再来一局试试新搭配。') + '</p>' +
-          '<div class="metrics-grid two">' +
-            '<div class="metric-box"><small>经营天数</small><b>' + (state.history || []).length + '天</b></div>' +
-            '<div class="metric-box"><small>累计营收</small><b>' + money(totalIncome) + '</b></div>' +
-          '</div>' +
-          relicStripHtml() +
-          btn('回看经营记录', 'history', {}, 'quiet') +
-        '</section>' +
+        '<div class="receipt-shell">' +
+          '<section class="result-card receipt-paper">' +
+            '<div class="receipt-banner ' + (won ? 'gold' : 'coral') + '">' +
+              '<span class="receipt-banner-title">' + ico(won ? 'star' : 'moon') + ' ' + (won ? '十六日大圆满！' : '差一点就撑住了') + '</span>' +
+              '<span class="receipt-banner-tag">' + (won ? '通关' : '结业') + '</span>' +
+            '</div>' +
+            '<div class="receipt-body">' +
+              '<span class="stamp-seal ' + (won ? 'gold' : '') + '">' + (won ? '金牌店长' : '再接再厉') + '</span>' +
+              '<div class="receipt-total-label">累计营业营收</div>' +
+              '<h2 class="receipt-total-num">' + money(totalIncome) + '</h2>' +
+              '<div class="receipt-dash"></div>' +
+              '<p class="sub">' + (won ? '四期房租全部付清，换个流派再来一局吧！' : '这一轮积累了不错的经验，再来一局试试新搭配。') + '</p>' +
+              '<div class="metrics-grid two">' +
+                '<div class="metric-box"><small>经营天数</small><b>' + (state.history || []).length + '天</b></div>' +
+                '<div class="metric-box"><small>镇店之宝</small><b>' + (state.relics || []).length + '件</b></div>' +
+              '</div>' +
+              relicStripHtml() +
+              btn('回看经营记录', 'history', {}, 'quiet') +
+            '</div>' +
+          '</section>' +
+        '</div>' +
         '<footer class="footer-bar">' +
-          btn('再开一局 ▶', 'reset', {}, 'primary start-cta') +
+          btn('再开一局 ' + ico('play'), 'reset', {}, 'primary start-cta') +
         '</footer>' +
       '</div>';
     bizMountedDay = 0;
@@ -839,8 +886,8 @@
       items: [
         { n: '1', cls: 'g', text: '纯自动营业无需狂点！右上角「1× / 2×」随时切换倍速，右上角喇叭可开关音效。' },
         { n: '2', cls: 'y', text: '卡底糖果斜纹进度条代表正在「加速」（+50% 速度）；果茶「备料」会直接标出减耗时比例。' },
-        { n: '3', cls: 'b', text: '顾客标签：学/客＝身份，奶＝要奶茶，清＝要纯茶或果茶，L数字＝等级要求，★/✓/!＝预计评价提示；点任意顾客可看详情！' },
-        { n: '4', cls: 'p', text: '闪电弧线表示员工/设备正在触发联动；上方弹出透明气泡代表真实出单收入（含暴击翻倍）。' }
+        { n: '3', cls: 'b', text: '顾客标签：学/客＝身份，奶＝要奶茶，清＝要纯茶或果茶，L数字＝等级要求，星/勾/叹号＝预计评价提示；点任意顾客可看详情！' },
+        { n: '4', cls: 'p', text: '底部员工/设备金框弹跳＋目标饮品角标闪电火花表示正在触发联动；上方弹出金黄气泡代表真实出单收入（含暴击翻倍）。' }
       ]
     },
     {
@@ -857,11 +904,11 @@
       title: '核心机制：评价与口味（4/5）',
       textOnly: true,
       html:
-        '<div class="rule-formula">🎯 <b>每单同时看两个条件：</b><br>① <b>等级达标</b>：饮品有效等级 ≥ 顾客要求的 L 数字<br>② <b>口味对口</b>：要「奶」→ <b>奶茶类</b>；要「清」→ <b>纯茶 / 果茶类</b></div>' +
+        '<div class="rule-formula">' + ico('target') + ' <b>每单同时看两个条件：</b><br>① <b>等级达标</b>：饮品有效等级 ≥ 顾客要求的 L 数字<br>② <b>口味对口</b>：要「奶」→ <b>奶茶类</b>；要「清」→ <b>纯茶 / 果茶类</b></div>' +
         '<div class="kw-grid">' +
-          '<div class="kw-card"><span class="kw-badge" style="background:#fff8be">★ 完美</span><div>两个条件<b>都满足</b> → 评价奖金 <b>+¥2</b>（搭配「贴心招待 / 完美金铃」更高！）。</div></div>' +
-          '<div class="kw-card"><span class="kw-badge green">✓ 满意</span><div>只满足<b>其中一个</b>条件 → 评价奖金 <b>+¥1</b>。</div></div>' +
-          '<div class="kw-card"><span class="kw-badge coral">! 普通</span><div>两个条件<b>都不满足</b> → 评价奖金 +¥0（部分大考甚至会扣钱）。</div></div>' +
+          '<div class="kw-card"><span class="kw-badge" style="background:#FFF8BE">' + ico('star') + ' 完美</span><div>两个条件<b>都满足</b> → 评价奖金 <b>+¥2</b>（搭配「贴心招待 / 完美金铃」更高！）。</div></div>' +
+          '<div class="kw-card"><span class="kw-badge green">' + ico('check') + ' 满意</span><div>只满足<b>其中一个</b>条件 → 评价奖金 <b>+¥1</b>。</div></div>' +
+          '<div class="kw-card"><span class="kw-badge coral">' + ico('warn') + ' 普通</span><div>两个条件<b>都不满足</b> → 评价奖金 +¥0（部分大考甚至会扣钱）。</div></div>' +
         '</div>' +
         '<div class="note-box"><b>为什么会有「缺品流失」？</b><br>若顾客想喝「果茶」，但你上阵的菜单里一款果茶都没有，就会直接离开（除非拥有「霸王招牌」镇店之宝）。所以看备店页面的「纯 / 奶 / 果」小圆点就能一眼预防！</div>' +
         '<div class="note-box" style="background:#dff7e7"><b>学生顾客（学）有啥特殊？</b><br>普通情况下与「客」相同；只有上阵「学生兼职」等专属卡牌时，学生顾客会额外触发充能或拉新。</div>'
@@ -901,7 +948,7 @@
           '<span>' + (page + 1) + ' / ' + total + '</span>' +
           (page < total - 1
             ? btn('下一页 →', 'page', { delta: 1 }, 'amber')
-            : btn('我学会了 ✓', 'close', {}, 'primary')) +
+            : btn('我学会了 ' + ico('check'), 'close', {}, 'primary')) +
         '</nav>'
     };
   }
@@ -959,7 +1006,7 @@
       html += pagesHtml(c.upgrades, 4, function (u) {
         var picked = (state.selected[id] || []).indexOf(u.id) >= 0;
         return '<div class="note-box" style="background:' + (picked ? '#dff7e7' : '#fffaf0') + '">' +
-          '<b>Lv.' + u.level + ' · ' + E(u.name) + (picked ? ' ✓' : '') + '</b><br>' + E(u.text) +
+          '<b>Lv.' + u.level + ' · ' + E(u.name) + (picked ? ' ' + ico('check') : '') + '</b><br>' + E(u.text) +
         '</div>';
       });
     }
@@ -987,12 +1034,14 @@
 
   function renderModal() {
     if (!modal) return;
-    var type = modal.type, arg = modal.arg, title = '', body = '';
+    var type = modal.type, arg = modal.arg, title = '', titleIcon = '', tone = 'tone-green', body = '';
 
     if (type === 'choose') {
       var p = state.pending;
       var c = card(p.card);
-      title = '⭐ ' + c.name + ' · Lv.' + p.level + ' 研发';
+      tone = 'tone-purple';
+      titleIcon = ico('star');
+      title = c.name + ' · Lv.' + p.level + ' 研发';
       body = '<p style="margin:0;font-size:12px;font-weight:800">选择一项永久强化（原有能力保留）：</p>' +
         p.options.map(function (uid) {
           var u = findUpgrade(c, uid);
@@ -1006,23 +1055,29 @@
         btn('看不懂关键词？点此速查', 'keywords', {}, 'quiet');
     } else if (type === 'help') {
       var hp = renderHelpPage();
+      tone = 'tone-gold';
+      titleIcon = ico('help');
       title = hp.title;
       body = hp.body;
     } else if (type === 'keywords') {
+      tone = 'tone-gold';
       title = '关键词与机制速查';
       body = kwGlossaryHtml();
     } else if (type === 'kwTip') {
       var found = KEYWORDS.filter(function (x) { return x.k === arg.k; })[0] || KEYWORDS[0];
+      tone = 'tone-gold';
       title = found.k + ' · 机制说明';
       body = '<div class="note-box" style="font-size:13px">' + E(found.desc) + '</div>' +
         btn('查看全部关键词', 'keywords', {}, 'quiet');
     } else if (type === 'focusDetail') {
       var focusName = ['纯茶', '奶茶', '果茶'][Number(state.focus || 0)];
+      tone = 'tone-coral';
+      titleIcon = ico('fire');
       title = focusName + '热卖商圈';
       body = '<div class="note-box">当前周期约 <b>' + (state.focus_share || 50) + '%</b> 的顾客偏好点 <b>' + E(focusName) + '</b> 类饮品！</div>' +
         '<div class="note-box" style="background:#dff7e7">覆盖状态：' +
           ['纯茶', '奶茶', '果茶'].map(function (k) {
-            return '<b>' + k + '</b>' + (state.covered_lines && state.covered_lines[k] ? '✓' : '（缺）');
+            return '<b>' + k + '</b>' + (state.covered_lines && state.covered_lines[k] ? ico('check') : '（缺）');
           }).join(' · ') +
         '</div>' +
         '<p style="margin:0;font-size:11.5px;font-weight:700">提示：每 4 天（第 5 / 9 / 13 天）会切换热卖品类。没有上阵的品类会产生「缺品流失」。</p>';
@@ -1031,23 +1086,29 @@
       body = detailBody(arg.id);
     } else if (type === 'eventDetail') {
       var ev = arg.kind === 'boss' ? state.boss_info : state.event_info;
-      title = ev.icon + ' ' + ev.name;
+      tone = arg.kind === 'boss' ? 'tone-coral' : 'tone-gold';
+      titleIcon = eventIco(ev.id);
+      title = ev.name;
       body = '<div class="note-box">' + E(ev.summary) + '</div>' +
         '<p style="margin:0;font-size:12px;font-weight:700">' + (arg.kind === 'boss' ? '这是本轮 4 天周期结束时的房租大考条件，提前做好阵容准备！' : '今日全天生效，可在备店时根据奇遇调整阵容。') + '</p>';
     } else if (type === 'relicDetail') {
       var rInfo = (state.relic_infos || []).filter(function (x) { return x.id === arg.id; })[0];
       if (!rInfo) rInfo = (Core.relics || []).filter(function (x) { return x.id === arg.id; })[0];
-      title = rInfo.icon + ' ' + rInfo.name;
+      tone = 'tone-gold';
+      titleIcon = relicIco(rInfo.id);
+      title = rInfo.name;
       var prog = '';
       if (rInfo.id === 'refresh_gold') prog = '<div class="note-box" style="background:#dff7e7">当前已刷新 <b>' + (state.refreshTotal || 0) + '</b> 次 → 本局所有饮品每杯永久 <b>+¥' + ((state.refreshTotal || 0) * 0.5).toFixed(1) + '</b></div>';
       if (rInfo.id === 'bargain_badge') prog = '<div class="note-box" style="background:#dff7e7">今日剩余免费刷新：<b>' + (state.freeLeft || 0) + '</b> 次</div>';
       body = '<span class="lv-pill" style="background:' + E(rInfo.color) + ';align-self:flex-start">' + E(rInfo.tag) + '</span>' +
         '<div class="note-box">' + E(rInfo.summary) + '</div>' + prog;
     } else if (type === 'relicBook') {
+      tone = 'tone-gold';
+      titleIcon = ico('star');
       title = '镇店之宝图鉴 · ' + (Core.relics || []).length + '件';
       body = pagesHtml(Core.relics || [], 5, function (r) {
         return '<div class="inv-row">' +
-          '<div class="relic-icon-box" style="background:' + E(r.color) + '">' + E(r.icon) + '</div>' +
+          '<div class="relic-icon-box" style="background:' + E(r.color) + '">' + relicIco(r.id) + '</div>' +
           '<div class="inv-info"><b>' + E(r.name) + '</b><small>' + E(r.tag) + '</small><p>' + E(r.summary) + '</p></div>' +
         '</div>';
       });
@@ -1079,6 +1140,7 @@
       }
     } else if (type === 'confirmSell') {
       var sellVal = card(arg.id).purchase_price * (state.owned[arg.id] || 1) * 0.5;
+      tone = 'tone-coral';
       title = '出售整张卡？';
       body = '<div class="note-box">出售 ' + E(nameOf(arg.id)) + ' Lv.' + state.owned[arg.id] + '，返还 ' + money(sellVal) + '。<br>所选研发会一并清空。</div>' +
         btn('确认出售', 'sell', { id: arg.id }, 'danger');
@@ -1095,15 +1157,15 @@
         var r = item.r, isOpen = expandedReceipt === item.idx;
         return '<div class="receipt-item">' +
           '<button type="button" class="receipt-toggle" data-action="toggleReceipt" data-arg="' + E(JSON.stringify({ idx: item.idx })) + '">' +
-            '<div><b>' + E(nameOf(r.drink)) + ' ×' + r.cups + (r.crit ? ' 💥' : '') + (r.overtime ? ' 🌙' : '') + '</b><br><small style="font-weight:800">' + qNames[r.quality] + '评价 · 点看拆分</small></div>' +
-            '<b style="font-size:15px">' + money(r.amount) + ' ' + (isOpen ? '▲' : '▼') + '</b>' +
+            '<div><b>' + E(nameOf(r.drink)) + ' ×' + r.cups + (r.crit ? ' ' + ico('crit') : '') + (r.overtime ? ' ' + ico('moon') : '') + '</b><br><small style="font-weight:800">' + qNames[r.quality] + '评价 · 点看拆分</small></div>' +
+            '<b style="font-size:15px">' + money(r.amount) + ' ' + ico(isOpen ? 'chev_up' : 'chev_down') + '</b>' +
           '</button>' +
           (isOpen
             ? '<div class="receipt-detail">' +
                 '<span>基础杯价合计</span><b>' + money(r.cups_amount) + '</b>' +
                 '<span>评价奖金（' + qNames[r.quality] + '）</span><b>' + (r.rating_bonus >= 0 ? '+' : '') + money(r.rating_bonus) + '</b>' +
                 '<span>卡牌/遗物/奇遇加成</span><b>' + (r.extra >= 0 ? '+' : '') + money(r.extra) + '</b>' +
-                (r.crit ? '<span>加速暴击</span><b>已翻倍 💥</b>' : '') +
+                (r.crit ? '<span>加速暴击</span><b>已翻倍 ' + ico('crit') + '</b>' : '') +
               '</div>'
             : '') +
         '</div>';
@@ -1114,23 +1176,31 @@
         return '<div class="receipt-row"><div><b>第 ' + r.day + ' 天</b><br><small>' + r.orders + '单 · ' + r.cups + '杯' + (r.carry > 0 ? ' · 继承+' + Math.round(r.carry) + 's' : '') + '</small></div><b>' + money(r.income) + '</b></div>';
       });
     } else if (type === 'order') {
+      tone = 'tone-gold';
+      titleIcon = ico(arg.student ? 'student' : 'guest');
       title = '顾客订单分析';
-      var qLabel = { normal: '! 普通（+¥0）', satisfied: '✓ 满意（+¥1）', perfect: '★ 完美（+¥2）' }[arg.estQuality || 'normal'];
+      var qLabel = {
+        normal: ico('warn') + ' 普通（+¥0）',
+        satisfied: ico('check') + ' 满意（+¥1）',
+        perfect: ico('star') + ' 完美（+¥2）'
+      }[arg.estQuality || 'normal'];
       var cDrink = arg.drink ? card(arg.drink) : null;
       var lineName = cDrink ? cDrink.line : '';
       body =
-        '<div class="note-box"><b>' + (arg.student ? '🎒 学生顾客' : '🧑 街坊顾客') + '</b> · 待做 <b>' + Math.max(0, arg.cups - arg.done) + ' 杯</b>' +
+        '<div class="note-box"><b>' + ico(arg.student ? 'student' : 'guest') + ' ' + (arg.student ? '学生顾客' : '街坊顾客') + '</b> · 待做 <b>' + Math.max(0, arg.cups - arg.done) + ' 杯</b>' +
           (arg.student ? '<br><small>部分员工（如学生兼职）对学生顾客有额外加成。</small>' : '') +
         '</div>' +
         '<div class="rule-formula">' +
-          '① 等级：要求 <b>Lv.' + arg.grade + '</b> vs 本饮品有效 <b>Lv.' + (arg.effGrade || arg.lineLevel || 1) + '</b> ' + (arg.gradeOk ? '✅' : '❌') + '<br>' +
-          '② 口味：偏好 <b>' + (arg.milk ? '奶香（奶茶）' : '清爽（纯茶/果茶）') + '</b>' + (lineName ? ' · 当前' + E(lineName) : '') + ' ' + (arg.flavorOk ? '✅' : '❌') + '<br>' +
+          '① 等级：要求 <b>Lv.' + arg.grade + '</b> vs 本饮品有效 <b>Lv.' + (arg.effGrade || arg.lineLevel || 1) + '</b> ' + ico(arg.gradeOk ? 'check' : 'x_mark') + '<br>' +
+          '② 口味：偏好 <b>' + (arg.milk ? '奶香（奶茶）' : '清爽（纯茶/果茶）') + '</b>' + (lineName ? ' · 当前' + E(lineName) : '') + ' ' + ico(arg.flavorOk ? 'check' : 'x_mark') + '<br>' +
           '<b>当前预计评价：' + qLabel + '</b>' +
         '</div>';
     } else if (type === 'reset') {
+      tone = 'tone-coral';
       title = '重新开局？';
       body = '<div class="note-box">将清空当前进度并开始新的一局。</div>' + btn('确认重新开局', 'new', {}, 'danger');
     } else {
+      titleIcon = ico('cup');
       title = '街角茶铺';
       body = btn('回到标题页', 'home', {}, 'primary') +
         btn('图文教程（5页）', 'help', {}, 'amber') +
@@ -1142,7 +1212,7 @@
     }
 
     panel.innerHTML =
-      '<div class="modal-head"><h2>' + E(title) + '</h2>' + (type === 'choose' ? '' : btn('×', 'close', {}, 'icon-btn quiet')) + '</div>' +
+      '<div class="modal-head ' + tone + '"><h2>' + titleIcon + E(title) + '</h2>' + (type === 'choose' ? '' : btn(ico('close'), 'close', {}, 'icon-btn quiet')) + '</div>' +
       '<div class="modal-body">' + body + '</div>';
     overlay.hidden = false;
   }

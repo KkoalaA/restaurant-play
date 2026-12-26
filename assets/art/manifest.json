@@ -1,6 +1,6 @@
 {
   "size": 256,
-  "quality": 60,
+  "quality": 82,
   "cards": [
     {
       "id": "batch-concept-v2",
@@ -8,7 +8,8 @@
       "source": "batch-concept-v2.png",
       "width": 256,
       "height": 256,
-      "bytes": 15004
+      "bytes": 13130,
+      "bridge_outline": true
     },
     {
       "id": "brown",
@@ -16,7 +17,8 @@
       "source": "brown-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 17214
+      "bytes": 17334,
+      "bridge_outline": false
     },
     {
       "id": "cooler",
@@ -24,7 +26,8 @@
       "source": "cooler-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 14450
+      "bytes": 16116,
+      "bridge_outline": false
     },
     {
       "id": "cream",
@@ -32,7 +35,8 @@
       "source": "cream-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 12924
+      "bytes": 13154,
+      "bridge_outline": false
     },
     {
       "id": "enthusiast",
@@ -40,7 +44,8 @@
       "source": "enthusiast-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 15858
+      "bytes": 13618,
+      "bridge_outline": true
     },
     {
       "id": "grape",
@@ -48,7 +53,8 @@
       "source": "grape-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 17870
+      "bytes": 19280,
+      "bridge_outline": false
     },
     {
       "id": "jasmine",
@@ -56,7 +62,8 @@
       "source": "jasmine-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 17580
+      "bytes": 16158,
+      "bridge_outline": false
     },
     {
       "id": "lemon",
@@ -64,7 +71,8 @@
       "source": "lemon-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 19110
+      "bytes": 18344,
+      "bridge_outline": false
     },
     {
       "id": "linkage",
@@ -72,7 +80,8 @@
       "source": "linkage-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 16860
+      "bytes": 14614,
+      "bridge_outline": true
     },
     {
       "id": "mixer",
@@ -80,7 +89,8 @@
       "source": "mixer-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 18978
+      "bytes": 14294,
+      "bridge_outline": true
     },
     {
       "id": "orange",
@@ -88,7 +98,8 @@
       "source": "orange-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 14756
+      "bytes": 14394,
+      "bridge_outline": true
     },
     {
       "id": "osmanthus",
@@ -96,7 +107,8 @@
       "source": "osmanthus-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 15980
+      "bytes": 21240,
+      "bridge_outline": false
     },
     {
       "id": "pearl",
@@ -104,7 +116,8 @@
       "source": "pearl-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 13178
+      "bytes": 17274,
+      "bridge_outline": false
     },
     {
       "id": "prep",
@@ -112,7 +125,8 @@
       "source": "prep-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 16528
+      "bytes": 13992,
+      "bridge_outline": true
     },
     {
       "id": "promoter",
@@ -120,7 +134,8 @@
       "source": "promoter-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 19650
+      "bytes": 14580,
+      "bridge_outline": true
     },
     {
       "id": "pulse",
@@ -128,7 +143,8 @@
       "source": "pulse-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 21830
+      "bytes": 14478,
+      "bridge_outline": true
     },
     {
       "id": "sales",
@@ -136,7 +152,8 @@
       "source": "sales-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 13548
+      "bytes": 14962,
+      "bridge_outline": false
     },
     {
       "id": "service",
@@ -144,7 +161,8 @@
       "source": "service-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 14056
+      "bytes": 10836,
+      "bridge_outline": true
     },
     {
       "id": "shaker",
@@ -152,7 +170,8 @@
       "source": "shaker-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 19038
+      "bytes": 14896,
+      "bridge_outline": true
     },
     {
       "id": "starter",
@@ -160,7 +179,8 @@
       "source": "starter-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 15166
+      "bytes": 15502,
+      "bridge_outline": true
     },
     {
       "id": "student",
@@ -168,7 +188,8 @@
       "source": "student-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 14884
+      "bytes": 12212,
+      "bridge_outline": true
     },
     {
       "id": "tangerine",
@@ -176,7 +197,8 @@
       "source": "tangerine-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 15826
+      "bytes": 16404,
+      "bridge_outline": false
     },
     {
       "id": "veteran",
@@ -184,7 +206,8 @@
       "source": "veteran-concept.png",
       "width": 256,
       "height": 256,
-      "bytes": 14288
+      "bytes": 12352,
+      "bridge_outline": true
     }
   ]
 }

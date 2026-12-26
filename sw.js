@@ -1,12 +1,13 @@
 'use strict';
 
-var CACHE_NAME = 'street-tea-pwa-v2';
+var CACHE_NAME = 'street-tea-pwa-v3';
 var PRECACHE_URLS = [
   './',
   './index.html',
   './style.css',
   './core.js',
   './sfx.js',
+  './icons-sprite.js',
   './ui.js',
   './manifest.webmanifest',
   './icons/icon.svg',
