@@ -67,9 +67,11 @@
   var seenReceipts = 0;
   var seenEventCount = 0;
   var lastProcAt = {};
+  var procTimers = {};
   var bizMountedDay = 0;
   var bizOrderSig = {};
   var bizTagSig = {};
+  var bizPipSig = {};
 
   function onceTip(key, message) {
     var k = 'tea-pwa-tip-' + key;
@@ -249,8 +251,8 @@
 
   function eventStripHtml() {
     var due = Math.min(16, Math.ceil(state.day / 4) * 4);
-    var rents = (Core.constants && Core.constants.RENTS) || { 4: 115, 8: 380, 12: 1100, 16: 3000 };
-    var dueRent = rents[due] || 115;
+    var rents = (Core.constants && Core.constants.RENTS) || { 4: 120, 8: 420, 12: 1350, 16: 3800 };
+    var dueRent = rents[due] || 120;
     var cashNow = Math.round(Number(state.cash || 0));
     var left = due - state.day;
     var rentPct = Math.max(0, Math.min(100, Math.round((cashNow / dueRent) * 100)));
@@ -546,7 +548,7 @@
               '<div class="lane-name"><b>' + E(c.name) + '</b><span class="lv-pill ' + th.cls + '">Lv.' + lv + '</span></div>' +
               '<div class="lane-tags" data-tags="' + E(id) + '"></div>' +
             '</div>' +
-            '<div class="bar-wrap"><div class="bar-fill" data-bar="' + E(id) + '"></div><div class="bar-pct" data-pct="' + E(id) + '">0%</div></div>' +
+            '<div class="bar-wrap" data-barwrap="' + E(id) + '"><div class="bar-fill" data-bar="' + E(id) + '"></div><div class="bar-pips" data-pips="' + E(id) + '"></div></div>' +
             '<div class="order-row" data-orders="' + E(id) + '"></div>' +
           '</div>' +
         '</article>'
@@ -586,7 +588,10 @@
     seenEventCount = (b.events || []).length;
     bizOrderSig = {};
     bizTagSig = {};
+    bizPipSig = {};
     lastProcAt = {};
+    Object.keys(procTimers).forEach(function (k) { clearTimeout(procTimers[k]); });
+    procTimers = {};
     fxLayer.innerHTML = '';
   }
 
@@ -629,6 +634,9 @@
       void laneEl.offsetWidth;
       laneEl.classList.add('charged');
     }
+    laneEl.querySelectorAll('.zap-pop').forEach(function (oldTag) {
+      if (oldTag.parentNode) oldTag.parentNode.removeChild(oldTag);
+    });
     var tag = document.createElement('span');
     tag.className = 'zap-pop';
     var val = Number(ev.value || 0).toFixed(1).replace(/\.0$/, '');
@@ -639,15 +647,30 @@
     setTimeout(function () { if (tag.parentNode) tag.parentNode.removeChild(tag); }, 920);
   }
 
-  function triggerLinkFx(sourceId, targetId) {
+  function triggerLinkFx(sourceId, targetId, evKind) {
     var srcEl = app.querySelector('[data-support="' + sourceId + '"]');
     var dstEl = app.querySelector('[data-lane="' + targetId + '"]');
     if (srcEl) {
+      if (procTimers[sourceId]) clearTimeout(procTimers[sourceId]);
       srcEl.classList.remove('proc');
       void srcEl.offsetWidth;
       srcEl.classList.add('proc');
+      procTimers[sourceId] = setTimeout(function () {
+        srcEl.classList.remove('proc');
+        delete procTimers[sourceId];
+      }, 560);
+      var oldFloat = srcEl.querySelector('.proc-float');
+      if (oldFloat && oldFloat.parentNode) oldFloat.parentNode.removeChild(oldFloat);
+      var badge = document.createElement('span');
+      badge.className = 'proc-float';
+      badge.innerHTML = evKind === 'charge' ? ico('bolt') + '充能' : (evKind === 'haste' ? '↑加速' : ico('bolt') + '触发');
+      srcEl.appendChild(badge);
+      setTimeout(function () { if (badge.parentNode) badge.parentNode.removeChild(badge); }, 680);
     }
     if (dstEl) {
+      dstEl.querySelectorAll('.spark-bolt-fx').forEach(function (oldSpark) {
+        if (oldSpark.parentNode) oldSpark.parentNode.removeChild(oldSpark);
+      });
       var spark = document.createElement('span');
       spark.className = 'spark-bolt-fx';
       spark.innerHTML = ico('bolt');
@@ -692,7 +715,7 @@
     if (bizNote) {
       bizNote.innerHTML = b.overtime
         ? ico('moon') + ' 加班中 · 仅做已接订单，完成照常结算'
-        : (state.event_info ? eventIco(state.event_info.id) + ' ' + E(state.event_info.name) + ' · 点顾客/备料可看说明' : '全自动制作中…');
+        : (state.event_info ? eventIco(state.event_info.id) + ' ' + E(state.event_info.name) + ' · 点顾客/状态可看说明' : '全自动制作中…');
     }
 
     Object.keys(b.lines || {}).forEach(function (id) {
@@ -705,9 +728,36 @@
       laneEl.classList.toggle('hasted', l.haste > 0 && orders.length > 0);
 
       var barEl = laneEl.querySelector('[data-bar="' + id + '"]');
-      var pctEl = laneEl.querySelector('[data-pct="' + id + '"]');
       if (barEl) barEl.style.width = pct.toFixed(1) + '%';
-      if (pctEl) pctEl.textContent = orders.length ? Math.round(pct) + '%' : (l.ready ? '已备好' : '空闲');
+
+      var barWrapEl = laneEl.querySelector('[data-barwrap="' + id + '"]');
+      if (barWrapEl) {
+        var isColdReady = !orders.length && !!b.hasCooler && (l.ready || 0) > 0;
+        barWrapEl.classList.toggle('pouring', orders.length > 0 && pct > 1);
+        barWrapEl.classList.toggle('cold-ready', isColdReady);
+        barWrapEl.classList.toggle('cold-deep', isColdReady && !!l.deepReady);
+      }
+
+      var pipsEl = laneEl.querySelector('[data-pips="' + id + '"]');
+      if (pipsEl) {
+        var headOrder = orders[0];
+        var totalCups = headOrder ? (headOrder.cups || 1) : 0;
+        var doneCups = headOrder ? (headOrder.done || 0) : 0;
+        var pSig = totalCups > 1 ? (totalCups + ':' + doneCups) : '';
+        if (bizPipSig[id] !== pSig) {
+          bizPipSig[id] = pSig;
+          if (totalCups > 1) {
+            var pHtml = '';
+            for (var ci = 0; ci < totalCups; ci += 1) {
+              var cls = ci < doneCups ? ' done' : (ci === doneCups ? ' now' : '');
+              pHtml += '<span class="cup-pip' + cls + '"></span>';
+            }
+            pipsEl.innerHTML = pHtml;
+          } else {
+            pipsEl.innerHTML = '';
+          }
+        }
+      }
 
       var tagsEl = laneEl.querySelector('[data-tags="' + id + '"]');
       if (tagsEl) {
@@ -719,12 +769,34 @@
         var prepVal = isFruit ? (l.prep || 0) : 0;
         var prepPct = isFruit ? (l.prepReductionPct || 0) : 0;
         var sugarVal = (id === 'brown' && l.sugar > 0) ? l.sugar : 0;
-        var tSig = hasteLabel + '|' + (isFruit ? (prepVal + '/' + capN + '/' + prepPct) : '') + '|' + sugarVal;
+        var coldReady = b.hasCooler ? (l.ready || 0) : 0;
+        var coldCap = b.hasCooler ? (l.readyCap || 1) : 1;
+        var coldPct = (b.hasCooler && !orders.length && coldReady === 0 && (l.coldProgress || 0) > 0.01)
+          ? Math.min(90, Math.max(10, Math.round((l.coldProgress || 0) * 10) * 10))
+          : 0;
+        var coldDeep = !!(b.hasCooler && l.deepReady && coldReady > 0);
+        var coldCharge = l.coldCharge || 1;
+        var tSig = hasteLabel + '|' + (isFruit ? (prepVal + '/' + capN + '/' + prepPct) : '') + '|' + sugarVal + '|' + coldReady + '/' + coldCap + '/' + coldPct + '/' + (coldDeep ? 1 : 0);
         if (bizTagSig[id] !== tSig) {
           bizTagSig[id] = tSig;
           var tags = [];
           if (hasHaste) {
             tags.push('<button type="button" class="mini-tag haste clickable" data-action="kwTip" data-arg="' + E(JSON.stringify({ k: '加速' })) + '">↑' + hasteLabel + 's</button>');
+          }
+          if (coldReady > 0) {
+            tags.push(
+              '<button type="button" class="mini-tag cold ready clickable' + (coldDeep ? ' deep' : '') +
+              '" data-action="kwTip" data-arg="' + E(JSON.stringify({ k: '蓄冷', ready: coldReady, cap: coldCap, charge: coldCharge, deep: coldDeep })) + '">' +
+              '蓄冷×' + coldReady + (coldDeep ? ico('bolt') : '') +
+              '</button>'
+            );
+          } else if (coldPct > 0) {
+            tags.push(
+              '<button type="button" class="mini-tag cold charging clickable" data-action="kwTip" data-arg="' +
+              E(JSON.stringify({ k: '蓄冷', ready: 0, cap: coldCap, pct: coldPct, charge: coldCharge })) + '">' +
+              '蓄冷 ' + coldPct + '%' +
+              '</button>'
+            );
           }
           if (isFruit) {
             var isFull = prepVal >= capN;
@@ -798,7 +870,7 @@
         if (nowMs - (lastProcAt[throttleKey] || 0) < 260) return;
         lastProcAt[throttleKey] = nowMs;
         if (ev.source !== ev.target && ev.kind !== 'crit') {
-          triggerLinkFx(ev.source, ev.target);
+          triggerLinkFx(ev.source, ev.target, ev.kind);
         }
         spawnZapOnLane(ev.target, ev);
         if (Sfx && ev.kind === 'charge') Sfx.playCharge();
@@ -814,7 +886,7 @@
     var cov = state.covered_lines || {};
     var missingNames = ['纯茶', '奶茶', '果茶'].filter(function (k) { return !cov[k]; });
     var carrySub = r.left > 0
-      ? '余' + Number(r.left).toFixed(1).replace(/\.0$/, '') + 's × 50%（上限8s）'
+      ? '余' + Number(r.left).toFixed(1).replace(/\.0$/, '') + 's × 50%（上限10s）'
       : '未清场无继承';
     var failSub = r.failed > 0 && missingNames.length
       ? '缺' + missingNames.join('/')
@@ -824,7 +896,7 @@
     var stampCls = clearedAll ? 'green' : (r.failed > 0 ? '' : 'gold');
 
     if (r.carry > 0) {
-      onceTip('carry', '提前清场！剩余正常时间的 50%（上限 8 秒）已继承至明日');
+      onceTip('carry', '提前清场！剩余正常时间的 50%（上限 10 秒）已继承至明日');
     }
 
     app.innerHTML =
@@ -845,7 +917,7 @@
               '<p class="sub">' + (r.failed + r.unprocessed + r.timed_out > 0
                 ? (r.failed > 0 ? '有顾客想喝的品类未上阵（缺' + missingNames.join('、') + '）；' : '') +
                   (r.unprocessed + r.timed_out > 0 ? '节奏略慢，可升级/加设备提速。' : '')
-                : '今日全员提前清场，剩余时间已按 50%（上限 8 秒）继承！') + '</p>' +
+                : '今日全员提前清场，剩余时间已按 50%（上限 10 秒）继承！') + '</p>' +
               '<div class="metrics-grid">' +
                 '<div class="metric-box"><small>完成订单</small><b>' + r.orders + '单</b><small class="metric-sub">已结账</small></div>' +
                 '<div class="metric-box"><small>出杯数</small><b>' + r.cups + '杯</b><small class="metric-sub">总销量</small></div>' +
@@ -1088,8 +1160,9 @@
     { k: '加速', cls: 'blue', desc: '接下来指定秒数内制作速度提高 +50%，重复触发只延长时长。' },
     { k: '备料', cls: 'purple', desc: '果茶每出 1 杯获得 1 份（最多 3 份，有「鲜果冷库」为 5 份）。每份减少 10% 基础制作时间，下杯生效，默认每日清空。' },
     { k: '糖浆', cls: 'coral', desc: '「三熬黑糖」专属：每做 3 杯攒 1 份糖浆，让后续饮品开做时额外卖 +¥3。' },
+    { k: '蓄冷', cls: 'blue', desc: '「蓄冷待机柜」专属：开张各蓄冷 1 层，空闲满 1.5 秒再蓄冷 1 层；下次从空闲开做时消耗 1 层立刻充能。' },
     { k: '加班', cls: 'blue', desc: '正常打烊时间到后，已进店顾客继续做完直到加班上限；新顾客不再进店。' },
-    { k: '继承', cls: 'green', desc: '当天提前服务完所有顾客清场时，剩余正常时间的 50%（四舍五入，单日上限 +8 秒）加到明天。' }
+    { k: '继承', cls: 'green', desc: '当天提前服务完所有顾客清场时，剩余正常时间的 50%（四舍五入，单日上限 +10 秒）加到明天。' }
   ];
 
   function kwGlossaryHtml() {
@@ -1103,7 +1176,7 @@
   var GUIDE_TOTAL = 3;
 
   function renderGuidePage1() {
-    var rents = (Core.constants && Core.constants.RENTS) || { 4: 115, 8: 380, 12: 1100, 16: 3000 };
+    var rents = (Core.constants && Core.constants.RENTS) || { 4: 120, 8: 420, 12: 1350, 16: 3800 };
     var steps = [
       { n: '1', cls: 'tea', icon: ico('cup'), title: '备店买卡', desc: '买饮品、员工、设备' },
       { n: '2', cls: 'sky', icon: ico('play'), title: '自动营业', desc: '无需操作，看客出杯' },
@@ -1214,7 +1287,7 @@
             '<span><small>越满越快</small></span>' +
           '</div>' +
         '</div>' +
-        '<div class="guide-takeaway">营业全自动；<b>顾客、备料、奇遇、镇店之宝</b>都能点看详情。</div>'
+        '<div class="guide-takeaway">营业全自动；<b>顾客、状态标签、奇遇、镇店之宝</b>都能点看详情。</div>'
     };
   }
 
@@ -1253,7 +1326,7 @@
     function addKey(k) {
       if (k && keys.indexOf(k) < 0) keys.push(k);
     }
-    var matches = text.match(/(开张|出杯|交单|空闲|充能|加速|备料|糖浆|加班|继承)/g) || [];
+    var matches = text.match(/(开张|出杯|交单|空闲|充能|加速|备料|糖浆|蓄冷|加班|继承)/g) || [];
     matches.forEach(addKey);
     if (c.id === 'veteran') addKey('加班');
     if (c.id === 'brown') addKey('糖浆');
@@ -1346,7 +1419,7 @@
   }
 
   function linkKeywords(escapedText) {
-    return String(escapedText || '').replace(/(开张|出杯|交单|空闲|充能|加速|备料|糖浆|加班|继承)/g, function (k) {
+    return String(escapedText || '').replace(/(开张|出杯|交单|空闲|充能|加速|备料|糖浆|蓄冷|加班|继承)/g, function (k) {
       return '<span class="kw-inline" data-action="chooseKw" data-arg="' + E(JSON.stringify({ k: k })) + '">' + k + '</span>';
     });
   }
@@ -1372,7 +1445,7 @@
     var rawIdx = (frame && typeof frame.selectedHistIdx === 'number') ? frame.selectedHistIdx : -1;
     var idx = Math.max(0, Math.min(list.length - 1, rawIdx < 0 ? list.length - 1 : rawIdx));
     if (frame) frame.selectedHistIdx = idx;
-    var rents = (Core.constants && Core.constants.RENTS) || { 4: 115, 8: 380, 12: 1100, 16: 3000 };
+    var rents = (Core.constants && Core.constants.RENTS) || { 4: 120, 8: 420, 12: 1350, 16: 3800 };
     var W = 320, H = 154, PL = 34, PR = 14, PT = 16, PB = 26;
     var cw = W - PL - PR, ch = H - PT - PB;
     var minDay = 1;
@@ -1612,6 +1685,13 @@
         var prepVal = Number(arg.prep || 0), capVal = Number(arg.cap || 3), pctVal = Number(arg.pct || 0);
         liveNote = '<div class="note-box" style="background:#dff7e7;font-size:12.5px">当前备料 <b>' + prepVal + '/' + capVal + '</b>' +
           (pctVal > 0 ? '，下杯制作加快 <b>' + pctVal + '%</b>。' : '，果茶每出 1 杯充 1 格。') + '</div>';
+      } else if (arg.k === '蓄冷') {
+        if (Number(arg.ready || 0) > 0) {
+          liveNote = '<div class="note-box" style="background:#dff3ff;font-size:12.5px">当前已蓄冷 <b>' + Number(arg.ready) + '/' + Number(arg.cap || 1) + '</b> 层' +
+            (arg.deep ? '（深冷加强）' : '') + '，下次从空闲开做立刻充能 <b>+' + Number(arg.charge || 1) + '秒</b>。</div>';
+        } else if (Number(arg.pct || 0) > 0) {
+          liveNote = '<div class="note-box" style="background:#eef8ff;font-size:12.5px">待机蓄冷中（<b>' + Number(arg.pct) + '%</b>），空闲满 1.5 秒即可蓄冷就绪。</div>';
+        }
       }
       tone = 'tone-gold';
       title = found.k + ' · 机制说明';
