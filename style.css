@@ -588,23 +588,32 @@ body {
 
 .support-row {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 5px;
   min-height: 40px;
 }
 
 .support-label {
   width: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
   text-align: center;
   font-size: 11px;
   font-weight: 900;
-  writing-mode: vertical-rl;
-  letter-spacing: 0.08em;
+  line-height: 1.05;
   background: var(--cream-2);
   border: 2px solid var(--ink);
   border-radius: 6px;
-  padding: 3px 1px;
+  padding: 2px 0;
   flex-shrink: 0;
+}
+
+.support-label span {
+  display: block;
+  line-height: 1;
 }
 
 .support-list {
@@ -2297,8 +2306,13 @@ body {
 }
 
 .guide-cov-dots .line-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 30px;
   height: 30px;
+  padding: 0;
+  line-height: 1;
   font-size: 13.5px;
   border-width: 2.2px;
   box-shadow: 0 2px 0 var(--ink);
@@ -3262,19 +3276,6 @@ button.support-slot.empty:active {
   opacity: 0.45;
 }
 
-/* Symmetric 3+2 layout for 5 active drinks */
-.prep-drinks.count-5 {
-  grid-template-columns: repeat(6, 1fr);
-}
-
-.prep-drinks.count-5 .prep-drink-card:nth-child(-n+3) {
-  grid-column: span 2;
-}
-
-.prep-drinks.count-5 .prep-drink-card:nth-child(n+4) {
-  grid-column: span 3;
-}
-
 /* Compact visual 备料 charge pips (replaces wordy -30% badge) */
 .mini-tag.prep {
   display: inline-flex;
@@ -3413,35 +3414,11 @@ button.support-slot.empty:active {
   cursor: pointer;
 }
 
-.hist-detail-strip {
-  background: #FFF6CC;
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-  padding: 7px 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  box-shadow: var(--shadow-sm);
-}
-
-.hist-detail-strip b {
-  font-size: 15px;
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-}
-
-.hist-detail-strip small {
-  font-size: 11px;
-  font-weight: 800;
-  color: rgba(31, 27, 22, 0.78);
-}
-
 .hist-scroll-list {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  max-height: 170px;
+  max-height: 235px;
   overflow-y: auto;
   padding-right: 2px;
 }
@@ -3469,6 +3446,13 @@ button.support-slot.empty:active {
   font-size: 11px;
   font-weight: 700;
   color: rgba(31, 27, 22, 0.72);
+}
+
+.hist-row-extra {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--forest-dark);
+  margin-top: 2px;
 }
 
 .hist-row-btn b {
@@ -4232,6 +4216,251 @@ body {
 .prep-scroll .lock-btn {
   width: 28px;
   height: 28px;
+}
+
+/* Single-line prep header (prevents 纯/奶/果 or 扩店 button wrapping) */
+.prep .mat-head {
+  flex-wrap: nowrap;
+  height: 26px;
+  min-height: 26px;
+  max-height: 26px;
+  gap: 5px;
+}
+
+.prep .mat-head-left {
+  flex-wrap: nowrap;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.prep .mat-title {
+  padding: 1px 6px;
+  font-size: 12px;
+  gap: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.prep .cap-pill {
+  padding: 0 5px;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.prep .line-dots {
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.prep .line-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  line-height: 1;
+  font-size: 11px;
+}
+
+.prep .mat-actions {
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.prep .mat-actions .btn {
+  padding: 3px 7px;
+  font-size: 11px;
+  min-height: 24px;
+  white-space: nowrap;
+}
+
+/* Fixed-height compact relic strip */
+.prep-scroll .relic-strip {
+  height: 24px;
+  min-height: 24px;
+  max-height: 24px;
+  padding-bottom: 0;
+  align-items: center;
+}
+
+.prep-scroll .relic-chip {
+  padding: 1px 7px;
+  font-size: 11px;
+  height: 22px;
+  line-height: 1;
+}
+
+/* Uniform 2x2 fixed-height horizontal cards for 2-4 drink slots (zero jump, shelf always visible) */
+.prep-drinks.count-2,
+.prep-drinks.count-3,
+.prep-drinks.count-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.prep-drink-card.multi-horiz,
+.prep-drink-slot.empty {
+  height: 54px;
+  min-height: 54px;
+  max-height: 54px;
+  box-sizing: border-box;
+}
+
+.prep-drink-card.multi-horiz {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  text-align: left;
+}
+
+.prep-drink-card.multi-horiz .prep-art-box {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  padding: 2px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+}
+
+.prep-multi-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.prep-multi-info b {
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.15;
+}
+
+.prep-multi-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.prep-drink-slot.empty {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 6px;
+}
+
+.prep-drink-slot.empty span {
+  font-size: 11.5px;
+}
+
+.prep-drink-slot.empty small {
+  font-size: 11px;
+}
+
+/* Slightly tighter shelf row height so Lv.6 full build (4/3/3 + 3 relics) fits with 0px scroll on 390x718 */
+.prep-scroll .shop-card,
+.prep-scroll .shop-card.sold {
+  min-height: 84px;
+}
+
+.prep-scroll .shop-art {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+}
+
+/* Business stage: fixed lane heights & single-row 3-customer queues (zero runtime bounce) */
+.lane-card,
+.biz-drinks.count-1 .lane-card {
+  flex: 0 0 auto;
+  height: 92px;
+  min-height: 92px;
+  max-height: 92px;
+  box-sizing: border-box;
+  padding: 6px 7px;
+  gap: 7px;
+}
+
+.lane-art-col,
+.biz-drinks.count-1 .lane-art-col,
+.biz-drinks.count-2 .lane-art-col,
+.biz-drinks.count-4 .lane-art-col,
+.biz-drinks.count-5 .lane-art-col {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  min-height: 56px;
+  max-height: 56px;
+  align-self: center;
+}
+
+.lane-body,
+.biz-drinks.count-4 .lane-body,
+.biz-drinks.count-5 .lane-body {
+  gap: 4px;
+  justify-content: center;
+}
+
+.lane-head {
+  height: 22px;
+  min-height: 22px;
+  max-height: 22px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.order-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: nowrap;
+  height: 24px;
+  min-height: 24px;
+  max-height: 24px;
+  overflow: hidden;
+}
+
+.order-token {
+  flex-shrink: 0;
+  white-space: nowrap;
+  gap: 2px;
+  padding: 1px 4px 1px 1.5px;
+  border-width: 1.5px;
+  box-shadow: 0 1.5px 0 var(--ink);
+  font-size: 11px;
+  height: 22px;
+  letter-spacing: -0.02em;
+}
+
+.order-avatar {
+  width: 16px;
+  height: 16px;
+  font-size: 11px;
+  line-height: 1;
+  border-width: 1.2px;
+}
+
+.order-flavor {
+  padding: 0 2px;
+  font-size: 11px;
+  line-height: 1.1;
+}
+
+.order-lv {
+  font-size: 11px;
+  letter-spacing: -0.03em;
 }
 
 /* Extra compact prep layout for short phone viewports (e.g. 375x667) */
