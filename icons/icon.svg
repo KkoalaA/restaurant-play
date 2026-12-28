@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="108" fill="#2a8a68"/>
+  <rect x="18" y="18" width="476" height="476" rx="94" fill="#2a8a68" stroke="#1f1b16" stroke-width="20"/>
+  <!-- Cream starburst -->
+  <polygon points="256,52 292,152 398,118 346,210 448,256 346,302 398,394 292,360 256,460 220,360 114,394 166,302 64,256 166,210 114,118 220,152" fill="#fbf2de" stroke="#1f1b16" stroke-width="14" stroke-linejoin="round"/>
+  <!-- Straw -->
+  <path d="M276 112 L310 100 L282 224 L250 220 Z" fill="#f26b4e" stroke="#1f1b16" stroke-width="14" stroke-linejoin="round"/>
+  <!-- Cup body -->
+  <path d="M166 206 L346 206 L320 402 C317 416 306 424 292 424 L220 424 C206 424 195 416 192 402 Z" fill="#ffd452" stroke="#1f1b16" stroke-width="16" stroke-linejoin="round"/>
+  <!-- Tea wave fill -->
+  <path d="M178 278 Q218 258 256 278 T334 278 L320 398 C318 408 310 414 298 414 L214 414 C202 414 194 408 192 398 Z" fill="#a8d85d" stroke="#1f1b16" stroke-width="12" stroke-linejoin="round"/>
+  <!-- Lid -->
+  <rect x="148" y="182" width="216" height="36" rx="18" fill="#fbf2de" stroke="#1f1b16" stroke-width="16"/>
+  <!-- Pearls -->
+  <circle cx="218" cy="382" r="15" fill="#3a2818" stroke="#1f1b16" stroke-width="6"/>
+  <circle cx="256" cy="390" r="15" fill="#3a2818" stroke="#1f1b16" stroke-width="6"/>
+  <circle cx="294" cy="382" r="15" fill="#3a2818" stroke="#1f1b16" stroke-width="6"/>
+  <circle cx="236" cy="354" r="13" fill="#3a2818" stroke="#1f1b16" stroke-width="5"/>
+  <circle cx="278" cy="354" r="13" fill="#3a2818" stroke="#1f1b16" stroke-width="5"/>
+  <!-- Sparkles -->
+  <circle cx="384" cy="148" r="14" fill="#ffd452" stroke="#1f1b16" stroke-width="8"/>
+  <circle cx="128" cy="340" r="12" fill="#f26b4e" stroke="#1f1b16" stroke-width="7"/>
+</svg>
