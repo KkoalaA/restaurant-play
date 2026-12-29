@@ -66,7 +66,6 @@
 
   var seenReceipts = 0;
   var seenEventCount = 0;
-  var seenLostCount = 0;
   var seenOrderIds = {};
   var lastProcAt = {};
   var procTimers = {};
@@ -193,6 +192,15 @@
     );
   }
 
+  var GEAR_TAG = {
+    starter: '人海流',
+    batch: '核弹大单',
+    cooler: '精品冷萃',
+    linkage: '连锁弹珠',
+    shaker: '极速连摇',
+    pulse: '果料爆浆'
+  };
+
   function shopStatLabel(c, nextLv) {
     var idx = Math.max(0, Math.min(8, nextLv - 1));
     var val = c.ordinary_growth[idx];
@@ -208,7 +216,7 @@
       { key: '奶茶', cls: 'milk' },
       { key: '果茶', cls: 'fruit' }
     ];
-    return '<span class="line-dots" title="已上阵饮品覆盖品类">' +
+    return '<span class="line-dots" title="当前菜单品类">' +
       meta.map(function (m) {
         return '<span class="line-dot ' + m.cls + (cov[m.key] ? ' on' : '') + '">' + m.key[0] + '</span>';
       }).join('') +
@@ -226,7 +234,9 @@
         (isBiz && showSpeed
           ? '<button type="button" id="pause-btn" data-paused="' + (userPaused ? '1' : '0') + '" class="btn icon-btn ' + (userPaused ? 'amber' : 'quiet') + '" data-action="togglePause" aria-label="' + (userPaused ? '继续营业' : '暂停营业') + '">' + ico(userPaused ? 'play' : 'pause') + '</button>' +
             '<button type="button" class="speed-btn ' + (speedMult === 2 ? 'fast' : '') + '" data-action="toggleSpeed" aria-label="切换营业倍速">' + speedMult + '×</button>'
-          : '<div class="coin-badge"><span class="coin-dot">¥</span>' + Math.round(Number(state.cash || 0)).toLocaleString('zh-CN') + '</div>') +
+          : '<button type="button" class="coin-badge" data-action="kwTip" data-arg="' + E(JSON.stringify({ k: '利息' })) + '" aria-label="现金与存款利息">' +
+              '<span class="coin-dot">¥</span>' + Math.round(Number(state.cash || 0)).toLocaleString('zh-CN') +
+            '</button>') +
         (!isBiz ? btn(ico('help'), 'help', {}, 'icon-btn quiet', false, '玩法教程') : '') +
         sfxBtn() +
         btn(ico('menu'), 'menu', {}, 'icon-btn quiet', false, '打开菜单') +
@@ -254,7 +264,7 @@
 
   function eventStripHtml() {
     var due = Math.min(16, Math.ceil(state.day / 4) * 4);
-    var rents = (Core.constants && Core.constants.RENTS) || { 4: 120, 8: 420, 12: 1350, 16: 3800 };
+    var rents = (Core.constants && Core.constants.RENTS) || { 4: 240, 8: 980, 12: 3300, 16: 8800 };
     var dueRent = rents[due] || 120;
     var cashNow = Math.round(Number(state.cash || 0));
     var left = due - state.day;
@@ -272,6 +282,7 @@
           '<div class="news-bar-top">' +
             '<span>' + (bossToday ? ico('fire') + ' 今日交租 ' + money(dueRent) : ico('calendar') + ' ' + left + '天后交租 ' + money(dueRent)) +
               (state.carry > 0 ? ' <span class="carry-pill">含继承+' + state.carry + 's</span>' : '') +
+              (state.interest_preview > 0 ? ' <button type="button" class="int-tag" data-action="kwTip" data-arg="' + E(JSON.stringify({ k: '利息' })) + '">息+¥' + state.interest_preview + '</button>' : '') +
             '</span>' +
             '<button type="button" class="news-pill" data-action="focusDetail">' + E(focusName) + '热卖</button>' +
           '</div>' +
@@ -378,7 +389,7 @@
           '<div class="prep-art-box ' + sth.burst + '">' + artImg(sid) + '</div>' +
           '<div class="prep-single-info">' +
             '<div class="prep-single-head"><b>' + E(sc.name) + '</b><span class="lv-pill ' + sth.cls + '">Lv.' + slv + '</span></div>' +
-            '<div class="prep-single-meta">' + E(sc.line) + ' · ' + (sc.line === '奶茶' ? '奶香' : '清爽') + '</div>' +
+            '<div class="prep-single-meta">' + E(sc.line) + '</div>' +
             '<div class="prep-single-stat">售价 ' + money(scur ? scur.sale : sc.ordinary_growth[slv - 1]) + ' · ' + Number((scur ? scur.seconds : sc.seconds).toFixed(2)) + 's/杯</div>' +
             '<small class="prep-single-sub">' + (sResCnt > 0 ? '已选 ' + sResCnt + ' 项研发' : '点看详情与成长') + '</small>' +
           '</div>' +
@@ -422,7 +433,6 @@
       var th = themeFor(c);
       var own = state.owned[id] || 0;
       var price = (state.shop_prices && state.shop_prices[i]) || c.purchase_price;
-      var discounted = price < c.purchase_price;
       var nextLv = own + 1;
       var isEvo = own > 0 && [3, 6, 9].indexOf(nextLv) >= 0;
       var isOwnedUpg = own > 0 && own < 9 && !isEvo;
@@ -434,12 +444,12 @@
       else if (state.cash < price) buyLabel = '差 ' + money(price - state.cash);
       else if (isEvo) {
         buyCls += ' is-evo';
-        buyLabel = (discounted ? '<span class="strike">' + c.purchase_price + '</span>' : '') + ico('star') + ' 研发 ' + money(price);
+        buyLabel = ico('star') + ' 研发 ' + money(price);
       } else if (isOwnedUpg) {
         buyCls += ' is-upg';
-        buyLabel = (discounted ? '<span class="strike">' + c.purchase_price + '</span>' : '') + '↑ 升级 ' + money(price);
+        buyLabel = '↑ 升级 ' + money(price);
       } else {
-        buyLabel = (discounted ? '<span class="strike">' + c.purchase_price + '</span>' : '') + '购买 ' + money(price);
+        buyLabel = '购买 ' + money(price);
       }
 
       return (
@@ -449,7 +459,7 @@
             '<div class="shop-art ' + th.burst + '">' + artImg(id) + '</div>' +
             '<div class="shop-meta">' +
               '<b>' + E(c.name) + '</b>' +
-              '<small class="' + (own ? 'upg' : '') + '">' + (own ? 'Lv.' + own + '→' + Math.min(9, nextLv) : E(c.line || c.kind)) + '</small>' +
+              '<small class="' + (own ? 'upg' : '') + '">' + (own ? 'Lv.' + own + '→' + Math.min(9, nextLv) : E(c.line || (c.kind === '设备' && GEAR_TAG[id] ? GEAR_TAG[id] : c.kind))) + '</small>' +
               '<span class="shop-stat-tag">' + E(shopStatLabel(c, Math.min(9, nextLv))) + '</span>' +
             '</div>' +
           '</button>' +
@@ -513,25 +523,28 @@
   function orderTokenHtml(o, isHead, isNew) {
     var left = Math.max(0, o.cups - (o.done || 0));
     var q = o.estQuality || 'normal';
+    var lineCls = o.reqLine === '纯茶' ? 'tea' : (o.reqLine === '奶茶' ? 'milk' : 'fruit');
+    var lineShort = o.reqLine ? o.reqLine[0] : '茶';
     var arg = {
       id: o.id,
       drink: o.drink,
       cups: o.cups,
       done: o.done || 0,
       student: o.student,
-      milk: o.milk,
+      reqLine: o.reqLine,
       grade: o.grade,
       lineLevel: o.lineLevel,
       effGrade: o.effGrade,
       gradeOk: o.gradeOk,
-      flavorOk: o.flavorOk,
+      lineOk: o.lineOk,
+      redirected: !!o.redirected,
       estQuality: q
     };
     return (
       '<button type="button" class="order-token q-' + E(q) + (isHead ? ' head' : '') + (isNew ? ' entering' : '') + '" data-action="order" data-arg="' + E(JSON.stringify(arg)) + '">' +
         '<span class="order-avatar ' + (o.student ? 'student' : '') + '">' + (o.student ? '学' : '客') + '</span>' +
         '<b>' + left + '杯</b>' +
-        '<span class="order-flavor ' + (o.milk ? 'milk' : 'fresh') + '">' + (o.milk ? '奶' : '清') + '</span>' +
+        '<span class="order-line ' + lineCls + '">' + lineShort + '</span>' +
         '<span class="order-lv">L' + o.grade + '</span>' +
       '</button>'
     );
@@ -594,7 +607,6 @@
     bizMountedDay = state.day;
     seenReceipts = (b.receipts || []).length;
     seenEventCount = (b.events || []).length;
-    seenLostCount = (b.lostEvents || []).length;
     seenOrderIds = {};
     bizOrderSig = {};
     bizTagSig = {};
@@ -605,36 +617,6 @@
     Object.keys(chargeTimers).forEach(function (k) { clearTimeout(chargeTimers[k]); });
     chargeTimers = {};
     fxLayer.innerHTML = '';
-  }
-
-  function spawnLossPop(lineName) {
-    var remainEl = app.querySelector('#val-remain');
-    var chipEl = remainEl ? remainEl.parentNode : null;
-    if (chipEl) {
-      chipEl.classList.remove('chip-shake');
-      void chipEl.offsetWidth;
-      chipEl.classList.add('chip-shake');
-      setTimeout(function () { chipEl.classList.remove('chip-shake'); }, 320);
-    }
-    var vpRect = viewport.getBoundingClientRect();
-    var x = vpRect.width - 56;
-    var y = 108;
-    if (chipEl) {
-      var cr = chipEl.getBoundingClientRect();
-      x = cr.left - vpRect.left + cr.width / 2;
-      y = cr.bottom - vpRect.top + 4;
-    }
-    fxLayer.querySelectorAll('.loss-pop').forEach(function (el) {
-      if (el.parentNode) el.parentNode.removeChild(el);
-    });
-    var shortLine = { '纯茶': '纯茶', '奶茶': '奶茶', '果茶': '果茶' }[lineName] || String(lineName || '');
-    var node = document.createElement('div');
-    node.className = 'loss-pop';
-    node.style.left = x + 'px';
-    node.style.top = y + 'px';
-    node.textContent = '缺' + shortLine + ' -1';
-    fxLayer.appendChild(node);
-    setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 980);
   }
 
   function spawnPayoutPop(drinkId, receipt) {
@@ -704,18 +686,40 @@
       if (oldTag.parentNode) oldTag.parentNode.removeChild(oldTag);
     });
     var tag = document.createElement('span');
-    tag.className = 'zap-pop';
+    var tagCls = 'zap-pop';
     var val = Number(ev.value || 0).toFixed(1).replace(/\.0$/, '');
-    tag.innerHTML = ev.kind === 'crit'
-      ? ico('crit') + '暴击!'
-      : (ev.kind === 'charge'
-        ? (ev.prepSpent > 0 ? ico('bolt') + '榨料-' + ev.prepSpent + ' +' + val + 's' : ico('bolt') + '充能 +' + val + 's')
-        : '↑ 加速 +' + val + 's');
+    if (ev.kind === 'crit') {
+      tag.innerHTML = ico('crit') + '暴击!';
+    } else if (ev.kind === 'summon') {
+      tagCls += ' summon';
+      tag.textContent = '+1新客!';
+    } else if (ev.kind === 'combo') {
+      tagCls += ' combo';
+      tag.innerHTML = ico('bolt') + '连击 +¥' + Math.round(ev.value || 6);
+    } else if (ev.kind === 'pulse_prep') {
+      tagCls += ' prep-up';
+      tag.textContent = '+1 备料';
+    } else if (ev.kind === 'pulse_cash') {
+      tagCls += ' combo';
+      tag.textContent = '增压 +¥' + Math.round(ev.value || 4);
+    } else if (ev.kind === 'charge') {
+      if (ev.coldBrew) {
+        tagCls += ' cold-brew';
+        tag.innerHTML = ico('bolt') + '冷萃 +' + val + 's · +35%';
+      } else if (ev.prepSpent > 0) {
+        tag.innerHTML = ico('bolt') + '榨料-' + ev.prepSpent + ' +' + val + 's';
+      } else {
+        tag.innerHTML = ico('bolt') + '充能 +' + val + 's';
+      }
+    } else {
+      tag.innerHTML = '↑ 加速 +' + val + 's';
+    }
+    tag.className = tagCls;
     laneEl.appendChild(tag);
-    setTimeout(function () { if (tag.parentNode) tag.parentNode.removeChild(tag); }, 920);
+    setTimeout(function () { if (tag.parentNode) tag.parentNode.removeChild(tag); }, 980);
   }
 
-  function triggerLinkFx(sourceId, targetId, evKind) {
+  function triggerLinkFx(sourceId, targetId, evKind, evVal) {
     var srcEl = app.querySelector('[data-support="' + sourceId + '"]');
     var dstEl = app.querySelector('[data-lane="' + targetId + '"]');
     if (srcEl) {
@@ -731,7 +735,13 @@
       if (oldFloat && oldFloat.parentNode) oldFloat.parentNode.removeChild(oldFloat);
       var badge = document.createElement('span');
       badge.className = 'proc-float';
-      badge.innerHTML = evKind === 'charge' ? ico('bolt') + '充能' : (evKind === 'haste' ? '↑加速' : ico('bolt') + '触发');
+      if (evKind === 'summon') badge.textContent = '+1客';
+      else if (evKind === 'combo') badge.textContent = '连击+¥' + Math.round(evVal || 6);
+      else if (evKind === 'pulse_prep') badge.textContent = '+1备料';
+      else if (evKind === 'pulse_cash') badge.textContent = '增压+¥' + Math.round(evVal || 4);
+      else if (evKind === 'charge') badge.innerHTML = ico('bolt') + '充能';
+      else if (evKind === 'haste') badge.textContent = '↑加速';
+      else badge.innerHTML = ico('bolt') + '触发';
       srcEl.appendChild(badge);
       setTimeout(function () { if (badge.parentNode) badge.parentNode.removeChild(badge); }, 680);
     }
@@ -849,12 +859,16 @@
           : 0;
         var coldDeep = !!(b.hasCooler && l.deepReady && coldReady > 0);
         var coldCharge = l.coldCharge || 1;
-        var tSig = hasteLabel + '|' + (isFruit ? (prepVal + '/' + capN + '/' + prepPct) : '') + '|' + sugarVal + '|' + coldReady + '/' + coldCap + '/' + coldStepPct + '/' + (coldDeep ? 1 : 0);
+        var shakerStreak = b.hasShaker ? (l.shakerStreak || 0) : 0;
+        var tSig = hasteLabel + '|' + (isFruit ? (prepVal + '/' + capN + '/' + prepPct) : '') + '|' + sugarVal + '|' + coldReady + '/' + coldCap + '/' + coldStepPct + '/' + (coldDeep ? 1 : 0) + '|' + shakerStreak;
         if (bizTagSig[id] !== tSig) {
           bizTagSig[id] = tSig;
           var tags = [];
           if (hasHaste) {
             tags.push('<button type="button" class="mini-tag haste clickable" data-action="kwTip" data-arg="' + E(JSON.stringify({ k: '加速' })) + '">↑' + hasteLabel + 's</button>');
+          }
+          if (shakerStreak > 0) {
+            tags.push('<button type="button" class="mini-tag heat clickable" data-action="kwTip" data-arg="' + E(JSON.stringify({ k: '热机', streak: shakerStreak })) + '">热机+¥' + shakerStreak + '</button>');
           }
           if (coldReady > 0) {
             tags.push(
@@ -908,15 +922,6 @@
       }
     });
 
-    var lost = b.lostEvents || [];
-    if (lost.length > seenLostCount) {
-      var freshLost = lost.slice(seenLostCount);
-      seenLostCount = lost.length;
-      spawnLossPop(freshLost[freshLost.length - 1].line);
-    } else if (lost.length < seenLostCount) {
-      seenLostCount = lost.length;
-    }
-
     var receipts = b.receipts || [];
     if (receipts.length > seenReceipts) {
       var freshR = receipts.slice(seenReceipts);
@@ -952,11 +957,12 @@
       var freshE = evs.slice(seenEventCount);
       seenEventCount = evs.length;
       freshE.slice(-3).forEach(function (ev) {
-        var throttleKey = ev.source + '->' + ev.target;
-        if (nowMs - (lastProcAt[throttleKey] || 0) < 260) return;
+        var bypassThrottle = ev.kind === 'summon' || ev.kind === 'combo' || ev.kind === 'pulse_prep' || ev.kind === 'pulse_cash';
+        var throttleKey = ev.source + ':' + ev.kind + '->' + ev.target;
+        if (!bypassThrottle && nowMs - (lastProcAt[throttleKey] || 0) < 260) return;
         lastProcAt[throttleKey] = nowMs;
         if (ev.source !== ev.target && ev.kind !== 'crit') {
-          triggerLinkFx(ev.source, ev.target, ev.kind);
+          triggerLinkFx(ev.source, ev.target, ev.kind, ev.value);
         }
         spawnZapOnLane(ev.target, ev);
         if (Sfx && ev.kind === 'charge') Sfx.playCharge();
@@ -969,17 +975,14 @@
   function renderSettlement() {
     var r = state.history[state.history.length - 1];
     var isRentDay = state.day % 4 === 0;
-    var cov = state.covered_lines || {};
-    var missingNames = ['纯茶', '奶茶', '果茶'].filter(function (k) { return !cov[k]; });
     var carrySub = r.left > 0
       ? '余' + Number(r.left).toFixed(1).replace(/\.0$/, '') + 's × 50%（上限10s）'
       : '未清场无继承';
-    var failSub = r.failed > 0 && missingNames.length
-      ? '缺' + missingNames.join('/')
-      : '无缺品';
-    var clearedAll = r.failed + r.unprocessed + r.timed_out === 0;
-    var stampText = clearedAll ? '满单清场' : (r.failed > 0 ? '缺品流失' : '勉强过关');
-    var stampCls = clearedAll ? 'green' : (r.failed > 0 ? '' : 'gold');
+    var clearedAll = (r.unprocessed || 0) + (r.timed_out || 0) === 0;
+    var stampText = clearedAll ? '满单清场' : '超时打烊';
+    var stampCls = clearedAll ? 'green' : 'gold';
+    var perfN = r.perfect || 0;
+    var perfPct = r.orders > 0 ? Math.round((perfN * 100) / r.orders) : 0;
 
     if (r.carry > 0) {
       onceTip('carry', '提前清场！剩余正常时间的 50%（上限 10 秒）已继承至明日');
@@ -999,18 +1002,18 @@
               '<div class="receipt-total-label">今日营业收入</div>' +
               '<h2 class="receipt-total-num">' + money(r.income) + '</h2>' +
               (r.boss_bonus > 0 ? '<span class="bonus-pill">' + ico('fire') + ' 大考达标奖金 +' + money(r.boss_bonus) + '</span>' : '') +
+              (r.interest > 0 ? '<span class="bonus-pill interest">' + ico('coin') + ' 备店存款利息 +' + money(r.interest) + '</span>' : '') +
               '<div class="receipt-dash"></div>' +
-              '<p class="sub">' + (r.failed + r.unprocessed + r.timed_out > 0
-                ? (r.failed > 0 ? '有顾客想喝的品类未上阵（缺' + missingNames.join('、') + '）；' : '') +
-                  (r.unprocessed + r.timed_out > 0 ? '节奏略慢，可升级/加设备提速。' : '')
-                : '今日全员提前清场，剩余时间已按 50%（上限 10 秒）继承！') + '</p>' +
+              '<p class="sub">' + (clearedAll
+                ? '今日全员提前清场，剩余时间已按 50%（上限 10 秒）继承！'
+                : '部分顾客未能及时出杯，可升级或加设备提速。') + '</p>' +
               '<div class="metrics-grid">' +
                 '<div class="metric-box"><small>完成订单</small><b>' + r.orders + '单</b><small class="metric-sub">已结账</small></div>' +
                 '<div class="metric-box"><small>出杯数</small><b>' + r.cups + '杯</b><small class="metric-sub">总销量</small></div>' +
                 '<div class="metric-box"><small>明日继承</small><b>+' + Math.round(r.carry || 0) + '秒</b><small class="metric-sub">' + carrySub + '</small></div>' +
                 '<div class="metric-box"><small>未完成</small><b>' + (r.timed_out || 0) + '单</b><small class="metric-sub">超时未交</small></div>' +
                 '<div class="metric-box"><small>未接顾客</small><b>' + (r.unprocessed || 0) + '人</b><small class="metric-sub">未进店</small></div>' +
-                '<div class="metric-box ' + (r.failed > 0 ? 'warn-box' : '') + '"><small>缺品流失</small><b>' + (r.failed || 0) + '人</b><small class="metric-sub">' + E(failSub) + '</small></div>' +
+                '<div class="metric-box"><small>完美好评</small><b>' + perfN + '单</b><small class="metric-sub">' + (r.orders > 0 ? ('占比 ' + perfPct + '%') : '暂无') + '</small></div>' +
               '</div>' +
               '<div class="receipt-dash"></div>' +
               '<div class="tabs" style="width:100%">' +
@@ -1245,8 +1248,11 @@
     { k: '充能', cls: 'y', desc: '让进度条立刻往前推进对应秒数的正常制作进度（不是延长营业时间）。' },
     { k: '加速', cls: 'blue', desc: '接下来指定秒数内制作速度提高 +50%，重复触发只延长时长。' },
     { k: '备料', cls: 'purple', desc: '果茶每出 1 杯获得 1 份（最多 3 份，有「鲜果冷库」为 5 份）。每份减少 10% 基础制作时间，下杯生效，默认每日清空。' },
-    { k: '糖浆', cls: 'coral', desc: '「三熬黑糖」专属：每做 3 杯攒 1 份糖浆，让后续饮品开做时额外卖 +¥3。' },
-    { k: '蓄冷', cls: 'blue', desc: '「蓄冷待机柜」专属：开张各蓄冷 1 层，空闲 1 秒（仅 1 单时半速）再蓄冷 1 层；新单开做消耗 1 层立刻充能。' },
+    { k: '糖浆', cls: 'coral', desc: '「三熬黑糖」专属：每做 3 杯攒 1 份糖浆，让后续饮品开做时额外卖当前杯价 45%（至少 +¥5）。' },
+    { k: '蓄冷', cls: 'blue', desc: '「蓄冷待机柜」专属：开张各蓄冷 1 层，空闲 1 秒（仅 1 单时 0.7 倍速、每交 3 单自动蓄冷）再蓄冷 1 层；新单开做消耗 1 层立刻充能，且本杯「冷萃特调」必出完美并享杯价 +35%。' },
+    { k: '热机', cls: 'coral', desc: '「高速摇茶机」专属：加速中连续出杯会叠加热机层数，每杯额外 +¥1～+¥5（最多 5 层）；非加速出杯或进入空闲时清零。' },
+    { k: '连击', cls: 'y', desc: '「联动操作台」专属：3 秒内全店累计出满 4 杯触发 1 次连击，立刻进账 +¥6 并为所有忙碌饮品充能 0.35 秒。' },
+    { k: '利息', cls: 'y', desc: '开张前备店留存的现金，每满 ¥100 在打烊时额外获 ¥5 利息（5%），单日上限 ¥100。' },
     { k: '加班', cls: 'blue', desc: '正常打烊时间到后，已进店顾客继续做完直到加班上限；新顾客不再进店。' },
     { k: '继承', cls: 'green', desc: '当天提前服务完所有顾客清场时，剩余正常时间的 50%（四舍五入，单日上限 +10 秒）加到明天。' }
   ];
@@ -1262,7 +1268,7 @@
   var GUIDE_TOTAL = 3;
 
   function renderGuidePage1() {
-    var rents = (Core.constants && Core.constants.RENTS) || { 4: 120, 8: 420, 12: 1350, 16: 3800 };
+    var rents = (Core.constants && Core.constants.RENTS) || { 4: 240, 8: 980, 12: 3300, 16: 8800 };
     var steps = [
       { n: '1', cls: 'tea', icon: ico('cup'), title: '备店买卡', desc: '买饮品、员工、设备' },
       { n: '2', cls: 'sky', icon: ico('play'), title: '自动营业', desc: '无需操作，看客出杯' },
@@ -1318,7 +1324,7 @@
                 '<span class="line-dot milk on">奶</span>' +
                 '<span class="line-dot fruit on">果</span>' +
               '</div>' +
-              '<small>三品类覆盖</small>' +
+              '<small>自由搭品类</small>' +
             '</div>' +
             '<div class="guide-sup-pair">' +
               '<div class="guide-sup-chip staff">' + artImg('sales') + '<span><b>员工</b><small>延长营业时长</small></span></div>' +
@@ -1328,7 +1334,7 @@
         '</div>' +
         '<div class="guide-bullets">' +
           '<div class="guide-bullet"><span class="guide-b-num g">1</span><span>买<b>同名卡</b>自动 +1 级，<b>Lv.3 / 6 / 9</b> 触发研发三选一。</span></div>' +
-          '<div class="guide-bullet"><span class="guide-b-num y">2</span><span>尽量凑齐 <b>纯 / 奶 / 果</b> 三品类，避免「缺品流失」。</span></div>' +
+          '<div class="guide-bullet"><span class="guide-b-num y">2</span><span>顾客必进店消费：可多品类稳拿「完美」，也可单系专精冲爆发。</span></div>' +
           '<div class="guide-bullet"><span class="guide-b-num b">3</span><span>员工延时长、设备提效率，<b>扩店</b>解锁更多空位。</span></div>' +
         '</div>'
     };
@@ -1347,18 +1353,18 @@
           '<div class="guide-big-token">' +
             '<span class="order-avatar student">学</span>' +
             '<b>2杯</b>' +
-            '<span class="order-flavor milk">奶</span>' +
+            '<span class="order-line milk">奶</span>' +
             '<span class="guide-big-lv">L3</span>' +
           '</div>' +
           '<div class="guide-anno-grid">' +
             '<div class="guide-anno"><span class="guide-anno-tick"></span><b>身份</b><small>学 / 客</small></div>' +
             '<div class="guide-anno"><span class="guide-anno-tick"></span><b>杯数</b><small>待做杯数</small></div>' +
-            '<div class="guide-anno"><span class="guide-anno-tick"></span><b>口味</b><small>奶=奶茶<br>清=纯/果</small></div>' +
+            '<div class="guide-anno"><span class="guide-anno-tick"></span><b>品类</b><small>纯 / 奶 / 果</small></div>' +
             '<div class="guide-anno"><span class="guide-anno-tick"></span><b>要求等级</b><small>对比饮品Lv<br>底色=评价</small></div>' +
           '</div>' +
         '</div>' +
         '<div class="guide-rate-row">' +
-          '<div class="guide-rate-pill perfect"><b>' + ico('star') + ' 完美 +¥2</b><small>口味+等级都对</small></div>' +
+          '<div class="guide-rate-pill perfect"><b>' + ico('star') + ' 完美 +¥2</b><small>品类+等级都对</small></div>' +
           '<div class="guide-rate-pill satisfied"><b>' + ico('check') + ' 满意 +¥1</b><small>只对其中 1 项</small></div>' +
           '<div class="guide-rate-pill normal"><b>' + ico('warn') + ' 普通 +¥0</b><small>两项都未满足</small></div>' +
         '</div>' +
@@ -1411,10 +1417,13 @@
     function addKey(k) {
       if (k && keys.indexOf(k) < 0) keys.push(k);
     }
-    var matches = text.match(/(开张|出杯|交单|空闲|充能|加速|备料|糖浆|蓄冷|加班|继承)/g) || [];
+    var matches = text.match(/(开张|出杯|交单|空闲|充能|加速|备料|糖浆|蓄冷|热机|连击|加班|继承)/g) || [];
     matches.forEach(addKey);
     if (c.id === 'veteran') addKey('加班');
     if (c.id === 'brown') addKey('糖浆');
+    if (c.id === 'cooler') addKey('蓄冷');
+    if (c.id === 'shaker') addKey('热机');
+    if (c.id === 'linkage') addKey('连击');
     if (c.line === '果茶') addKey('备料');
     return keys.map(function (k) {
       return KEYWORDS.filter(function (x) { return x.k === k; })[0];
@@ -1442,6 +1451,7 @@
         '<div class="' + th.burst + '" style="border-radius:12px">' + artImg(id) + '</div>' +
         '<div>' +
           '<span class="lv-pill ' + th.cls + '">' + E(c.line || c.kind) + ' · ' + (own ? 'Lv.' + lv : '未拥有') + '</span>' +
+          (c.kind === '设备' && GEAR_TAG[id] ? '<span class="gear-arch-pill">' + E(GEAR_TAG[id]) + '</span>' : '') +
           '<h3 style="margin:4px 0;font-size:13px">' + E(c.base) + '</h3>' +
           '<b style="font-size:12px">' + (c.kind === '饮品'
             ? '售价 ' + money(cur ? cur.sale : growth) + ' · 制作 ' + Number((cur ? cur.seconds : c.seconds).toFixed(2)) + '秒'
@@ -1451,7 +1461,6 @@
         '</div>' +
       '</div>';
       if (c.kind === '饮品') {
-        html += '<div class="note-box" style="padding:5px 8px;font-size:11px">口味归属：<b>' + (c.line === '奶茶' ? '奶香（满足「奶」需求）' : '清爽（满足「清」需求）') + '</b></div>';
       }
       var chosen = state.selected[id] || [];
       if (chosen.length) {
@@ -1504,7 +1513,7 @@
   }
 
   function linkKeywords(escapedText) {
-    return String(escapedText || '').replace(/(开张|出杯|交单|空闲|充能|加速|备料|糖浆|蓄冷|加班|继承)/g, function (k) {
+    return String(escapedText || '').replace(/(开张|出杯|交单|空闲|充能|加速|备料|糖浆|蓄冷|热机|连击|加班|继承)/g, function (k) {
       return '<span class="kw-inline" data-action="chooseKw" data-arg="' + E(JSON.stringify({ k: k })) + '">' + k + '</span>';
     });
   }
@@ -1530,7 +1539,7 @@
     var rawIdx = (frame && typeof frame.selectedHistIdx === 'number') ? frame.selectedHistIdx : -1;
     var idx = Math.max(0, Math.min(list.length - 1, rawIdx < 0 ? list.length - 1 : rawIdx));
     if (frame) frame.selectedHistIdx = idx;
-    var rents = (Core.constants && Core.constants.RENTS) || { 4: 120, 8: 420, 12: 1350, 16: 3800 };
+    var rents = (Core.constants && Core.constants.RENTS) || { 4: 240, 8: 980, 12: 3300, 16: 8800 };
     var W = 320, H = 154, PL = 34, PR = 14, PT = 16, PB = 26;
     var cw = W - PL - PR, ch = H - PT - PB;
     var minDay = 1;
@@ -1616,7 +1625,7 @@
           extras.push('完成 ' + r.orders + '单 · ' + r.cups + '杯');
           if (r.carry > 0) extras.push('继承 +' + Math.round(r.carry) + 's');
           if (r.boss_bonus > 0) extras.push('大考奖 +' + money(r.boss_bonus));
-          if (r.failed > 0) extras.push('缺品 ' + r.failed);
+          if (r.perfect > 0) extras.push('完美 ' + r.perfect + '单');
           if (r.timed_out > 0) extras.push('超时 ' + r.timed_out);
         }
         return '<button type="button" class="hist-row-btn' + (isSel ? ' on' : '') + '" data-action="pickHist" data-arg="' + E(JSON.stringify({ idx: rIdx })) + '">' +
@@ -1728,9 +1737,10 @@
       body = '<p style="margin:0;font-size:12px;font-weight:800">选择一项永久强化（原有能力保留，点虚线词看解释）：</p>' +
         p.options.map(function (uid) {
           var u = findUpgrade(c, uid);
+          var isKey = !!(u && u.keystone);
           var changes = (state.option_changes && state.option_changes[uid]) || [];
-          return '<div role="button" tabindex="0" class="choice-card" data-action="choose" data-arg="' + E(JSON.stringify({ id: uid })) + '">' +
-            '<b>' + E(u.name) + '</b>' +
+          return '<div role="button" tabindex="0" class="choice-card' + (isKey ? ' keystone' : '') + '" data-action="choose" data-arg="' + E(JSON.stringify({ id: uid })) + '">' +
+            '<div class="choice-head"><b>' + E(u.name) + '</b>' + (isKey ? '<span class="keystone-badge">' + ico('star') + ' 质变研发</span>' : '') + '</div>' +
             '<span>' + linkKeywords(E(u.text)) + '</span>' +
             (changes.length ? '<small>' + changes.map(function (d) { return E(d.label) + '：' + statText(d.before, d) + ' → ' + statText(d.after, d); }).join('；') + '</small>' : '') +
           '</div>';
@@ -1740,7 +1750,10 @@
               '<div class="kw-inline-tip-body"><b>[' + E(kwObj.k) + ']</b>：' + E(kwObj.desc) + '</div>' +
               '<button type="button" class="kw-inline-dismiss" data-action="clearChooseKw" aria-label="收起提示">' + ico('close') + '</button>' +
             '</div>'
-          : '');
+          : '') +
+        '<div class="choose-foot">' +
+          btn(p.rerolled ? '已使用本次免费刷新' : (ico('refresh') + ' 免费刷新一次'), 'reroll_research', {}, 'quiet', !!p.rerolled) +
+        '</div>';
     } else if (type === 'help') {
       var hp = renderHelpPage(frame);
       tone = 'tone-gold';
@@ -1761,10 +1774,17 @@
       } else if (arg.k === '蓄冷') {
         if (Number(arg.ready || 0) > 0) {
           liveNote = '<div class="note-box" style="background:#dff3ff;font-size:12.5px">当前已蓄冷 <b>' + Number(arg.ready) + '/' + Number(arg.cap || 1) + '</b> 层' +
-            (arg.deep ? '（深冷加强）' : '') + '，新单开做立刻充能 <b>+' + Number(arg.charge || 1) + '秒</b>。</div>';
+            (arg.deep ? '（深冷加强）' : '') + '，新单开做立刻充能 <b>+' + Number(arg.charge || 1) + '秒</b>，本杯必出完美且杯价 <b>+35%</b>。</div>';
         } else {
-          liveNote = '<div class="note-box" style="background:#eef8ff;font-size:12.5px">正在蓄冷中：空闲 1 秒（仅 1 单时半速）即可蓄冷就绪。</div>';
+          liveNote = '<div class="note-box" style="background:#eef8ff;font-size:12.5px">正在蓄冷中：空闲 1 秒（仅 1 单时 0.7 倍速、每交 3 单亦自动蓄冷）即可蓄冷就绪。</div>';
         }
+      } else if (arg.k === '热机' && Number(arg.streak || 0) > 0) {
+        liveNote = '<div class="note-box" style="background:#ffe7dc;font-size:12.5px">当前热机 <b>' + Number(arg.streak) + '/5</b> 层，加速中每杯额外 <b>+¥' + Number(arg.streak) + '</b>。</div>';
+      } else if (arg.k === '利息') {
+        var savedCash = Math.round(Number(state.cash || 0));
+        var intPrev = Number(state.interest_preview || 0);
+        var intCap = Number(state.interest_cap || 100);
+        liveNote = '<div class="note-box" style="background:#dff7e7;font-size:12.5px">当前留存 <b>' + money(savedCash) + '</b> → 今日开张可锁利息 <b>+' + money(intPrev) + '</b>（单日上限 <b>' + money(intCap) + '</b>）。</div>';
       }
       tone = 'tone-gold';
       title = found.k + ' · 机制说明';
@@ -1776,22 +1796,44 @@
       titleIcon = ico('fire');
       title = focusName + '热卖商圈';
       body = '<div class="note-box">当前周期约 <b>' + (state.focus_share || 50) + '%</b> 的顾客偏好点 <b>' + E(focusName) + '</b> 类饮品！</div>' +
-        '<div class="note-box" style="background:#dff7e7">覆盖状态：' +
+        '<div class="note-box" style="background:#dff7e7">当前菜单：' +
           ['纯茶', '奶茶', '果茶'].map(function (k) {
-            return '<b>' + k + '</b>' + (state.covered_lines && state.covered_lines[k] ? ico('check') : '（缺）');
+            return '<b>' + k + '</b>' + (state.covered_lines && state.covered_lines[k] ? ico('check') : '（未上）');
           }).join(' · ') +
         '</div>' +
-        '<p style="margin:0;font-size:11.5px;font-weight:700">提示：每 4 天（第 5 / 9 / 13 天）会切换热卖品类。没有上阵的品类会产生「缺品流失」。</p>';
+        '<p style="margin:0;font-size:11.5px;font-weight:700">提示：每 4 天（第 5 / 9 / 13 天）会切换热卖品类。未上阵的品类也不会流失，顾客会改点店里招牌饮品。</p>';
     } else if (type === 'detail') {
       title = nameOf(arg.id);
       body = detailBody(arg.id, arg, frame);
     } else if (type === 'eventDetail') {
       var ev = arg.kind === 'boss' ? state.boss_info : state.event_info;
-      tone = arg.kind === 'boss' ? 'tone-coral' : 'tone-gold';
+      var isBoss = arg.kind === 'boss' || (ev && ev.tone === 'boss');
+      tone = isBoss ? 'tone-coral' : 'tone-gold';
       titleIcon = eventIco(ev.id);
       title = ev.name;
+      var bossMeta = '';
+      if (isBoss && ev) {
+        var dueDay = Math.min(16, Math.ceil(Number(state.day || 1) / 4) * 4);
+        var rentsMap = (Core.constants && Core.constants.RENTS) || { 4: 240, 8: 980, 12: 3300, 16: 8800 };
+        var countsArr = (Core.constants && Core.constants.COUNTS) || [];
+        var dueRentVal = rentsMap[dueDay] || 0;
+        var baseDem = countsArr[dueDay - 1] || 18;
+        if (ev.rushGoalRatio && ev.rushRentRatio) {
+          var reqOrd = Math.max(10, Math.round(baseDem * ev.rushGoalRatio));
+          var rushPay = Math.round(dueRentVal * ev.rushRentRatio);
+          bossMeta = '<div class="note-box" style="background:#dff7e7"><b>第 ' + dueDay + ' 天大考目标</b>：完成 <b>≥' + reqOrd + ' 单</b> → 额外奖金 <b>' + money(rushPay) + '</b>（当期房租 ' + Math.round(ev.rushRentRatio * 100) + '%）</div>';
+        } else if (ev.cleanRentRatio) {
+          var cleanPay = Math.round(dueRentVal * ev.cleanRentRatio);
+          bossMeta = '<div class="note-box" style="background:#dff7e7"><b>第 ' + dueDay + ' 天大考目标</b>：<b>零漏单零超时</b> → 额外奖金 <b>' + money(cleanPay) + '</b>（当期房租 ' + Math.round(ev.cleanRentRatio * 100) + '%）</div>';
+        } else if (ev.perfectOrderMult) {
+          bossMeta = '<div class="note-box" style="background:#dff7e7"><b>第 ' + dueDay + ' 天大考红利</b>：每笔完美评价整单收入 <b>+' + Math.round((ev.perfectOrderMult - 1) * 100) + '%</b>（可上阵桂冠乌龙/蓄冷待机柜/贴心招待冲刺）</div>';
+        } else if (ev.goodOrderMult) {
+          bossMeta = '<div class="note-box" style="background:#dff7e7"><b>第 ' + dueDay + ' 天大考红利</b>：满意 / 完美整单收入 <b>+' + Math.round((ev.goodOrderMult - 1) * 100) + '%</b>，普通评价 <b>-' + Math.round((1 - (ev.normalOrderMult || 1)) * 100) + '%</b></div>';
+        }
+      }
       body = '<div class="note-box">' + E(ev.summary) + '</div>' +
-        '<p style="margin:0;font-size:12px;font-weight:700">' + (arg.kind === 'boss' ? '这是本轮 4 天周期结束时的房租大考条件，提前做好阵容准备！' : '今日全天生效，可在备店时根据奇遇调整阵容。') + '</p>';
+        bossMeta +
+        '<p style="margin:0;font-size:12px;font-weight:700">' + (isBoss ? '备战席上下阵免费，大考当天可临时换阵冲刺！' : '今日全天生效，可在备店时根据奇遇调整阵容。') + '</p>';
     } else if (type === 'relicDetail') {
       var rInfo = (state.relic_infos || []).filter(function (x) { return x.id === arg.id; })[0];
       if (!rInfo) rInfo = (Core.relics || []).filter(function (x) { return x.id === arg.id; })[0];
@@ -1849,7 +1891,7 @@
           '</small>';
       }
     } else if (type === 'confirmSell') {
-      var sellVal = Math.round(card(arg.id).purchase_price * (state.owned[arg.id] || 1) * 0.5);
+      var sellVal = (state.sell_prices && state.sell_prices[arg.id]) || Math.round(card(arg.id).purchase_price * (state.owned[arg.id] || 1) * 0.5);
       tone = 'tone-coral';
       title = '出售整张卡？';
       body = '<div class="note-box">出售 ' + E(nameOf(arg.id)) + ' Lv.' + state.owned[arg.id] + '，返还 ' + money(sellVal) + '。<br>所选研发会一并清空。</div>' +
@@ -1913,7 +1955,7 @@
         '</div>' +
         '<div class="rule-formula">' +
           '① 等级：要求 <b>Lv.' + arg.grade + '</b> vs 本饮品有效 <b>Lv.' + effG + '</b> ' + ico(arg.gradeOk ? 'check' : 'x_mark') + '<br>' +
-          '② 口味：偏好 <b>' + (arg.milk ? '奶香（奶茶）' : '清爽（纯茶/果茶）') + '</b>' + (lineName ? ' · 当前' + E(lineName) : '') + ' ' + ico(arg.flavorOk ? 'check' : 'x_mark') + '<br>' +
+          '② 品类：想喝 <b>' + E(arg.reqLine || lineName) + '</b>' + (lineName ? ' · 当前' + E(lineName) : '') + (arg.redirected && arg.lineOk ? '（霸王招牌）' : '') + ' ' + ico(arg.lineOk ? 'check' : 'x_mark') + '<br>' +
           (overG > 0 ? '③ 超额品质：额外 <b>+' + money(overG) + '</b><br>' : '') +
           '<b>当前预计评价：' + qLabel + '</b>' +
         '</div>';
@@ -1982,13 +2024,14 @@
 
       if (Sfx) {
         if (action === 'buy') Sfx.playBuy();
-        else if (action === 'refresh') Sfx.playRefresh();
+        else if (action === 'refresh' || action === 'reroll_research') Sfx.playRefresh();
         else if (action === 'choose' || action === 'free_upgrade') Sfx.playUpgrade();
         else if (action === 'choose_relic') Sfx.playRelic();
         else if (action === 'pay') { if (state.phase === 'lost') Sfx.playFail(); else Sfx.playRentPaid(); }
         else Sfx.playClick();
       }
       if (!prevPending && state.pending && Sfx) Sfx.playUpgrade();
+      if (action === 'reroll_research') showToast('已免费刷新研发选项');
 
       if (action === 'lock') {
         onceTip('lock', '已锁定！刷新和进入次日都会保留这张卡');
