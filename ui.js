@@ -66,8 +66,11 @@
 
   var seenReceipts = 0;
   var seenEventCount = 0;
+  var seenLostCount = 0;
+  var seenOrderIds = {};
   var lastProcAt = {};
   var procTimers = {};
+  var chargeTimers = {};
   var bizMountedDay = 0;
   var bizOrderSig = {};
   var bizTagSig = {};
@@ -306,7 +309,7 @@
         var lv = state.owned[id] || 1;
         slots.push(
           '<button type="button" data-support="' + E(id) + '" class="support-card ' + cls + '" data-action="detail" data-arg="' + E(JSON.stringify({ id: id })) + '">' +
-            artFaceImg(id) +
+            artImg(id) +
             '<span class="sc-text"><b>' + E(nameOf(id)) + '</b><small>Lv.' + lv + '</small></span>' +
           '</button>'
         );
@@ -422,16 +425,26 @@
       var discounted = price < c.purchase_price;
       var nextLv = own + 1;
       var isEvo = own > 0 && [3, 6, 9].indexOf(nextLv) >= 0;
+      var isOwnedUpg = own > 0 && own < 9 && !isEvo;
       var locked = !!state.locked[i];
       var canBuy = state.cash >= price && own < 9;
       var buyLabel;
+      var buyCls = 'buy-btn';
       if (own >= 9) buyLabel = '已满级';
       else if (state.cash < price) buyLabel = '差 ' + money(price - state.cash);
-      else buyLabel = (discounted ? '<span class="strike">' + c.purchase_price + '</span>' : '') + '购买 ' + money(price);
+      else if (isEvo) {
+        buyCls += ' is-evo';
+        buyLabel = (discounted ? '<span class="strike">' + c.purchase_price + '</span>' : '') + ico('star') + ' 研发 ' + money(price);
+      } else if (isOwnedUpg) {
+        buyCls += ' is-upg';
+        buyLabel = (discounted ? '<span class="strike">' + c.purchase_price + '</span>' : '') + '↑ 升级 ' + money(price);
+      } else {
+        buyLabel = (discounted ? '<span class="strike">' + c.purchase_price + '</span>' : '') + '购买 ' + money(price);
+      }
 
       return (
-        '<article class="shop-card ' + (locked ? 'locked' : '') + '">' +
-          (isEvo ? '<span class="evo-badge">' + (Icons && Icons.burstBg ? Icons.burstBg('#FFE93B') : '') + '<span class="evo-txt">可研发<br>Lv.' + nextLv + '!</span></span>' : '') +
+        '<article class="shop-card ' + (locked ? 'locked ' : '') + (isEvo ? 'evo-ready' : (isOwnedUpg ? 'owned-upg' : '')) + '">' +
+          (isEvo ? '<span class="evo-badge">' + (Icons && Icons.burstBg ? Icons.burstBg('#FFE93B') : '') + '<span class="evo-txt">可研发<br>Lv.' + nextLv + '!</span></span>' : (isOwnedUpg ? '<span class="upg-badge">↑ 升级</span>' : '')) +
           '<button type="button" class="shop-card-hit" data-action="detail" data-arg="' + E(JSON.stringify({ id: id, shopSlot: i })) + '">' +
             '<div class="shop-art ' + th.burst + '">' + artImg(id) + '</div>' +
             '<div class="shop-meta">' +
@@ -441,7 +454,7 @@
             '</div>' +
           '</button>' +
           '<div class="shop-acts">' +
-            '<button type="button" class="buy-btn" data-action="buy" data-arg="' + E(JSON.stringify({ slot: i })) + '"' + (canBuy ? '' : ' disabled') + '>' +
+            '<button type="button" class="' + buyCls + '" data-action="buy" data-arg="' + E(JSON.stringify({ slot: i })) + '"' + (canBuy ? '' : ' disabled') + '>' +
               buyLabel +
             '</button>' +
             '<button type="button" class="lock-btn ' + (locked ? 'on' : '') + '" data-action="lock" data-arg="' + E(JSON.stringify({ slot: i })) + '" aria-label="' + (locked ? '取消锁定' : '锁定此卡') + '">' + ico(locked ? 'lock' : 'unlock') + '</button>' +
@@ -497,14 +510,9 @@
     bizMountedDay = 0;
   }
 
-  function orderTokenHtml(o) {
+  function orderTokenHtml(o, isHead, isNew) {
     var left = Math.max(0, o.cups - (o.done || 0));
     var q = o.estQuality || 'normal';
-    var qDot = q === 'perfect'
-      ? '<span class="order-q-dot ok">' + ico('star') + '</span>'
-      : q === 'satisfied'
-        ? '<span class="order-q-dot mid">' + ico('check') + '</span>'
-        : '<span class="order-q-dot low" aria-label="普通评价">○</span>';
     var arg = {
       id: o.id,
       drink: o.drink,
@@ -520,11 +528,11 @@
       estQuality: q
     };
     return (
-      '<button type="button" class="order-token q-' + E(q) + '" data-action="order" data-arg="' + E(JSON.stringify(arg)) + '">' +
+      '<button type="button" class="order-token q-' + E(q) + (isHead ? ' head' : '') + (isNew ? ' entering' : '') + '" data-action="order" data-arg="' + E(JSON.stringify(arg)) + '">' +
         '<span class="order-avatar ' + (o.student ? 'student' : '') + '">' + (o.student ? '学' : '客') + '</span>' +
         '<b>' + left + '杯</b>' +
         '<span class="order-flavor ' + (o.milk ? 'milk' : 'fresh') + '">' + (o.milk ? '奶' : '清') + '</span>' +
-        '<span class="order-lv">L' + o.grade + '</span>' + qDot +
+        '<span class="order-lv">L' + o.grade + '</span>' +
       '</button>'
     );
   }
@@ -586,13 +594,47 @@
     bizMountedDay = state.day;
     seenReceipts = (b.receipts || []).length;
     seenEventCount = (b.events || []).length;
+    seenLostCount = (b.lostEvents || []).length;
+    seenOrderIds = {};
     bizOrderSig = {};
     bizTagSig = {};
     bizPipSig = {};
     lastProcAt = {};
     Object.keys(procTimers).forEach(function (k) { clearTimeout(procTimers[k]); });
     procTimers = {};
+    Object.keys(chargeTimers).forEach(function (k) { clearTimeout(chargeTimers[k]); });
+    chargeTimers = {};
     fxLayer.innerHTML = '';
+  }
+
+  function spawnLossPop(lineName) {
+    var remainEl = app.querySelector('#val-remain');
+    var chipEl = remainEl ? remainEl.parentNode : null;
+    if (chipEl) {
+      chipEl.classList.remove('chip-shake');
+      void chipEl.offsetWidth;
+      chipEl.classList.add('chip-shake');
+      setTimeout(function () { chipEl.classList.remove('chip-shake'); }, 320);
+    }
+    var vpRect = viewport.getBoundingClientRect();
+    var x = vpRect.width - 56;
+    var y = 108;
+    if (chipEl) {
+      var cr = chipEl.getBoundingClientRect();
+      x = cr.left - vpRect.left + cr.width / 2;
+      y = cr.bottom - vpRect.top + 4;
+    }
+    fxLayer.querySelectorAll('.loss-pop').forEach(function (el) {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    });
+    var shortLine = { '纯茶': '纯茶', '奶茶': '奶茶', '果茶': '果茶' }[lineName] || String(lineName || '');
+    var node = document.createElement('div');
+    node.className = 'loss-pop';
+    node.style.left = x + 'px';
+    node.style.top = y + 'px';
+    node.textContent = '缺' + shortLine + ' -1';
+    fxLayer.appendChild(node);
+    setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 980);
   }
 
   function spawnPayoutPop(drinkId, receipt) {
@@ -630,9 +672,33 @@
     var laneEl = app.querySelector('[data-lane="' + drinkId + '"]');
     if (!laneEl) return;
     if (ev.kind === 'charge') {
+      if (chargeTimers[drinkId]) clearTimeout(chargeTimers[drinkId]);
       laneEl.classList.remove('charged');
       void laneEl.offsetWidth;
       laneEl.classList.add('charged');
+      chargeTimers[drinkId] = setTimeout(function () {
+        laneEl.classList.remove('charged');
+        delete chargeTimers[drinkId];
+      }, 380);
+      var barWrapEl = laneEl.querySelector('[data-barwrap="' + drinkId + '"]');
+      if (barWrapEl) {
+        barWrapEl.querySelectorAll('.bar-charge-sweep').forEach(function (el) {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        });
+        var sweep = document.createElement('span');
+        sweep.className = 'bar-charge-sweep';
+        barWrapEl.appendChild(sweep);
+        setTimeout(function () { if (sweep.parentNode) sweep.parentNode.removeChild(sweep); }, 420);
+      }
+      if (ev.prepSpent > 0) {
+        var prepTag = laneEl.querySelector('.mini-tag.prep');
+        if (prepTag) {
+          prepTag.classList.remove('prep-spent');
+          void prepTag.offsetWidth;
+          prepTag.classList.add('prep-spent');
+          setTimeout(function () { prepTag.classList.remove('prep-spent'); }, 440);
+        }
+      }
     }
     laneEl.querySelectorAll('.zap-pop').forEach(function (oldTag) {
       if (oldTag.parentNode) oldTag.parentNode.removeChild(oldTag);
@@ -642,7 +708,9 @@
     var val = Number(ev.value || 0).toFixed(1).replace(/\.0$/, '');
     tag.innerHTML = ev.kind === 'crit'
       ? ico('crit') + '暴击!'
-      : (ev.kind === 'charge' ? ico('bolt') + '充能 +' + val + 's' : '↑ 加速 +' + val + 's');
+      : (ev.kind === 'charge'
+        ? (ev.prepSpent > 0 ? ico('bolt') + '榨料-' + ev.prepSpent + ' +' + val + 's' : ico('bolt') + '充能 +' + val + 's')
+        : '↑ 加速 +' + val + 's');
     laneEl.appendChild(tag);
     setTimeout(function () { if (tag.parentNode) tag.parentNode.removeChild(tag); }, 920);
   }
@@ -727,15 +795,20 @@
       laneEl.classList.toggle('working', orders.length > 0);
       laneEl.classList.toggle('hasted', l.haste > 0 && orders.length > 0);
 
+      var isColdReady = !orders.length && !!b.hasCooler && (l.ready || 0) > 0;
+      var isColdCharging = !orders.length && !!b.hasCooler && (l.ready || 0) === 0 && (l.coldProgress || 0) > 0.01;
       var barEl = laneEl.querySelector('[data-bar="' + id + '"]');
-      if (barEl) barEl.style.width = pct.toFixed(1) + '%';
+      if (barEl) {
+        var fillPct = orders.length > 0 ? pct : (isColdCharging ? Math.round((l.coldProgress || 0) * 100) : 0);
+        barEl.style.width = fillPct.toFixed(1) + '%';
+      }
 
       var barWrapEl = laneEl.querySelector('[data-barwrap="' + id + '"]');
       if (barWrapEl) {
-        var isColdReady = !orders.length && !!b.hasCooler && (l.ready || 0) > 0;
         barWrapEl.classList.toggle('pouring', orders.length > 0 && pct > 1);
         barWrapEl.classList.toggle('cold-ready', isColdReady);
         barWrapEl.classList.toggle('cold-deep', isColdReady && !!l.deepReady);
+        barWrapEl.classList.toggle('cold-charging', isColdCharging);
       }
 
       var pipsEl = laneEl.querySelector('[data-pips="' + id + '"]');
@@ -771,12 +844,12 @@
         var sugarVal = (id === 'brown' && l.sugar > 0) ? l.sugar : 0;
         var coldReady = b.hasCooler ? (l.ready || 0) : 0;
         var coldCap = b.hasCooler ? (l.readyCap || 1) : 1;
-        var coldPct = (b.hasCooler && !orders.length && coldReady === 0 && (l.coldProgress || 0) > 0.01)
-          ? Math.min(90, Math.max(10, Math.round((l.coldProgress || 0) * 10) * 10))
+        var coldStepPct = (b.hasCooler && coldReady === 0 && (l.coldProgress || 0) > 0.01)
+          ? Math.min(95, Math.max(10, Math.round((l.coldProgress || 0) * 10) * 10))
           : 0;
         var coldDeep = !!(b.hasCooler && l.deepReady && coldReady > 0);
         var coldCharge = l.coldCharge || 1;
-        var tSig = hasteLabel + '|' + (isFruit ? (prepVal + '/' + capN + '/' + prepPct) : '') + '|' + sugarVal + '|' + coldReady + '/' + coldCap + '/' + coldPct + '/' + (coldDeep ? 1 : 0);
+        var tSig = hasteLabel + '|' + (isFruit ? (prepVal + '/' + capN + '/' + prepPct) : '') + '|' + sugarVal + '|' + coldReady + '/' + coldCap + '/' + coldStepPct + '/' + (coldDeep ? 1 : 0);
         if (bizTagSig[id] !== tSig) {
           bizTagSig[id] = tSig;
           var tags = [];
@@ -790,16 +863,16 @@
               '蓄冷×' + coldReady + (coldDeep ? ico('bolt') : '') +
               '</button>'
             );
-          } else if (coldPct > 0) {
+          } else if (coldStepPct > 0) {
             tags.push(
               '<button type="button" class="mini-tag cold charging clickable" data-action="kwTip" data-arg="' +
-              E(JSON.stringify({ k: '蓄冷', ready: 0, cap: coldCap, pct: coldPct, charge: coldCharge })) + '">' +
-              '蓄冷 ' + coldPct + '%' +
+              E(JSON.stringify({ k: '蓄冷', ready: 0, cap: coldCap, charge: coldCharge })) + '">' +
+              '蓄冷<span class="cold-mini-track"><span class="cold-mini-fill" style="width:' + coldStepPct + '%"></span></span>' +
               '</button>'
             );
           }
           if (isFruit) {
-            var isFull = prepVal >= capN;
+            var isFull = prepVal >= Math.min(3, capN);
             var pips = '';
             for (var pi = 0; pi < capN; pi += 1) {
               pips += '<span class="prep-pip' + (pi < prepVal ? ' on' : '') + '"></span>';
@@ -825,11 +898,24 @@
         if (bizOrderSig[id] !== sig) {
           bizOrderSig[id] = sig;
           ordersEl.innerHTML = orders.length
-            ? orders.map(orderTokenHtml).join('')
+            ? orders.map(function (o, oi) {
+                var isNew = !seenOrderIds[o.id];
+                seenOrderIds[o.id] = true;
+                return orderTokenHtml(o, oi === 0, isNew);
+              }).join('')
             : '<span class="idle-hint">' + (b.waiting === 0 ? '已无新顾客' : '等待顾客下单…') + '</span>';
         }
       }
     });
+
+    var lost = b.lostEvents || [];
+    if (lost.length > seenLostCount) {
+      var freshLost = lost.slice(seenLostCount);
+      seenLostCount = lost.length;
+      spawnLossPop(freshLost[freshLost.length - 1].line);
+    } else if (lost.length < seenLostCount) {
+      seenLostCount = lost.length;
+    }
 
     var receipts = b.receipts || [];
     if (receipts.length > seenReceipts) {
@@ -1160,7 +1246,7 @@
     { k: '加速', cls: 'blue', desc: '接下来指定秒数内制作速度提高 +50%，重复触发只延长时长。' },
     { k: '备料', cls: 'purple', desc: '果茶每出 1 杯获得 1 份（最多 3 份，有「鲜果冷库」为 5 份）。每份减少 10% 基础制作时间，下杯生效，默认每日清空。' },
     { k: '糖浆', cls: 'coral', desc: '「三熬黑糖」专属：每做 3 杯攒 1 份糖浆，让后续饮品开做时额外卖 +¥3。' },
-    { k: '蓄冷', cls: 'blue', desc: '「蓄冷待机柜」专属：开张各蓄冷 1 层，空闲满 1.5 秒再蓄冷 1 层；下次从空闲开做时消耗 1 层立刻充能。' },
+    { k: '蓄冷', cls: 'blue', desc: '「蓄冷待机柜」专属：开张各蓄冷 1 层，空闲 1 秒（仅 1 单时半速）再蓄冷 1 层；新单开做消耗 1 层立刻充能。' },
     { k: '加班', cls: 'blue', desc: '正常打烊时间到后，已进店顾客继续做完直到加班上限；新顾客不再进店。' },
     { k: '继承', cls: 'green', desc: '当天提前服务完所有顾客清场时，剩余正常时间的 50%（四舍五入，单日上限 +10 秒）加到明天。' }
   ];
@@ -1263,13 +1349,12 @@
             '<b>2杯</b>' +
             '<span class="order-flavor milk">奶</span>' +
             '<span class="guide-big-lv">L3</span>' +
-            '<span class="guide-big-star">' + ico('star') + '</span>' +
           '</div>' +
           '<div class="guide-anno-grid">' +
             '<div class="guide-anno"><span class="guide-anno-tick"></span><b>身份</b><small>学 / 客</small></div>' +
             '<div class="guide-anno"><span class="guide-anno-tick"></span><b>杯数</b><small>待做杯数</small></div>' +
             '<div class="guide-anno"><span class="guide-anno-tick"></span><b>口味</b><small>奶=奶茶<br>清=纯/果</small></div>' +
-            '<div class="guide-anno"><span class="guide-anno-tick"></span><b>等级/评价</b><small>对比饮品Lv<br>星=完美</small></div>' +
+            '<div class="guide-anno"><span class="guide-anno-tick"></span><b>要求等级</b><small>对比饮品Lv<br>底色=评价</small></div>' +
           '</div>' +
         '</div>' +
         '<div class="guide-rate-row">' +
@@ -1450,17 +1535,12 @@
     var cw = W - PL - PR, ch = H - PT - PB;
     var minDay = 1;
     var maxDay = Math.max(4, list[list.length - 1].day);
-    var maxVal = 120;
+    var maxVal = 60;
     for (var i = 0; i < list.length; i += 1) {
       if (Number(list[i].income || 0) > maxVal) maxVal = Number(list[i].income || 0);
     }
     var rentDays = [4, 8, 12, 16].filter(function (d) { return d <= maxDay; });
-    rentDays.forEach(function (d) {
-      if (d === list[list.length - 1].day || rents[d] <= maxVal * 1.35) {
-        if (rents[d] > maxVal) maxVal = rents[d];
-      }
-    });
-    maxVal = Math.ceil((maxVal * 1.16) / 20) * 20;
+    maxVal = Math.ceil((maxVal * 1.15) / 20) * 20;
 
     function xFor(day) {
       if (maxDay === minDay) return PL + cw / 2;
@@ -1480,18 +1560,11 @@
 
     var rentSvg = '';
     rentDays.forEach(function (d) {
-      var rv = rents[d];
-      if (!rv || rv > maxVal) return;
-      var rx = xFor(d);
-      var x1 = Math.max(PL, rx - (cw / Math.max(3, maxDay - 1)) * 1.15);
-      var x2 = Math.min(W - PR, rx + 6);
-      var ry = yFor(rv).toFixed(1);
-      var labelY = Math.max(PT + 8, Number(ry) - 4).toFixed(1);
+      var rx = xFor(d).toFixed(1);
       var isRightEdge = d === maxDay;
-      var labelX = isRightEdge ? (W - PR).toFixed(1) : x1.toFixed(1);
-      var anchor = isRightEdge ? 'end' : 'start';
-      rentSvg += '<line x1="' + x1.toFixed(1) + '" y1="' + ry + '" x2="' + x2.toFixed(1) + '" y2="' + ry + '" stroke="#EB645A" stroke-width="1.8" stroke-dasharray="4 3"/>' +
-        '<text x="' + labelX + '" y="' + labelY + '" text-anchor="' + anchor + '" font-size="9" font-weight="900" fill="#B8332A" stroke="#FFFBF0" stroke-width="3" stroke-linejoin="round" paint-order="stroke">D' + d + '租' + rv + '</text>';
+      var anchor = isRightEdge ? 'end' : 'middle';
+      rentSvg += '<line x1="' + rx + '" y1="' + PT + '" x2="' + rx + '" y2="' + (PT + ch) + '" stroke="rgba(235,100,90,0.48)" stroke-width="1.4" stroke-dasharray="3 3"/>' +
+        '<text x="' + rx + '" y="' + (PT - 4) + '" text-anchor="' + anchor + '" font-size="8.5" font-weight="900" fill="#B8332A">交租</text>';
     });
 
     var pts = list.map(function (r) {
@@ -1520,7 +1593,7 @@
       '<div class="hist-chart-card">' +
         '<div class="hist-chart-legend">' +
           '<span><span style="display:inline-block;width:10px;height:3px;background:#237D5E;vertical-align:middle;margin-right:3px;border-radius:2px"></span>日营收</span>' +
-          '<span><span style="display:inline-block;width:10px;border-top:2px dashed #EB645A;vertical-align:middle;margin-right:3px"></span>房租线（点圆点定位）</span>' +
+          '<span><span style="display:inline-block;width:0;height:10px;border-left:1.8px dashed rgba(235,100,90,0.85);vertical-align:middle;margin-right:4px"></span>交租日（点圆点定位）</span>' +
         '</div>' +
         '<svg class="hist-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="每日营收折线图">' +
           gridSvg +
@@ -1688,9 +1761,9 @@
       } else if (arg.k === '蓄冷') {
         if (Number(arg.ready || 0) > 0) {
           liveNote = '<div class="note-box" style="background:#dff3ff;font-size:12.5px">当前已蓄冷 <b>' + Number(arg.ready) + '/' + Number(arg.cap || 1) + '</b> 层' +
-            (arg.deep ? '（深冷加强）' : '') + '，下次从空闲开做立刻充能 <b>+' + Number(arg.charge || 1) + '秒</b>。</div>';
-        } else if (Number(arg.pct || 0) > 0) {
-          liveNote = '<div class="note-box" style="background:#eef8ff;font-size:12.5px">待机蓄冷中（<b>' + Number(arg.pct) + '%</b>），空闲满 1.5 秒即可蓄冷就绪。</div>';
+            (arg.deep ? '（深冷加强）' : '') + '，新单开做立刻充能 <b>+' + Number(arg.charge || 1) + '秒</b>。</div>';
+        } else {
+          liveNote = '<div class="note-box" style="background:#eef8ff;font-size:12.5px">正在蓄冷中：空闲 1 秒（仅 1 单时半速）即可蓄冷就绪。</div>';
         }
       }
       tone = 'tone-gold';
