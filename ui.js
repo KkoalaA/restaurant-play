@@ -65,7 +65,7 @@
   var toastTimer = null;
 
   var seenReceipts = 0;
-  var seenEventCount = 0;
+  var seenEventSeq = 0;
   var seenOrderIds = {};
   var lastProcAt = {};
   var procTimers = {};
@@ -74,6 +74,8 @@
   var bizOrderSig = {};
   var bizTagSig = {};
   var bizPipSig = {};
+  var soldShopSlots = {};
+  var soldShopDay = 0;
 
   function onceTip(key, message) {
     var k = 'tea-pwa-tip-' + key;
@@ -427,8 +429,36 @@
       }
     }
 
+    if (soldShopDay !== state.day) {
+      soldShopSlots = {};
+      soldShopDay = state.day;
+    }
+
     var shelfHtml = (state.shop || []).map(function (id, i) {
-      if (!id) return '<div class="shop-card sold">已售出</div>';
+      if (id) delete soldShopSlots[i];
+      if (!id) {
+        var sold = soldShopSlots[i];
+        var sc = sold ? card(sold.id) : null;
+        if (sc) {
+          var sTh = themeFor(sc);
+          var stampLabel = sold.wasOwned ? ('已升级 Lv.' + sold.newLv) : '已购入';
+          return (
+            '<div class="shop-card sold has-ghost">' +
+              '<div class="shop-sold-ghost" aria-hidden="true">' +
+                '<div class="shop-art ' + sTh.burst + '">' + artImg(sold.id) + '</div>' +
+                '<div class="shop-meta"><b>' + E(sc.name) + '</b><small>Lv.' + sold.newLv + '</small></div>' +
+              '</div>' +
+              '<span class="sold-stamp' + (sold.wasOwned ? ' is-upg' : '') + '">' + ico('check') + ' ' + E(stampLabel) + '</span>' +
+            '</div>'
+          );
+        }
+        return (
+          '<div class="shop-card sold">' +
+            '<span class="sold-stamp">' + ico('check') + ' 已售出</span>' +
+            '<small class="sold-sub">刷新货架补货</small>' +
+          '</div>'
+        );
+      }
       var c = card(id);
       var th = themeFor(c);
       var own = state.owned[id] || 0;
@@ -600,13 +630,14 @@
         '</section>' +
         '<footer class="footer-bar">' +
           '<span class="footer-note" id="biz-note">全自动制作中…</span>' +
-          btn('账单 <span id="bill-cnt">' + (b.receipts || []).length + '</span>', 'bill', {}, 'quiet') +
+          btn('营收 <span id="bill-cnt">' + (b.receipts || []).length + '</span>', 'bill', {}, 'quiet') +
         '</footer>' +
       '</div>';
 
     bizMountedDay = state.day;
     seenReceipts = (b.receipts || []).length;
-    seenEventCount = (b.events || []).length;
+    var initEvs = b.events || [];
+    seenEventSeq = Number(b.eventSeq || (initEvs.length ? (initEvs[initEvs.length - 1].seq || initEvs.length) : 0));
     seenOrderIds = {};
     bizOrderSig = {};
     bizTagSig = {};
@@ -719,9 +750,9 @@
     setTimeout(function () { if (tag.parentNode) tag.parentNode.removeChild(tag); }, 980);
   }
 
-  function triggerLinkFx(sourceId, targetId, evKind, evVal) {
+  function triggerLinkFx(sourceId, targetId, evKind, evVal, evFxOnly) {
     var srcEl = app.querySelector('[data-support="' + sourceId + '"]');
-    var dstEl = app.querySelector('[data-lane="' + targetId + '"]');
+    var dstEl = !evFxOnly ? app.querySelector('[data-lane="' + targetId + '"]') : null;
     if (srcEl) {
       if (procTimers[sourceId]) clearTimeout(procTimers[sourceId]);
       srcEl.classList.remove('proc');
@@ -736,9 +767,15 @@
       var badge = document.createElement('span');
       badge.className = 'proc-float';
       if (evKind === 'summon') badge.textContent = '+1客';
+      else if (evKind === 'guest_in') badge.textContent = '拉客到店';
       else if (evKind === 'combo') badge.textContent = '连击+¥' + Math.round(evVal || 6);
-      else if (evKind === 'pulse_prep') badge.textContent = '+1备料';
+      else if (evKind === 'pulse_prep' || evKind === 'prep_up') badge.textContent = '+1备料';
       else if (evKind === 'pulse_cash') badge.textContent = '增压+¥' + Math.round(evVal || 4);
+      else if (evKind === 'addon') badge.textContent = '+1杯';
+      else if (evKind === 'tip') badge.textContent = '+¥' + Math.round(evVal || 1);
+      else if (evKind === 'heat') badge.textContent = '热机+¥' + Math.round(evVal || 1);
+      else if (evKind === 'overtime') badge.textContent = '加班加成';
+      else if (evKind === 'cold_up') badge.textContent = '蓄冷+';
       else if (evKind === 'charge') badge.innerHTML = ico('bolt') + '充能';
       else if (evKind === 'haste') badge.textContent = '↑加速';
       else badge.innerHTML = ico('bolt') + '触发';
@@ -953,22 +990,40 @@
 
     var evs = b.events || [];
     var nowMs = Date.now();
-    if (evs.length > seenEventCount) {
-      var freshE = evs.slice(seenEventCount);
-      seenEventCount = evs.length;
-      freshE.slice(-3).forEach(function (ev) {
+    var freshE = evs.filter(function (ev) { return (ev.seq || 0) > seenEventSeq; });
+    if (freshE.length > 0) {
+      seenEventSeq = Math.max(seenEventSeq, Number(freshE[freshE.length - 1].seq || 0));
+
+      var fxPriority = { combo: 10, summon: 9, pulse_prep: 8, pulse_cash: 8, addon: 7, prep_up: 6, guest_in: 5, cold_up: 5, overtime: 5, heat: 5, charge: 4, haste: 3, tip: 2 };
+      var bySource = {};
+      freshE.forEach(function (ev) {
+        if (!ev.source || ev.source === ev.target || ev.kind === 'crit') return;
+        var prev = bySource[ev.source];
+        var pCur = fxPriority[ev.kind] || 1;
+        var pPrev = prev ? (fxPriority[prev.kind] || 1) : -1;
+        if (!prev || pCur > pPrev || (pCur === pPrev && !ev.fxOnly && prev.fxOnly)) {
+          bySource[ev.source] = ev;
+        }
+      });
+      Object.keys(bySource).forEach(function (sourceId) {
+        var ev = bySource[sourceId];
+        var bypassSrc = ev.kind === 'summon' || ev.kind === 'combo' || ev.kind === 'pulse_prep' || ev.kind === 'pulse_cash' || ev.kind === 'addon';
+        var srcKey = 'src:' + sourceId;
+        if (!bypassSrc && nowMs - (lastProcAt[srcKey] || 0) < 180) return;
+        lastProcAt[srcKey] = nowMs;
+        triggerLinkFx(sourceId, ev.target, ev.kind, ev.value, !!ev.fxOnly);
+      });
+
+      freshE.filter(function (ev) { return !ev.fxOnly; }).slice(-3).forEach(function (ev) {
         var bypassThrottle = ev.kind === 'summon' || ev.kind === 'combo' || ev.kind === 'pulse_prep' || ev.kind === 'pulse_cash';
         var throttleKey = ev.source + ':' + ev.kind + '->' + ev.target;
         if (!bypassThrottle && nowMs - (lastProcAt[throttleKey] || 0) < 260) return;
         lastProcAt[throttleKey] = nowMs;
-        if (ev.source !== ev.target && ev.kind !== 'crit') {
-          triggerLinkFx(ev.source, ev.target, ev.kind, ev.value);
-        }
         spawnZapOnLane(ev.target, ev);
         if (Sfx && ev.kind === 'charge') Sfx.playCharge();
       });
-    } else if (evs.length < seenEventCount) {
-      seenEventCount = evs.length;
+    } else if (Number(b.eventSeq || 0) < seenEventSeq) {
+      seenEventSeq = Number(b.eventSeq || 0);
     }
   }
 
@@ -1017,7 +1072,7 @@
               '</div>' +
               '<div class="receipt-dash"></div>' +
               '<div class="tabs" style="width:100%">' +
-                btn('查看账单明细', 'bill', {}, 'quiet') +
+                btn('饮品营收排行', 'bill', {}, 'quiet') +
                 btn('经营记录', 'history', {}, 'quiet') +
               '</div>' +
             '</div>' +
@@ -1660,7 +1715,7 @@
       page: 0,
       tab: 'base',
       filter: (type === 'roster' || type === 'collection') ? filter : '饮品',
-      expandedReceipt: -1,
+      expandedReceipt: null,
       chooseKw: null,
       selectedHistIdx: type === 'history' ? Math.max(0, hl.length - 1) : -1
     };
@@ -1912,26 +1967,112 @@
         (state.next_caps ? '<div class="note-box" style="background:#dff7e7"><b>扩店后 Lv.' + (state.store + 1) + '</b><br>饮品 ' + state.next_caps[0] + ' · 员工 ' + state.next_caps[1] + ' · 设备 ' + state.next_caps[2] + '</div>' : '') +
         (state.expand ? btn('花费 ' + money(state.expand) + ' 扩店', 'expand', {}, 'primary', state.cash < state.expand) : '<p style="text-align:center;font-weight:800">已达最高容量！</p>');
     } else if (type === 'bill') {
-      title = '今日账单（点击展开明细）';
+      tone = 'tone-green';
+      titleIcon = ico('coin');
+      title = '今日营收贡献';
       var list = (state.business && state.business.receipts) || state.lastReceipts || [];
-      var qNames = { normal: '普通', satisfied: '满意', perfect: '完美' };
-      body = pagesHtml(list.map(function (r, idx) { return { r: r, idx: idx }; }), 5, function (item) {
-        var r = item.r, isOpen = frame.expandedReceipt === item.idx;
-        return '<div class="receipt-item">' +
-          '<button type="button" class="receipt-toggle" data-action="toggleReceipt" data-arg="' + E(JSON.stringify({ idx: item.idx })) + '">' +
-            '<div><b>' + E(nameOf(r.drink)) + ' ×' + r.cups + (r.crit ? ' ' + ico('crit') : '') + (r.overtime ? ' ' + ico('moon') : '') + '</b><br><small style="font-weight:800">' + qNames[r.quality] + '评价 · 点看拆分</small></div>' +
-            '<b style="font-size:15px">' + money(r.amount) + ' ' + ico(isOpen ? 'chev_up' : 'chev_down') + '</b>' +
-          '</button>' +
-          (isOpen
-            ? '<div class="receipt-detail">' +
-                '<span>基础杯价合计</span><b>' + money(r.cups_amount) + '</b>' +
-                '<span>评价奖金（' + qNames[r.quality] + '）</span><b>' + (r.rating_bonus >= 0 ? '+' : '') + money(r.rating_bonus) + '</b>' +
-                '<span>卡牌/镇店之宝/奇遇加成</span><b>' + (r.extra >= 0 ? '+' : '') + money(r.extra) + '</b>' +
-                (r.crit ? '<span>加速暴击</span><b>已翻倍 ' + ico('crit') + '</b>' : '') +
-              '</div>'
-            : '') +
-        '</div>';
-      }, frame.page);
+      var byDrink = {};
+      function ensureDrinkRow(id) {
+        if (!byDrink[id]) {
+          byDrink[id] = {
+            id: id,
+            revenue: 0,
+            orders: 0,
+            cups: 0,
+            perfect: 0,
+            cupsAmount: 0,
+            ratingBonus: 0,
+            extra: 0,
+            crits: 0
+          };
+        }
+        return byDrink[id];
+      }
+      ((state.active && state.active['饮品']) || []).forEach(function (id) {
+        ensureDrinkRow(id);
+      });
+      var totalRev = 0, totalOrders = 0, totalCups = 0, totalPerfect = 0;
+      list.forEach(function (r) {
+        if (!r || !r.drink) return;
+        var row = ensureDrinkRow(r.drink);
+        var amt = Number(r.amount || 0);
+        row.revenue += amt;
+        row.orders += 1;
+        row.cups += Number(r.cups || 0);
+        if (r.quality === 'perfect') { row.perfect += 1; totalPerfect += 1; }
+        row.cupsAmount += Number(r.cups_amount || 0);
+        row.ratingBonus += Number(r.rating_bonus || 0);
+        row.extra += Number(r.extra || 0);
+        if (r.crit) row.crits += 1;
+        totalRev += amt;
+        totalOrders += 1;
+        totalCups += Number(r.cups || 0);
+      });
+      var rows = Object.keys(byDrink).map(function (id) { return byDrink[id]; });
+      rows.sort(function (a, b) {
+        if (b.revenue !== a.revenue) return b.revenue - a.revenue;
+        if (b.cups !== a.cups) return b.cups - a.cups;
+        if (b.orders !== a.orders) return b.orders - a.orders;
+        return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+      });
+      var overallPerfPct = totalOrders > 0 ? Math.round((totalPerfect * 100) / totalOrders) : 0;
+      var maxRev = Math.max(1, rows.length ? rows[0].revenue : 1);
+      if (!rows.length) {
+        body = '<div class="note-box" style="text-align:center">今日暂无饮品营收记录。</div>';
+      } else {
+        body =
+          '<div class="bill-summary">' +
+            '<div class="bill-sum-chip mint"><small>总收入</small><b>' + money(totalRev) + '</b></div>' +
+            '<div class="bill-sum-chip"><small>出杯 / 订单</small><b>' + totalCups + '杯 · ' + totalOrders + '单</b></div>' +
+            '<div class="bill-sum-chip gold"><small>完美率</small><b>' + (totalOrders > 0 ? overallPerfPct + '%' : '—') + '</b></div>' +
+          '</div>' +
+          '<div class="bill-bars">' +
+            rows.map(function (row, idx) {
+              var c = card(row.id) || { name: nameOf(row.id), line: '纯茶' };
+              var th = themeFor(c);
+              var lv = (state.owned && state.owned[row.id]) || 1;
+              var isOpen = frame.expandedReceipt === row.id;
+              var barPct = row.revenue > 0 ? Math.max(4, Math.round((row.revenue / maxRev) * 100)) : 0;
+              var sharePct = totalRev > 0 ? Math.round((row.revenue * 100) / totalRev) : 0;
+              var perfPct = row.orders > 0 ? Math.round((row.perfect * 100) / row.orders) : 0;
+              var avgAmt = row.orders > 0 ? Math.round(row.revenue / row.orders) : 0;
+              var metaText = row.orders > 0
+                ? (row.orders + '单 · ' + row.cups + '杯 · 均单 ' + money(avgAmt) + ' · 完美 ' + perfPct + '%' + (row.crits > 0 ? ' · 暴击×' + row.crits : ''))
+                : '暂未成交 · 暂无收入';
+              var innerTop =
+                '<div class="bill-drink-top">' +
+                  '<div class="bill-drink-id">' +
+                    '<span class="bill-thumb ' + th.burst + '">' + artImg(row.id) + '</span>' +
+                    '<span class="bill-name-wrap">' +
+                      '<span class="bill-name-line"><b>' + E(c.name) + '</b><span class="lv-pill ' + th.cls + '">Lv.' + lv + '</span>' + (idx === 0 && row.revenue > 0 ? '<span class="bill-mvp-pill">' + ico('star') + ' MVP</span>' : '') + '</span>' +
+                    '</span>' +
+                  '</div>' +
+                  '<div class="bill-drink-val">' +
+                    '<b class="bill-rev-num">' + money(row.revenue) + '</b>' +
+                    '<span class="bill-pct-pill ' + th.cls + '">' + sharePct + '%</span>' +
+                    (row.orders > 0 ? ico(isOpen ? 'chev_up' : 'chev_down') : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="bill-bar-track"><div class="bill-bar-fill ' + th.cls + '" style="width:' + barPct + '%"></div></div>' +
+                '<div class="bill-drink-meta">' + E(metaText) + '</div>';
+              return (
+                '<div class="bill-drink-card' + (row.orders === 0 ? ' is-zero' : '') + '">' +
+                  (row.orders > 0
+                    ? '<button type="button" class="bill-drink-btn" data-action="toggleReceipt" data-arg="' + E(JSON.stringify({ id: row.id })) + '">' + innerTop + '</button>'
+                    : '<div class="bill-drink-btn static">' + innerTop + '</div>') +
+                  (isOpen && row.orders > 0
+                    ? '<div class="receipt-detail">' +
+                        '<span>基础杯价合计</span><b>' + money(row.cupsAmount) + '</b>' +
+                        '<span>评价奖金合计</span><b>' + (row.ratingBonus >= 0 ? '+' : '') + money(row.ratingBonus) + '</b>' +
+                        '<span>卡牌/镇店之宝/奇遇加成</span><b>' + (row.extra >= 0 ? '+' : '') + money(row.extra) + '</b>' +
+                        (row.crits > 0 ? '<span>加速暴击次数</span><b>' + row.crits + ' 次 ' + ico('crit') + '</b>' : '') +
+                      '</div>'
+                    : '') +
+                '</div>'
+              );
+            }).join('') +
+          '</div>';
+      }
     } else if (type === 'history') {
       tone = 'tone-green';
       title = '本轮经营记录';
@@ -2019,8 +2160,21 @@
       kinds.forEach(function (k) {
         (state.active[k] || []).forEach(function (id) { prevActiveAll[id] = true; });
       });
+      var buySlot = action === 'buy' && arg ? arg.slot : -1;
+      var buyId = (buySlot >= 0 && state.shop && state.shop[buySlot]) || null;
+      var prevOwn = buyId ? (state.owned[buyId] || 0) : 0;
       var next = Core.command(state, action, arg || {});
       state = next;
+      if (action === 'buy' && buyId) {
+        soldShopDay = state.day;
+        soldShopSlots[buySlot] = {
+          id: buyId,
+          wasOwned: prevOwn > 0,
+          newLv: (state.owned && state.owned[buyId]) || (prevOwn + 1)
+        };
+      } else if (['refresh', 'start', 'new', 'continue', 'pay'].indexOf(action) >= 0) {
+        soldShopSlots = {};
+      }
 
       if (Sfx) {
         if (action === 'buy') Sfx.playBuy();
@@ -2183,7 +2337,7 @@
     }
     var frame = topModal();
     if (action === 'toggleReceipt') {
-      if (frame) frame.expandedReceipt = frame.expandedReceipt === arg.idx ? -1 : arg.idx;
+      if (frame) frame.expandedReceipt = frame.expandedReceipt === arg.id ? null : arg.id;
       if (Sfx) Sfx.playClick();
       return renderModal();
     }

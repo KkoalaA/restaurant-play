@@ -5015,6 +5015,392 @@ button.coin-badge:active {
   font-size: 13px;
 }
 
+/* ---------- Business 4-drink single-screen fit (1A) & vivid support proc flash ---------- */
+.business .support-tray {
+  gap: 5px;
+}
+
+.business .support-row,
+.business .support-card,
+.business .support-slot {
+  min-height: clamp(54px, 7.2vh, 64px);
+}
+
+.business .support-card,
+.business .support-slot {
+  padding: 3px 4px 2px;
+}
+
+.business .support-card img {
+  width: clamp(34px, 4.6vh, 42px);
+  height: clamp(34px, 4.6vh, 42px);
+}
+
+.business .support-card.proc {
+  background: var(--yellow-zap) !important;
+  box-shadow: 0 0 0 2.5px var(--ink), 0 0 12px rgba(255, 233, 59, 0.85), 0 4px 0 var(--ink);
+}
+
+.biz-drinks.count-4,
+.biz-drinks.count-5 {
+  gap: 4px;
+}
+
+.biz-drinks.count-4 .lane-card,
+.biz-drinks.count-5 .lane-card {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 74px;
+  max-height: 94px;
+  padding: 4px 7px;
+  gap: 7px;
+}
+
+.biz-drinks.count-4 .lane-art-col,
+.biz-drinks.count-5 .lane-art-col {
+  width: clamp(50px, 6.8vh, 58px);
+  height: clamp(50px, 6.8vh, 58px);
+  flex: 0 0 clamp(50px, 6.8vh, 58px);
+  min-height: 50px;
+  max-height: 58px;
+}
+
+.biz-drinks.count-4 .lane-body,
+.biz-drinks.count-5 .lane-body {
+  gap: 3px;
+}
+
+.biz-drinks.count-4 .lane-head,
+.biz-drinks.count-5 .lane-head {
+  height: 21px;
+  min-height: 21px;
+  max-height: 21px;
+}
+
+.biz-drinks.count-4 .lane-name b,
+.biz-drinks.count-5 .lane-name b {
+  font-size: 13px;
+}
+
+.biz-drinks.count-4 .bar-wrap,
+.biz-drinks.count-5 .bar-wrap {
+  height: clamp(14px, 2vh, 17px);
+}
+
+.biz-drinks.count-4 .order-row,
+.biz-drinks.count-5 .order-row {
+  height: 23px;
+  min-height: 23px;
+  max-height: 23px;
+}
+
+.biz-drinks.count-4 .order-token,
+.biz-drinks.count-5 .order-token {
+  height: 22px;
+  font-size: 11px;
+  padding: 1px 5px 1px 2px;
+}
+
+@media (max-height: 700px) {
+  .business .support-row,
+  .business .support-card,
+  .business .support-slot {
+    min-height: 48px;
+  }
+  .business .support-card img {
+    width: 28px;
+    height: 28px;
+  }
+  .biz-drinks.count-4 .lane-card,
+  .biz-drinks.count-5 .lane-card {
+    min-height: 68px;
+    max-height: 82px;
+    padding: 3px 6px;
+  }
+  .biz-drinks.count-4 .lane-art-col,
+  .biz-drinks.count-5 .lane-art-col {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    min-height: 46px;
+    max-height: 46px;
+  }
+}
+
+/* ---------- Prep sold-out card ghost + tilted pop stamp (2A) ---------- */
+.prep-scroll .shop-card.sold {
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 248, 232, 0.42);
+  border: 2px dashed rgba(31, 27, 22, 0.42);
+  box-shadow: inset 0 2px 6px rgba(31, 27, 22, 0.12);
+  overflow: hidden;
+  padding: 6px;
+}
+
+.shop-sold-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  opacity: 0.34;
+  filter: saturate(0.45);
+  pointer-events: none;
+}
+
+.sold-stamp {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #ffece6;
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.15;
+  box-shadow: 0 2px 0 var(--ink);
+  transform: rotate(-6deg);
+  white-space: nowrap;
+}
+
+.sold-stamp.is-upg {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.sold-stamp .ui-ico {
+  width: 12px;
+  height: 12px;
+}
+
+.sold-sub {
+  position: relative;
+  z-index: 2;
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(31, 27, 22, 0.56);
+  margin-top: 4px;
+}
+
+/* ---------- Today's bill drink revenue contribution horizontal bars ---------- */
+.bill-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.bill-sum-chip {
+  background: var(--cream-2);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 5px 6px;
+  box-shadow: 0 2px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.bill-sum-chip.mint { background: #dcfce7; }
+.bill-sum-chip.gold { background: #fff4b8; }
+
+.bill-sum-chip small {
+  font-size: 11px;
+  font-weight: 800;
+  opacity: 0.72;
+}
+
+.bill-sum-chip b {
+  font-size: 13px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bill-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bill-drink-card {
+  background: var(--cream-2);
+  border: 2.2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 0 2.5px 0 var(--ink);
+  overflow: hidden;
+}
+
+.bill-drink-card.is-zero {
+  opacity: 0.68;
+}
+
+.bill-drink-btn {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.bill-drink-btn.static {
+  cursor: default;
+}
+
+.bill-drink-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+
+.bill-drink-id {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+
+.bill-thumb {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border: 1.8px solid var(--ink);
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  overflow: hidden;
+}
+
+.bill-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bill-name-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.bill-name-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.bill-name-line b {
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.bill-mvp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 5px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.bill-mvp-pill .ui-ico {
+  width: 10px;
+  height: 10px;
+}
+
+.bill-drink-val {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.bill-rev-num {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.bill-pct-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.15;
+  background: #ece7d8;
+}
+
+.bill-pct-pill.tea { background: #dff4b8; }
+.bill-pct-pill.milk { background: #ffe4bd; }
+.bill-pct-pill.fruit { background: #edd9ff; }
+
+.bill-drink-val .ui-ico {
+  width: 14px;
+  height: 14px;
+}
+
+.bill-bar-track {
+  width: 100%;
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: rgba(31, 27, 22, 0.08);
+  overflow: hidden;
+}
+
+.bill-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #98c973, #5eaa3b);
+  transition: width 0.25s ease-out;
+}
+
+.bill-bar-fill.tea { background: linear-gradient(90deg, #a7e05a, #58a62a); }
+.bill-bar-fill.milk { background: linear-gradient(90deg, #ffbe5e, #e87a1e); }
+.bill-bar-fill.fruit { background: linear-gradient(90deg, #cfa0ff, #8b47e6); }
+
+.bill-drink-meta {
+  font-size: 11px;
+  font-weight: 800;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+
+.bill-drink-card .receipt-detail {
+  margin: 0;
+  border-top: 2px dashed rgba(31, 27, 22, 0.25);
+  border-radius: 0;
+  background: rgba(255, 248, 232, 0.7);
+}
+
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
