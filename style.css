@@ -4778,18 +4778,24 @@ body {
   color: #4c1d95;
 }
 
-.gear-arch-pill {
-  display: inline-flex;
-  align-items: center;
-  margin-left: 4px;
-  padding: 1px 6px;
-  border: 1.8px solid var(--ink);
-  border-radius: 999px;
-  background: var(--yellow-zap);
-  color: var(--ink);
-  font-size: 11px;
+.detail-base-txt {
+  margin: 4px 0;
+  font-size: 13px;
+  line-height: 1.48;
+  font-weight: 800;
+}
+
+.dyn-val {
+  display: inline-block;
+  padding: 0 4px;
+  margin: 0 1px;
+  border-radius: 5px;
+  background: #ffe97a;
+  color: #1f1b16;
+  border: 1.5px solid #1f1b16;
   font-weight: 900;
-  line-height: 1.2;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Extra compact prep layout for short phone viewports (e.g. 375x667) */
