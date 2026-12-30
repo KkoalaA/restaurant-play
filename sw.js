@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE_NAME = 'street-tea-pwa-35a3ff6f';
+var CACHE_NAME = 'street-tea-pwa-d4986604';
 var PRECACHE_URLS = [
   './',
   './index.html',

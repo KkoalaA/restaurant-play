@@ -542,7 +542,6 @@
   }
 
   function orderTokenHtml(o, isHead, isNew) {
-    var left = Math.max(0, o.cups - (o.done || 0));
     var q = o.estQuality || 'normal';
     var lineCls = o.reqLine === '纯茶' ? 'tea' : (o.reqLine === '奶茶' ? 'milk' : 'fruit');
     var lineShort = o.reqLine ? o.reqLine[0] : '茶';
@@ -564,7 +563,7 @@
     return (
       '<button type="button" class="order-token q-' + E(q) + (isHead ? ' head' : '') + (isNew ? ' entering' : '') + '" data-action="order" data-arg="' + E(JSON.stringify(arg)) + '">' +
         '<span class="order-avatar ' + (o.student ? 'student' : '') + '">' + (o.student ? '学' : '客') + '</span>' +
-        '<b>' + left + '杯</b>' +
+        '<b>' + o.cups + '杯</b>' +
         '<span class="order-line ' + lineCls + '">' + lineShort + '</span>' +
         '<span class="order-lv">L' + o.grade + '</span>' +
       '</button>'
@@ -936,7 +935,7 @@
 
       var ordersEl = laneEl.querySelector('[data-orders="' + id + '"]');
       if (ordersEl) {
-        var sig = orders.map(function (o) { return o.id + ':' + (o.cups - o.done) + ':' + o.estQuality; }).join('|') + ':' + (b.waiting === 0 ? '0' : '1');
+        var sig = orders.map(function (o) { return o.id + ':' + o.cups + ':' + o.estQuality; }).join('|') + ':' + (b.waiting === 0 ? '0' : '1');
         if (bizOrderSig[id] !== sig) {
           bizOrderSig[id] = sig;
           ordersEl.innerHTML = orders.length
@@ -1294,8 +1293,8 @@
     { k: '充能', cls: 'y', desc: '让进度条立刻往前推进对应秒数的正常制作进度（不是延长营业时间）。' },
     { k: '加速', cls: 'blue', desc: '接下来指定秒数内制作速度提高 +50%，重复触发只延长时长。' },
     { k: '备料', cls: 'purple', desc: '果茶每出 1 杯获得 1 份（基础上限 3 份，有「鲜果冷库」为 5 份）。满 3 份即视为「满料」（上限 5 份时同样生效）。每份减少 10% 基础制作时间，下杯生效，默认每日清空。' },
-    { k: '糖浆', cls: 'coral', desc: '「三熬黑糖」专属：每累计出杯 3 次攒 1 份糖浆，让后续杯杯价 +45%（至少 +¥5）。' },
-    { k: '蓄冷', cls: 'blue', desc: '「蓄冷待机柜」专属：开张各蓄冷 1 层，空闲 1 秒（仅 1 单时 0.7 倍速，每交 3 单自动蓄冷）再蓄冷 1 层；新单开做消耗 1 层充能 1 秒，本杯「冷萃特调」必完美且基础杯价 +35%。' },
+    { k: '糖浆', cls: 'coral', desc: '「三熬黑糖」专属：每累计出杯 3 次攒 1 份糖浆；下 1 杯消耗 1 份成为「糖浆杯」，杯价 +45%（至少 +¥5）。' },
+    { k: '蓄冷', cls: 'blue', desc: '「蓄冷待机柜」专属：开张各蓄冷 1 层；空闲 1 秒蓄满 1 层，仅排 1 单时按 70% 速度蓄冷，每交 3 单推进 60% 进度。新单消耗 1 层充能 1 秒，本杯必完美且基础杯价 +35%。' },
     { k: '热机', cls: 'coral', desc: '「高速摇茶机」专属：加速中连续出杯会叠加热机层数，每层杯价 +¥1（基础上限 5 层）；非加速出杯或进入空闲时清零。' },
     { k: '连击', cls: 'y', desc: '「联动操作台」专属：3 秒内全店累计出满 4 杯触发 1 次连击，基础奖赏 +¥6 并为所有制作中饮品充能 0.35 秒。' },
     { k: '利息', cls: 'y', desc: '开张前备店留存的现金，每满 ¥100 在打烊时额外获 ¥5 利息（5%），单日上限 ¥100。' },
@@ -1404,7 +1403,7 @@
           '</div>' +
           '<div class="guide-anno-grid">' +
             '<div class="guide-anno"><span class="guide-anno-tick"></span><b>身份</b><small>学 / 客</small></div>' +
-            '<div class="guide-anno"><span class="guide-anno-tick"></span><b>杯数</b><small>待做杯数</small></div>' +
+            '<div class="guide-anno"><span class="guide-anno-tick"></span><b>杯数</b><small>下单杯数</small></div>' +
             '<div class="guide-anno"><span class="guide-anno-tick"></span><b>品类</b><small>纯 / 奶 / 果</small></div>' +
             '<div class="guide-anno"><span class="guide-anno-tick"></span><b>要求等级</b><small>对比饮品Lv<br>底色=评价</small></div>' +
           '</div>' +
@@ -1505,26 +1504,29 @@
     }
     if (id === 'pearl') {
       var pFlat = add('repeat_price');
-      return '同单第 2 杯起，杯价逐杯叠加 +15%（×1.15 / 1.30 / 1.45）' +
-        (pFlat > 0 ? ('，后续杯再 ' + dynVal('+¥' + pFlat, true)) : '') + '。';
+      return '同单第 2 杯起，杯价逐杯叠加 +15%' +
+        (pFlat > 0 ? ('，第 2 杯起再 ' + dynVal('+¥' + pFlat, true)) : '') + '。';
     }
     if (id === 'cream') {
       var cFlat = add('milk_price');
       var cMult = Math.round(add('milk_cup_mult') * 100);
-      return '顾客点奶茶时，每杯杯价 +' + dynVal((20 + cMult) + '%', cMult !== 0) +
-        '（至少 +¥3' + (cFlat > 0 ? ('，再 ' + dynVal('+¥' + cFlat, true)) : '') + '）。';
+      return '顾客想喝奶茶时，每杯杯价 +20%（至少 +¥3' +
+        (cFlat > 0 ? ('，再 ' + dynVal('+¥' + cFlat, true)) : '') + '）' +
+        (cMult > 0 ? ('，并额外 ' + dynVal('+' + cMult + '%', true)) : '') + '。';
     }
     if (id === 'brown') {
       var bFlat = add('syrup_price');
       var bMult = Math.round(add('syrup_cup_mult') * 100);
-      return '每累计出杯 3 次攒 1 份糖浆，让后续杯杯价 +' + dynVal((45 + bMult) + '%', bMult !== 0) +
-        '（至少 +¥5' + (bFlat > 0 ? ('，再 ' + dynVal('+¥' + bFlat, true)) : '') + '）。';
+      return '每累计出杯 3 次攒 1 份糖浆；下 1 杯消耗 1 份成为「糖浆杯」，杯价 +45%（至少 +¥5' +
+        (bFlat > 0 ? ('，再 ' + dynVal('+¥' + bFlat, true)) : '') + '）' +
+        (bMult > 0 ? ('，并额外 ' + dynVal('+' + bMult + '%', true)) : '') + '。';
     }
     if (id === 'grape') {
       var gFlat = add('full_prep_price');
       var gMult = Math.round(add('full_prep_mult') * 100);
-      return '满料（备料 ≥3 份）时，每杯杯价 +' + dynVal((25 + gMult) + '%', gMult !== 0) +
-        '（至少 +¥4' + (gFlat > 0 ? ('，再 ' + dynVal('+¥' + gFlat, true)) : '') + '）。';
+      return '满料时，每杯杯价 +25%（至少 +¥4' +
+        (gFlat > 0 ? ('，再 ' + dynVal('+¥' + gFlat, true)) : '') + '）' +
+        (gMult > 0 ? ('，并额外 ' + dynVal('+' + gMult + '%', true)) : '') + '。';
     }
     if (id === 'lemon') {
       var lCh = 1.5 + add('spend_charge');
@@ -1532,7 +1534,7 @@
       var lCost = p.spend_cost !== undefined ? p.spend_cost : Math.max(1, 2 - add('spend_reduction'));
       return '满 3 份备料开做消耗 ' + dynVal(lCost + ' 份', lCost !== 2) +
         '：充能 ' + dynVal(fmtNum(lCh) + ' 秒', lCh !== 1.5) +
-        ' 且本杯杯价 +' + dynVal((25 + lMult) + '%', lMult !== 0) + '。';
+        ' 且本杯杯价 +25%' + (lMult > 0 ? ('，并额外 ' + dynVal('+' + lMult + '%', true)) : '') + '。';
     }
     if (id === 'orange') {
       var oPrep = 1 + add('order_prep');
@@ -1556,13 +1558,13 @@
       var mAll = Math.round(add('all_order_mult') * 100);
       return '每累计出杯 3 次，全店充能 ' + dynVal(fmtNum(mCh) + ' 秒', mCh !== 0.2) +
         ' 并加速 ' + dynVal(fmtNum(mHa) + ' 秒', mHa !== 1.0) +
-        (mAll > 0 ? ('；全店整单收入 ' + dynVal('+' + mAll + '%', true)) : '') + '。';
+        (mAll > 0 ? ('；常驻：全店每笔交单整单收入 ' + dynVal('+' + mAll + '%', true)) : '') + '。';
     }
     if (id === 'prep') {
       var prPrep = 2 + add('fruit_open_prep');
       var prMult = Math.round((0.10 + add('fruit_full_mult')) * 100);
       return '开张所有果茶 +' + dynVal(prPrep + ' 份', prPrep !== 2) +
-        ' 备料；满料果茶杯价 +' + dynVal(prMult + '%', prMult !== 10) + '。';
+        ' 备料；常驻：满料果茶杯价 +' + dynVal(prMult + '%', prMult !== 10) + '。';
     }
     if (id === 'enthusiast') {
       var eHa = 1.2 + add('event_order_self_haste');
@@ -1570,7 +1572,7 @@
       var eAll = Math.round(add('all_order_mult') * 100);
       return '交单：该饮品加速 ' + dynVal(fmtNum(eHa) + ' 秒', eHa !== 1.2) +
         '，并收小费 ' + dynVal('¥' + eTip, own && eTip !== 2) +
-        (eAll > 0 ? ('；全店整单收入 ' + dynVal('+' + eAll + '%', true)) : '') + '。';
+        (eAll > 0 ? ('；常驻：全店每笔交单整单收入 ' + dynVal('+' + eAll + '%', true)) : '') + '。';
     }
     if (id === 'service') {
       var svMult = Math.round((0.18 + add('service_perfect_mult')) * 100);
@@ -1583,7 +1585,7 @@
       var prOpen = prBase + Math.trunc(add('open_guests'));
       var prOrd = Math.round(add('guest_order_mult') * 100);
       return '开张多招来 ' + dynVal(prOpen + ' 位', own && prOpen !== 2) + ' 顾客' +
-        (prOrd > 0 ? ('；招来新客整单收入 ' + dynVal('+' + prOrd + '%', true)) : '') + '。';
+        (prOrd > 0 ? ('；常驻：红人招来的顾客交单时整单收入 ' + dynVal('+' + prOrd + '%', true)) : '') + '。';
     }
     if (id === 'sales') {
       var saPct = Math.min(100, Math.round((0.25 + add('addon_chance')) * 100));
@@ -1604,7 +1606,7 @@
     if (id === 'cooler') {
       var coCh = 1 + add('ready_charge');
       var coPct = Math.round((0.35 + add('cold_brew_bonus')) * 100);
-      return '开张各蓄冷 1 层，空闲 1 秒（单队列 0.7 倍速，且每交 3 单自动蓄冷）再蓄冷 1 层；新单消耗 1 层充能 ' +
+      return '开张各蓄冷 1 层；空闲 1 秒、仅排 1 单时缓慢蓄冷、或每交 3 单均可再蓄冷。新单消耗 1 层蓄冷：充能 ' +
         dynVal(fmtNum(coCh) + ' 秒', coCh !== 1) +
         '，本杯必完美且杯价 +' + dynVal(coPct + '%', coPct !== 35) + '。';
     }
@@ -1619,12 +1621,8 @@
     if (id === 'batch') {
       var baCh = 0.8 + add('repeat_charge');
       var baStep = Math.round((0.20 + add('batch_step_add')) * 100);
-      var s2 = (1 + baStep / 100).toFixed(2).replace(/\.?0+$/, '');
-      var s3 = (1 + (baStep * 2) / 100).toFixed(2).replace(/\.?0+$/, '');
-      var s4 = (1 + (baStep * 3) / 100).toFixed(2).replace(/\.?0+$/, '');
       return '同单第 2 杯起开做充能 ' + dynVal(fmtNum(baCh) + ' 秒', baCh !== 0.8) +
-        '，且杯价逐杯叠加 +' + dynVal(baStep + '%', baStep !== 20) +
-        '（第 2/3/4 杯分别为 ×' + s2 + ' / ' + s3 + ' / ' + s4 + '）。';
+        '，且杯价逐杯叠加 +' + dynVal(baStep + '%', baStep !== 20) + '。';
     }
     if (id === 'starter') {
       var stHa = 0.8 + add('single_haste');
@@ -1991,7 +1989,7 @@
           liveNote = '<div class="note-box" style="background:#dff3ff;font-size:12.5px">当前已蓄冷 <b>' + Number(arg.ready) + '/' + Number(arg.cap || 1) + '</b> 层' +
             (arg.deep ? '（深冷加强）' : '') + '，新单开做立刻充能 <b>+' + Number(arg.charge || 1) + ' 秒</b>，本杯必出完美且杯价 <b>+' + cbPct + '%</b>。</div>';
         } else {
-          liveNote = '<div class="note-box" style="background:#eef8ff;font-size:12.5px">正在蓄冷中：空闲 1 秒（仅 1 单时 0.7 倍速、每交 3 单亦自动蓄冷）即可蓄冷就绪。</div>';
+          liveNote = '<div class="note-box" style="background:#eef8ff;font-size:12.5px">正在蓄冷中：空闲 1 秒蓄满 1 层；仅排 1 单时按 70% 速度蓄冷，每交 3 单推进 60% 进度。</div>';
         }
       } else if (arg.k === '热机' && Number(arg.streak || 0) > 0) {
         var sCap = (state.business && state.business.shakerCap) || 5;
@@ -2254,7 +2252,7 @@
       var effG = Number(arg.effGrade || arg.lineLevel || 1);
       var overG = Math.min(4, Math.floor(Math.max(0, effG - Number(arg.grade || 1)) / 2));
       body =
-        '<div class="note-box"><b>' + ico(arg.student ? 'student' : 'guest') + ' ' + (arg.student ? '学生顾客' : '街坊顾客') + '</b> · 待做 <b>' + Math.max(0, arg.cups - arg.done) + ' 杯</b>' +
+        '<div class="note-box"><b>' + ico(arg.student ? 'student' : 'guest') + ' ' + (arg.student ? '学生顾客' : '街坊顾客') + '</b> · 下单 <b>' + arg.cups + ' 杯</b>' + (arg.done > 0 ? '（已完成 ' + arg.done + ' 杯）' : '') +
           (arg.student ? '<br><small>部分员工（如学生兼职）对学生顾客有额外加成。</small>' : '') +
         '</div>' +
         '<div class="rule-formula">' +
