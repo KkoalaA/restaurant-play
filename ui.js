@@ -77,6 +77,151 @@
   var soldShopSlots = {};
   var soldShopDay = 0;
 
+  var META_KEY = 'tea-pwa-meta-v1';
+  var PREFS_KEY = 'tea-pwa-prefs-v1';
+  var GAME_VER = 'v1.8';
+
+  function defaultMeta() {
+    return {
+      runs: 0,
+      wins: 0,
+      bestRunIncome: 0,
+      bestDayIncome: 0,
+      totalCups: 0,
+      totalOrders: 0,
+      seenCards: {},
+      seenRelics: {},
+      recentRuns: [],
+      recordedRunKey: '',
+      lastRunBest: false
+    };
+  }
+
+  function loadMeta() {
+    var base = defaultMeta();
+    try {
+      var raw = global.localStorage && global.localStorage.getItem(META_KEY);
+      if (!raw) return base;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return base;
+      return Object.assign(base, parsed, {
+        seenCards: (parsed.seenCards && typeof parsed.seenCards === 'object') ? parsed.seenCards : {},
+        seenRelics: (parsed.seenRelics && typeof parsed.seenRelics === 'object') ? parsed.seenRelics : {},
+        recentRuns: Array.isArray(parsed.recentRuns) ? parsed.recentRuns.slice(0, 10) : []
+      });
+    } catch (e) {
+      return base;
+    }
+  }
+
+  function saveMeta() {
+    try {
+      if (global.localStorage) global.localStorage.setItem(META_KEY, JSON.stringify(meta));
+    } catch (e) {}
+  }
+
+  function clearMeta() {
+    meta = defaultMeta();
+    try {
+      if (global.localStorage) global.localStorage.removeItem(META_KEY);
+    } catch (e) {}
+  }
+
+  function loadPrefs() {
+    var base = { reducedFx: false };
+    try {
+      var raw = global.localStorage && global.localStorage.getItem(PREFS_KEY);
+      if (!raw) return base;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return base;
+      return { reducedFx: !!parsed.reducedFx };
+    } catch (e) {
+      return base;
+    }
+  }
+
+  function savePrefs() {
+    try {
+      if (global.localStorage) global.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+    } catch (e) {}
+  }
+
+  function applyPrefs() {
+    if (document.body) {
+      document.body.classList.toggle('reduced-fx', !!(prefs && prefs.reducedFx));
+    }
+  }
+
+  var meta = loadMeta();
+  var prefs = loadPrefs();
+  applyPrefs();
+
+  function collectionCount() {
+    var cardMax = (catalog && catalog.cards ? catalog.cards.length : 23);
+    var relicMax = (Core && Core.relics ? Core.relics.length : 12);
+    var cardsSeen = 0;
+    var relicsSeen = 0;
+    Object.keys((meta && meta.seenCards) || {}).forEach(function (id) {
+      if (card(id)) cardsSeen += 1;
+    });
+    Object.keys((meta && meta.seenRelics) || {}).forEach(function (id) {
+      if ((Core.relics || []).some(function (r) { return r.id === id; })) relicsSeen += 1;
+    });
+    return { cards: cardsSeen, cardMax: cardMax, relics: relicsSeen, relicMax: relicMax, total: cardsSeen + relicsSeen, max: cardMax + relicMax };
+  }
+
+  function syncMetaFromState(s) {
+    if (!s) return;
+    var dirty = false;
+    Object.keys(s.owned || {}).forEach(function (id) {
+      var lv = Number(s.owned[id] || 0);
+      if (lv > 0 && lv > Number(meta.seenCards[id] || 0)) {
+        meta.seenCards[id] = lv;
+        dirty = true;
+      }
+    });
+    (s.relics || []).forEach(function (id) {
+      if (!meta.seenRelics[id]) {
+        meta.seenRelics[id] = 1;
+        dirty = true;
+      }
+    });
+    (s.history || []).forEach(function (r) {
+      var inc = Math.round(Number(r && r.income || 0));
+      if (inc > meta.bestDayIncome) {
+        meta.bestDayIncome = inc;
+        dirty = true;
+      }
+    });
+    if (s.phase === 'won' || s.phase === 'lost') {
+      var hist = s.history || [];
+      var runInc = hist.reduce(function (n, r) { return n + Math.round(Number(r && r.income || 0)); }, 0);
+      var runKey = [s.phase, s.day, hist.length, runInc, (s.relics || []).join(',')].join('|');
+      if (meta.recordedRunKey !== runKey) {
+        meta.recordedRunKey = runKey;
+        meta.runs += 1;
+        if (s.phase === 'won') meta.wins += 1;
+        meta.lastRunBest = runInc > meta.bestRunIncome && runInc > 0;
+        if (runInc > meta.bestRunIncome) meta.bestRunIncome = runInc;
+        meta.totalCups += hist.reduce(function (n, r) { return n + Math.round(Number(r && r.cups || 0)); }, 0);
+        meta.totalOrders += hist.reduce(function (n, r) { return n + Math.round(Number(r && r.orders || 0)); }, 0);
+        (s.relics || []).forEach(function (id) { meta.seenRelics[id] = Number(meta.seenRelics[id] || 0) + 1; });
+        var lineup = ((s.active && s.active['饮品']) || []).slice(0, 4);
+        meta.recentRuns.unshift({
+          won: s.phase === 'won',
+          days: hist.length || s.day,
+          income: runInc,
+          drinks: lineup,
+          relics: (s.relics || []).length,
+          at: Date.now()
+        });
+        meta.recentRuns = meta.recentRuns.slice(0, 10);
+        dirty = true;
+      }
+    }
+    if (dirty) saveMeta();
+  }
+
   function onceTip(key, message) {
     var k = 'tea-pwa-tip-' + key;
     try {
@@ -331,31 +476,67 @@
   }
 
   function renderTitle() {
+    syncMetaFromState(state);
     var progress = hasProgress();
+    var col = collectionCount();
+    var activeDrinks = ((state && state.active && state.active['饮品']) || []).slice(0, 3);
+    var defaults = ['brown', 'jasmine', 'grape'];
+    var showcase = progress && activeDrinks.length ? activeDrinks.slice() : [];
+    for (var di = 0; showcase.length < 3 && di < defaults.length; di += 1) {
+      if (showcase.indexOf(defaults[di]) < 0) showcase.push(defaults[di]);
+    }
+    var slots = [
+      { id: showcase[0], pos: 'left' },
+      { id: showcase[1], pos: 'mid' },
+      { id: showcase[2], pos: 'right' }
+    ];
+    var statusText = progress ? ('经营中 · 第 ' + state.day + ' 天') : '街角开张 · 十六日挑战';
+    var licenseText = meta.runs > 0
+      ? ('通关 ' + meta.wins + ' 次 · 最佳 ' + money(meta.bestRunIncome) + ' · 图鉴 ' + col.total + '/' + col.max)
+      : ('新晋店长 · 图鉴 ' + col.total + '/' + col.max + ' · 点看履历');
+
     var html =
-      '<div class="app-shell">' +
+      '<div class="app-shell title-shell">' +
         '<div class="title-screen">' +
-          '<div class="title-poster">' +
-            '<span class="title-kicker">POP TEA ROGUELITE</span>' +
+          '<div class="shop-awning" aria-hidden="true">' +
+            '<div class="awning-scallops"></div>' +
+          '</div>' +
+          '<div class="title-corner-acts">' +
+            sfxBtn() +
+            btn(ico('settings'), 'settings', {}, 'icon-btn quiet', false, '游戏设置') +
+          '</div>' +
+          '<div class="title-signboard">' +
+            '<span class="title-status-pill' + (progress ? ' live' : '') + '">' + E(statusText) + '</span>' +
             '<h1>街角茶铺</h1>' +
-            '<p>让一间小店，自己运转起来！</p>' +
+            '<p>把一间小店，经营成整条街的爆款！</p>' +
           '</div>' +
-          '<div class="title-collage">' +
-            '<div class="title-cup-sticker left burst-milk">' + artImg('brown') + '</div>' +
-            '<div class="title-cup-sticker mid burst-tea">' + artImg('jasmine') + '</div>' +
-            '<div class="title-cup-sticker right burst-fruit">' + artImg('grape') + '</div>' +
+          '<div class="title-window">' +
+            '<div class="title-collage">' +
+              slots.map(function (it) {
+                var c = card(it.id);
+                var th = themeFor(c);
+                return '<div class="title-cup-sticker ' + it.pos + ' ' + th.burst + '">' + artImg(it.id) + '</div>';
+              }).join('') +
+            '</div>' +
+            '<div class="title-counter-ledge" aria-hidden="true"></div>' +
           '</div>' +
+          '<button type="button" class="title-license" data-action="records">' +
+            '<span class="tl-ico">' + ico('trophy') + '</span>' +
+            '<span class="tl-txt">' + E(licenseText) + '</span>' +
+            '<span class="tl-arrow">' + ico('chev_down') + '</span>' +
+          '</button>' +
           '<div class="title-actions">' +
             (progress
-              ? btn('继续经营 · 第 ' + state.day + ' 天 ' + ico('play'), 'resume', {}, 'primary')
-              : btn('开始开店 ' + ico('play'), 'resume', {}, 'primary')) +
-            '<div class="title-row">' +
-              (progress ? btn('重新开局', 'reset', {}, 'amber') : btn('镇店之宝', 'relicBook', {}, 'amber')) +
-              btn('全卡图鉴', 'collection', {}, 'quiet') +
-              btn('玩法教程', 'help', {}, 'quiet') +
+              ? btn('<span class="title-cta-main">继续经营 · 第 ' + state.day + ' 天 ' + ico('play') + '</span><span class="title-cash-pill">' + money(state.cash) + '</span>', 'resume', {}, 'primary title-cta-btn')
+              : btn('开门营业 ' + ico('play'), 'resume', {}, 'primary')) +
+            '<div class="title-dock">' +
+              btn(ico('book') + '<span>图鉴</span>', 'album', {}, 'amber') +
+              btn(ico('trophy') + '<span>战绩</span>', 'records', {}, 'quiet') +
+              btn(ico('help') + '<span>教程</span>', 'help', {}, 'quiet') +
             '</div>' +
+            (progress ? btn('开启新的一局', 'reset', {}, 'quiet title-new-btn') : '') +
           '</div>' +
-          '<div class="title-foot">23 张卡牌 · 12 件镇店之宝 · 离线可玩 PWA</div>' +
+          '<div class="title-ver">街角茶铺 · ' + E(GAME_VER) + '</div>' +
         '</div>' +
       '</div>';
     app.innerHTML = html;
@@ -673,6 +854,7 @@
   }
 
   function spawnZapOnLane(drinkId, ev) {
+    if (prefs && prefs.reducedFx && ev.kind !== 'crit' && ev.kind !== 'summon' && ev.kind !== 'combo') return;
     var laneEl = app.querySelector('[data-lane="' + drinkId + '"]');
     if (!laneEl) return;
     if (ev.kind === 'charge') {
@@ -1213,8 +1395,10 @@
   }
 
   function renderEnd() {
+    syncMetaFromState(state);
     var won = state.phase === 'won';
     var totalIncome = (state.history || []).reduce(function (n, r) { return n + Number(r.income || 0); }, 0);
+    var isRecord = !!meta.lastRunBest && totalIncome > 0;
     app.innerHTML =
       '<div class="app-shell">' +
         headerHtml('本轮结算', false) +
@@ -1228,6 +1412,7 @@
               '<span class="stamp-seal ' + (won ? 'gold' : '') + '">' + (won ? '金牌店长' : '再接再厉') + '</span>' +
               '<div class="receipt-total-label">累计营业营收</div>' +
               '<h2 class="receipt-total-num">' + money(totalIncome) + '</h2>' +
+              (isRecord ? '<span class="bonus-pill">' + ico('trophy') + ' 新纪录！</span>' : '') +
               '<div class="receipt-dash"></div>' +
               '<p class="sub">' + (won ? '四期房租全部付清，换个流派再来一局吧！' : '这一轮积累了不错的经验，再来一局试试新搭配。') + '</p>' +
               '<div class="metrics-grid two">' +
@@ -1235,11 +1420,15 @@
                 '<div class="metric-box"><small>镇店之宝</small><b>' + (state.relics || []).length + '件</b></div>' +
               '</div>' +
               relicStripHtml() +
-              btn('回看经营记录', 'history', {}, 'quiet') +
+              '<div class="tabs" style="width:100%">' +
+                btn('回看经营记录', 'history', {}, 'quiet') +
+                btn('店长战绩', 'records', {}, 'quiet') +
+              '</div>' +
             '</div>' +
           '</section>' +
         '</div>' +
         '<footer class="footer-bar">' +
+          btn(ico('home') + ' 主界面', 'home', {}, 'quiet') +
           btn('再开一局 ' + ico('play'), 'reset', {}, 'primary start-cta') +
         '</footer>' +
       '</div>';
@@ -1261,7 +1450,7 @@
 
     if (state.pending) {
       var curTop = topModal();
-      if (!curTop || (curTop.type !== 'choose' && curTop.type !== 'keywords')) {
+      if (!curTop || (curTop.type !== 'choose' && curTop.type !== 'keywords' && curTop.type !== 'help')) {
         openModal('choose', {}, { reset: true });
       } else {
         renderModal();
@@ -1317,88 +1506,24 @@
   var GUIDE_TOTAL = 3;
 
   function renderGuidePage1() {
-    var rents = (Core.constants && Core.constants.RENTS) || { 4: 240, 8: 980, 12: 3300, 16: 8800 };
-    var steps = [
-      { n: '1', cls: 'tea', icon: ico('cup'), title: '备店买卡', desc: '买饮品、员工、设备' },
-      { n: '2', cls: 'sky', icon: ico('play'), title: '自动营业', desc: '无需操作，看客出杯' },
-      { n: '3', cls: 'coral', icon: ico('calendar'), title: '每4天交租', desc: '第 4/8/12/16 天大考' },
-      { n: '4', cls: 'gold', icon: ico('star'), title: '领强力奖励', desc: '镇店之宝 + 免费升1级' }
+    var roles = [
+      { id: 'jasmine', cls: 'tea', name: '饮品', desc: '接单出杯，决定<b>基础杯价</b>与制作速度' },
+      { id: 'sales', cls: 'staff', name: '员工', desc: '<b>延长营业时间</b>，提供各类触发加成' },
+      { id: 'cooler', cls: 'gear', name: '设备', desc: '<b>提升全店效率</b>，触发充能与加速联动' }
     ];
-    var milestones = [4, 8, 12, 16];
     return {
-      title: '一局怎么玩（1/3）',
+      title: '营业阶段（1/3）',
       html:
-        '<div class="guide-flow-grid">' +
-          steps.map(function (s) {
-            return '<div class="guide-flow-step ' + s.cls + '">' +
-              '<span class="guide-step-badge">' + s.n + '</span>' +
-              '<div class="guide-step-ico">' + s.icon + '</div>' +
-              '<b>' + E(s.title) + '</b>' +
-              '<small>' + E(s.desc) + '</small>' +
+        '<div class="guide-role-list">' +
+          roles.map(function (r) {
+            return '<div class="guide-role-row ' + r.cls + '">' +
+              '<div class="guide-role-art">' + artImg(r.id) + '</div>' +
+              '<div class="guide-role-txt"><b>' + E(r.name) + '</b><small>' + r.desc + '</small></div>' +
             '</div>';
           }).join('') +
         '</div>' +
-        '<div class="guide-rent-card">' +
-          '<div class="guide-rent-head">' + ico('coin') + ' 四次交租目标</div>' +
-          '<div class="guide-rent-track">' +
-            milestones.map(function (d, idx) {
-              return (idx > 0 ? '<span class="guide-rent-arrow">' + ico('arrow_right') + '</span>' : '') +
-                '<div class="guide-rent-pill' + (d === 16 ? ' final' : '') + '"><span>D' + d + '</span><b>¥' + rents[d] + '</b></div>';
-            }).join('') +
-          '</div>' +
-        '</div>' +
-        '<div class="guide-takeaway">熬过 <b>16 天</b>交完 4 次房租即通关！前 3 次交租必得「<b>镇店之宝</b>」与「<b>免费 +1 级</b>」。</div>'
-    };
-  }
-
-  function renderGuidePage2() {
-    var burst = Icons && Icons.burstBg ? Icons.burstBg('#FFE93B') : '';
-    return {
-      title: '怎么变强不翻车（2/3）',
-      html:
-        '<div class="guide-build-stage">' +
-          '<div class="guide-demo-card">' +
-            '<span class="evo-badge">' + burst + '<span class="evo-txt">可研发<br>Lv.3!</span></span>' +
-            '<div class="guide-demo-art burst-tea">' + artImg('jasmine') + '</div>' +
-            '<div class="guide-demo-meta">' +
-              '<b>续香茉莉</b>' +
-              '<small class="upg">Lv.2→3</small>' +
-              '<span class="guide-demo-price">买同名 +1级</span>' +
-            '</div>' +
-          '</div>' +
-          '<div class="guide-build-side">' +
-            '<div class="guide-cov-box">' +
-              '<div class="guide-cov-dots">' +
-                '<span class="line-dot tea on">纯</span>' +
-                '<span class="line-dot milk on">奶</span>' +
-                '<span class="line-dot fruit on">果</span>' +
-              '</div>' +
-              '<small>自由搭品类</small>' +
-            '</div>' +
-            '<div class="guide-sup-pair">' +
-              '<div class="guide-sup-chip staff">' + artImg('sales') + '<span><b>员工</b><small>延长营业时长</small></span></div>' +
-              '<div class="guide-sup-chip gear">' + artImg('cooler') + '<span><b>设备</b><small>提升出杯效率</small></span></div>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="guide-bullets">' +
-          '<div class="guide-bullet"><span class="guide-b-num g">1</span><span>买<b>同名卡</b>自动 +1 级，<b>Lv.3 / 6 / 9</b> 触发研发三选一。</span></div>' +
-          '<div class="guide-bullet"><span class="guide-b-num y">2</span><span>顾客必进店消费：可多品类稳拿「完美」，也可单系专精冲爆发。</span></div>' +
-          '<div class="guide-bullet"><span class="guide-b-num b">3</span><span>员工延时长、设备提效率，<b>扩店</b>解锁更多空位。</span></div>' +
-        '</div>'
-    };
-  }
-
-  function renderGuidePage3() {
-    var pips = '';
-    for (var i = 0; i < 3; i += 1) {
-      pips += '<span class="prep-pip on"></span>';
-    }
-    return {
-      title: '营业一眼看懂（3/3）',
-      html:
-        '<div class="guide-anatomy-card">' +
-          '<div class="guide-anatomy-kicker">放大示例 · 顾客订单胶囊</div>' +
+        '<div class="guide-anatomy-card compact">' +
+          '<div class="guide-anatomy-kicker">顾客订单胶囊</div>' +
           '<div class="guide-big-token">' +
             '<span class="order-avatar student">学</span>' +
             '<b>2杯</b>' +
@@ -1409,25 +1534,96 @@
             '<div class="guide-anno"><span class="guide-anno-tick"></span><b>身份</b><small>学 / 客</small></div>' +
             '<div class="guide-anno"><span class="guide-anno-tick"></span><b>杯数</b><small>下单杯数</small></div>' +
             '<div class="guide-anno"><span class="guide-anno-tick"></span><b>品类</b><small>纯 / 奶 / 果</small></div>' +
-            '<div class="guide-anno"><span class="guide-anno-tick"></span><b>要求等级</b><small>对比饮品Lv<br>底色=评价</small></div>' +
+            '<div class="guide-anno"><span class="guide-anno-tick"></span><b>要求等级</b><small>对比饮品Lv</small></div>' +
+          '</div>' +
+          '<div class="guide-rule-line">品类与等级全对得<b>完美</b>，对 1 项得<b>满意</b>，底色即评价。</div>' +
+        '</div>' +
+        '<div class="guide-income-card">' +
+          '<div class="guide-rent-head">' + ico('coin') + ' 收入怎么来</div>' +
+          '<div class="guide-formula-strip">' +
+            '<span class="gf-chip mint">饮品杯价</span>' +
+            '<span class="gf-op">+</span>' +
+            '<span class="gf-chip gold">小费</span>' +
+            '<span class="gf-op">×</span>' +
+            '<span class="gf-chip sky">整单加成</span>' +
+          '</div>' +
+          '<div class="guide-rate-row">' +
+            '<div class="guide-rate-pill perfect"><b>' + ico('star') + ' 完美 +¥2</b><small>基础小费</small></div>' +
+            '<div class="guide-rate-pill satisfied"><b>' + ico('check') + ' 满意 +¥1</b><small>基础小费</small></div>' +
+            '<div class="guide-rate-pill normal"><b>' + ico('warn') + ' 普通 +¥0</b><small>基础小费</small></div>' +
+          '</div>' +
+          '<div class="guide-mini-note">部分设备还会爆出「赏金」；提前清场，剩余时间按比例继承到明天。</div>' +
+        '</div>'
+    };
+  }
+
+  function renderGuidePage2() {
+    var rents = (Core.constants && Core.constants.RENTS) || { 4: 240, 8: 980, 12: 3300, 16: 8800 };
+    var burst = Icons && Icons.burstBg ? Icons.burstBg('#FFE93B') : '';
+    var milestones = [4, 8, 12, 16];
+    return {
+      title: '准备阶段（2/3）',
+      html:
+        '<div class="guide-build-stage">' +
+          '<div class="guide-demo-card">' +
+            '<span class="evo-badge">' + burst + '<span class="evo-txt">可研发<br>Lv.3!</span></span>' +
+            '<div class="guide-demo-art burst-tea">' + artImg('jasmine') + '</div>' +
+            '<div class="guide-demo-meta">' +
+              '<b>续香茉莉</b>' +
+              '<small class="upg">Lv.2→3</small>' +
+              '<span class="guide-demo-price">同名自动升级</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="guide-bullets tight">' +
+            '<div class="guide-bullet"><span class="guide-b-num g">1</span><span>买<b>同名卡</b>自动 +1 级，强化基础属性。</span></div>' +
+            '<div class="guide-bullet"><span class="guide-b-num p">2</span><span><b>Lv.3 / 6 / 9</b> 触发研发三选一，可免费刷新 1 次。</span></div>' +
+            '<div class="guide-bullet"><span class="guide-b-num y">3</span><span><b>锁卡</b>可保留至次日；<b>扩店</b>解锁更多空位。</span></div>' +
           '</div>' +
         '</div>' +
-        '<div class="guide-rate-row">' +
-          '<div class="guide-rate-pill perfect"><b>' + ico('star') + ' 完美 +¥2</b><small>品类+等级都对</small></div>' +
-          '<div class="guide-rate-pill satisfied"><b>' + ico('check') + ' 满意 +¥1</b><small>只对其中 1 项</small></div>' +
-          '<div class="guide-rate-pill normal"><b>' + ico('warn') + ' 普通 +¥0</b><small>两项都未满足</small></div>' +
-        '</div>' +
-        '<div class="guide-buff-row">' +
-          '<div class="guide-buff-pill">' +
-            '<span class="guide-mini-bar"></span>' +
-            '<span><b>加速</b><small>+50% 速度</small></span>' +
+        '<div class="guide-market-card">' +
+          '<div class="guide-rent-head">' + ico('fire') + ' 每日商圈与奇遇</div>' +
+          '<div class="guide-market-pills">' +
+            '<span class="gm-pill hot">奶茶热卖</span>' +
+            '<span class="gm-pill ev">' + ico('calendar') + ' 今日奇遇</span>' +
+            '<span class="gm-pill boss">' + ico('fire') + ' 大考预告</span>' +
           '</div>' +
-          '<div class="guide-buff-pill">' +
-            '<span class="mini-tag prep has full">备料<span class="prep-pips">' + pips + '</span>' + ico('bolt') + '</span>' +
-            '<span><small>越满越快</small></span>' +
-          '</div>' +
+          '<div class="guide-mini-note">每 4 天轮换热卖品类；每日随机奇遇，备战席可免费换阵；开张前留存现金每满 ¥100 享 <b>¥5 利息</b>（日上限 ¥100）。</div>' +
         '</div>' +
-        '<div class="guide-takeaway">营业全自动；<b>顾客、状态标签、奇遇、镇店之宝</b>都能点看详情。</div>'
+        '<div class="guide-rent-card">' +
+          '<div class="guide-rent-head">' + ico('calendar') + ' 房租目标与奖励</div>' +
+          '<div class="guide-rent-track">' +
+            milestones.map(function (d, idx) {
+              return (idx > 0 ? '<span class="guide-rent-arrow">' + ico('arrow_right') + '</span>' : '') +
+                '<div class="guide-rent-pill' + (d === 16 ? ' final' : '') + '"><span>D' + d + '</span><b>¥' + rents[d] + '</b></div>';
+            }).join('') +
+          '</div>' +
+          '<div class="guide-mini-note">前 3 次交租必得「<b>镇店之宝 + 免费升 1 级</b>」，第 16 天付清通关！</div>' +
+        '</div>'
+    };
+  }
+
+  function renderGuidePage3() {
+    var groups = [
+      { title: '营业节奏', keys: ['开张', '出杯', '交单', '空闲', '加班'] },
+      { title: '进度与时间', keys: ['充能', '加速', '继承'] },
+      { title: '收益与专属机制', keys: ['小费', '利息', '备料', '糖浆', '蓄冷', '热机', '连击'] }
+    ];
+    return {
+      title: '关键字一览（3/3）',
+      html:
+        '<div class="guide-kw-scroll">' +
+          groups.map(function (g) {
+            var rows = g.keys.map(function (k) {
+              var it = KEYWORDS.filter(function (x) { return x.k === k; })[0];
+              if (!it) return '';
+              return '<div class="kw-card"><span class="kw-badge ' + it.cls + '">' + E(it.k) + '</span><div>' + E(it.desc) + '</div></div>';
+            }).join('');
+            return '<div class="guide-kw-group">' +
+              '<div class="guide-kw-group-title">' + E(g.title) + '</div>' +
+              '<div class="kw-grid compact">' + rows + '</div>' +
+            '</div>';
+          }).join('') +
+        '</div>'
     };
   }
 
@@ -1450,7 +1646,7 @@
           '<span>' + (p + 1) + ' / ' + total + '</span>' +
           (p < total - 1
             ? btn('下一页 →', 'page', { delta: 1 }, 'amber')
-            : btn('开始开店 ' + ico('check'), 'close', {}, 'primary')) +
+            : btn((screen === 'title' ? '开始开店 ' : '知道了 ') + ico('check'), 'close', {}, 'primary')) +
         '</nav>'
     };
   }
@@ -1878,21 +2074,30 @@
   function openModal(type, arg, opts) {
     arg = arg || {};
     opts = opts || {};
-    if (state && state.pending && type !== 'choose' && type !== 'keywords') {
+    if (state && state.pending && type !== 'choose' && type !== 'keywords' && type !== 'help') {
       type = 'choose';
       arg = {};
       opts = { reset: true };
     }
-    if (type === 'roster' && arg.kind && kinds.indexOf(arg.kind) >= 0) {
-      filter = arg.kind;
+    if (type === 'collection') {
+      type = 'album';
+    } else if (type === 'relicBook') {
+      type = 'album';
+      arg = { kind: '镇店之宝' };
     }
+    if ((type === 'roster' || type === 'album') && arg.kind && (kinds.indexOf(arg.kind) >= 0 || (type === 'album' && arg.kind === '镇店之宝'))) {
+      if (type === 'roster') filter = arg.kind;
+    }
+    var initFilter = type === 'album'
+      ? (arg.kind || '饮品')
+      : (type === 'roster' ? filter : '饮品');
     var hl = (state && state.history) || [];
     var frame = {
       type: type,
       arg: arg,
-      page: 0,
+      page: type === 'help' ? Math.max(0, Math.min(GUIDE_TOTAL - 1, Number(arg.page || 0))) : 0,
       tab: 'base',
-      filter: (type === 'roster' || type === 'collection') ? filter : '饮品',
+      filter: initFilter,
       expandedReceipt: null,
       chooseKw: null,
       selectedHistIdx: type === 'history' ? Math.max(0, hl.length - 1) : -1
@@ -2088,23 +2293,128 @@
       if (rInfo.id === 'bargain_badge') prog = '<div class="note-box" style="background:#dff7e7">今日剩余免费刷新：<b>' + (state.freeLeft || 0) + '</b> 次</div>';
       body = '<span class="lv-pill" style="background:' + E(rInfo.color) + ';align-self:flex-start">' + E(rInfo.tag) + '</span>' +
         '<div class="note-box">' + E(rInfo.summary) + '</div>' + prog;
-    } else if (type === 'relicBook') {
+    } else if (type === 'album') {
+      var albumTabs = ['饮品', '员工', '设备', '镇店之宝'];
+      var aTab = albumTabs.indexOf(curFilter) >= 0 ? curFilter : '饮品';
+      var colInfo = collectionCount();
+      var pctCol = Math.round((colInfo.total * 100) / Math.max(1, colInfo.max));
       tone = 'tone-gold';
-      titleIcon = ico('star');
-      title = '镇店之宝图鉴 · ' + (Core.relics || []).length + '件';
-      body = pagesHtml(Core.relics || [], 5, function (r) {
-        return '<div class="inv-row">' +
-          '<div class="relic-icon-box" style="background:' + E(r.color) + '">' + relicIco(r.id) + '</div>' +
-          '<div class="inv-info"><b>' + E(r.name) + '</b><small>' + E(r.tag) + '</small><p>' + E(r.summary) + '</p></div>' +
+      titleIcon = ico('book');
+      title = '茶铺贴纸图鉴';
+      var gridHtml = '';
+      if (aTab === '镇店之宝') {
+        gridHtml = '<div class="album-grid">' + (Core.relics || []).map(function (r) {
+          var seenR = !!(meta.seenRelics && meta.seenRelics[r.id]);
+          var bg = r.color || '#FFCF48';
+          return '<button type="button" class="album-tile' + (seenR ? ' seen' : ' unseen') + '" data-action="relicDetail" data-arg="' + E(JSON.stringify({ id: r.id })) + '">' +
+            '<div class="album-art relic-art" style="background:' + E(bg) + '">' + relicIco(r.id) + '</div>' +
+            '<b>' + E(r.name) + '</b>' +
+            '<span class="album-pill' + (seenR ? ' ok' : '') + '">' + (seenR ? ico('check') + '已收录' : '未收录') + '</span>' +
+          '</button>';
+        }).join('') + '</div>';
+      } else {
+        var aCards = catalog.cards.filter(function (c) { return c.kind === aTab; });
+        gridHtml = '<div class="album-grid">' + aCards.map(function (c) {
+          var maxLv = Number((meta.seenCards && meta.seenCards[c.id]) || 0);
+          var seenC = maxLv > 0;
+          var th = themeFor(c);
+          return '<button type="button" class="album-tile' + (seenC ? ' seen' : ' unseen') + '" data-action="detail" data-arg="' + E(JSON.stringify({ id: c.id })) + '">' +
+            '<div class="album-art ' + th.burst + '">' + artImg(c.id) + '</div>' +
+            '<b>' + E(c.name) + '</b>' +
+            '<span class="album-pill' + (seenC ? ' ' + th.cls : '') + '">' + (seenC ? '最高 Lv.' + maxLv : '未收录') + '</span>' +
+          '</button>';
+        }).join('') + '</div>';
+      }
+      body =
+        '<div class="album-progress">' +
+          '<div class="album-prog-head"><span>收集进度</span><b>' + colInfo.total + ' / ' + colInfo.max + '（' + pctCol + '%）</b></div>' +
+          '<div class="album-prog-track"><div class="album-prog-fill" style="width:' + pctCol + '%"></div></div>' +
+        '</div>' +
+        '<div class="tabs album-tabs">' + albumTabs.map(function (k) {
+          return btn(k, 'filter', { kind: k }, aTab === k ? 'selected' : 'quiet');
+        }).join('') + '</div>' +
+        gridHtml;
+    } else if (type === 'records') {
+      syncMetaFromState(state);
+      var rCol = collectionCount();
+      tone = 'tone-gold';
+      titleIcon = ico('trophy');
+      title = '店长战绩档案';
+      var recentHtml = (meta.recentRuns && meta.recentRuns.length)
+        ? meta.recentRuns.map(function (run) {
+            var thumbs = (run.drinks || []).map(function (did) {
+              var dc = card(did);
+              var dth = themeFor(dc);
+              return dc ? '<span class="record-drink-dot ' + dth.burst + '">' + artImg(did) + '</span>' : '';
+            }).join('');
+            return '<div class="record-run-card ' + (run.won ? 'win' : 'lose') + '">' +
+              '<div class="record-run-left">' +
+                '<span class="record-badge ' + (run.won ? 'win' : 'lose') + '">' + (run.won ? '通关' : '结业') + '</span>' +
+                '<div class="record-run-meta"><b>第 ' + Number(run.days || 1) + ' 天</b><small>镇店之宝 ' + Number(run.relics || 0) + ' 件</small></div>' +
+              '</div>' +
+              '<div class="record-drinks">' + thumbs + '</div>' +
+              '<b class="record-income">' + money(run.income || 0) + '</b>' +
+            '</div>';
+          }).join('')
+        : '<div class="note-box" style="text-align:center">还没有完赛记录，完成一局就会记入这里！</div>';
+      body =
+        '<div class="records-kpis">' +
+          '<div class="metric-box"><small>通关次数</small><b>' + meta.wins + ' / ' + meta.runs + '</b><small class="metric-sub">胜局 / 总局</small></div>' +
+          '<div class="metric-box"><small>最佳单局营收</small><b>' + money(meta.bestRunIncome) + '</b><small class="metric-sub">历史最高</small></div>' +
+          '<div class="metric-box"><small>最高单日营收</small><b>' + money(meta.bestDayIncome) + '</b><small class="metric-sub">单日纪录</small></div>' +
+          '<div class="metric-box"><small>累计出杯</small><b>' + meta.totalCups.toLocaleString('zh-CN') + '杯</b><small class="metric-sub">' + meta.totalOrders.toLocaleString('zh-CN') + ' 单</small></div>' +
+        '</div>' +
+        '<button type="button" class="records-col-strip" data-action="album">' +
+          '<span>' + ico('book') + ' 贴纸收集：卡牌 <b>' + rCol.cards + '/' + rCol.cardMax + '</b> · 镇店之宝 <b>' + rCol.relics + '/' + rCol.relicMax + '</b></span>' +
+          ico('arrow_right') +
+        '</button>' +
+        '<div class="records-sub-title">最近战绩（最多 10 局）</div>' +
+        '<div class="records-list">' + recentHtml + '</div>';
+    } else if (type === 'settings') {
+      var mutedNow = Sfx && Sfx.isMuted();
+      var reducedNow = !!(prefs && prefs.reducedFx);
+      tone = 'tone-green';
+      titleIcon = ico('settings');
+      title = '游戏设置';
+      body =
+        '<div class="settings-list">' +
+          '<div class="setting-row">' +
+            '<div class="setting-info"><b>游戏音效</b><small>点击、出杯、暴击与结账音效</small></div>' +
+            '<button type="button" class="toggle-pill' + (!mutedNow ? ' on' : '') + '" data-action="toggleSfx">' + (!mutedNow ? '开启' : '静音') + '</button>' +
+          '</div>' +
+          '<div class="setting-row">' +
+            '<div class="setting-info"><b>动效与飘字</b><small>精简模式减少高频充能/加速飘字</small></div>' +
+            '<button type="button" class="toggle-pill' + (!reducedNow ? ' on' : '') + '" data-action="toggleReducedFx">' + (!reducedNow ? '完整' : '精简') + '</button>' +
+          '</div>' +
+          '<div class="setting-row">' +
+            '<div class="setting-info"><b>新手引导提示</b><small>重新显示锁卡、继承等首次气泡</small></div>' +
+            btn('重置', 'resetTips', {}, 'quiet') +
+          '</div>' +
+        '</div>' +
+        '<div class="settings-danger-box">' +
+          '<div class="settings-sec-title">存档与数据</div>' +
+          '<div class="detail-quick-act">' +
+            (hasProgress() ? btn('重新开局', 'reset', {}, 'amber', state.phase === 'business') : '') +
+            btn('清空战绩与图鉴', 'confirmClearMeta', {}, 'danger') +
+          '</div>' +
+        '</div>' +
+        '<div class="settings-ver">街角茶铺 · ' + E(GAME_VER) + '</div>';
+    } else if (type === 'confirmClearMeta') {
+      tone = 'tone-coral';
+      titleIcon = ico('warn');
+      title = '清空战绩与图鉴？';
+      body = '<div class="note-box">将清空本地的通关次数、最佳纪录、最近战绩与图鉴点亮进度（不影响当前进行中的一局）。</div>' +
+        '<div class="detail-quick-act">' +
+          btn('取消', 'close', {}, 'quiet') +
+          btn('确认清空', 'clearMeta', {}, 'danger') +
         '</div>';
-      }, frame.page);
-    } else if (type === 'roster' || type === 'collection') {
+    } else if (type === 'roster') {
       var canSellNow = state.phase === 'prep' || state.phase === 'rent';
-      title = type === 'roster' ? (state.phase === 'rent' ? '变卖卡牌凑房租' : '管理阵容与库存') : '全卡图鉴 · ' + catalog.cards.length + '张';
+      title = state.phase === 'rent' ? '变卖卡牌凑房租' : '管理阵容与库存';
       body = '<div class="tabs">' + kinds.map(function (k) {
         return btn(k, 'filter', { kind: k }, curFilter === k ? 'selected' : 'quiet');
       }).join('') + '</div>';
-      var items = catalog.cards.filter(function (c) { return c.kind === curFilter && (type === 'collection' || state.owned[c.id]); });
+      var items = catalog.cards.filter(function (c) { return c.kind === curFilter && state.owned[c.id]; });
       body += pagesHtml(items, 3, function (c) {
         var on = (state.active[curFilter] || []).indexOf(c.id) >= 0;
         var th = themeFor(c);
@@ -2112,23 +2422,21 @@
           '<div class="' + th.burst + '" style="border-radius:10px">' + artImg(c.id) + '</div>' +
           '<div class="inv-info">' +
             '<b>' + E(c.name) + '</b>' +
-            '<small>' + E(c.line || c.kind) + ' · ' + (state.owned[c.id] ? 'Lv.' + state.owned[c.id] : '未获得') + '</small>' +
+            '<small>' + E(c.line || c.kind) + ' · Lv.' + state.owned[c.id] + '</small>' +
             '<p>' + E(c.base) + '</p>' +
             '<div class="inv-acts">' +
               btn('详情', 'detail', { id: c.id }, 'quiet') +
-              (type === 'roster' ? btn(on ? '撤下' : '上阵', 'activate', { id: c.id }, on ? 'amber' : 'primary', state.phase !== 'prep') : '') +
-              (type === 'roster' ? btn('出售', 'confirmSell', { id: c.id }, 'quiet', !canSellNow) : '') +
+              btn(on ? '撤下' : '上阵', 'activate', { id: c.id }, on ? 'amber' : 'primary', state.phase !== 'prep') +
+              btn('出售', 'confirmSell', { id: c.id }, 'quiet', !canSellNow) +
             '</div>' +
           '</div>' +
         '</div>';
       }, frame.page);
-      if (type === 'roster') {
-        body += '<small style="font-weight:800;text-align:center">' +
-          (state.phase === 'rent'
-            ? '当前现金 ' + money(state.cash) + ' / 应付房租 ' + money(state.rent) + ' · 出售返还 50% 购价'
-            : '当前 ' + curFilter + ' ' + state.active[curFilter].length + '/' + state.caps[kinds.indexOf(curFilter)] + ' · 上下阵免费，出售清空研发') +
-          '</small>';
-      }
+      body += '<small style="font-weight:800;text-align:center">' +
+        (state.phase === 'rent'
+          ? '当前现金 ' + money(state.cash) + ' / 应付房租 ' + money(state.rent) + ' · 出售返还 50% 购价'
+          : '当前 ' + curFilter + ' ' + state.active[curFilter].length + '/' + state.caps[kinds.indexOf(curFilter)] + ' · 上下阵免费，出售清空研发') +
+        '</small>';
     } else if (type === 'confirmSell') {
       var sellVal = (state.sell_prices && state.sell_prices[arg.id]) || Math.round(card(arg.id).purchase_price * (state.owned[arg.id] || 1) * 0.5);
       tone = 'tone-coral';
@@ -2297,19 +2605,29 @@
     } else {
       titleIcon = ico('cup');
       title = '街角茶铺';
-      body = btn('回到标题页', 'home', {}, 'primary') +
-        btn('玩法教程（3页）', 'help', {}, 'amber') +
-        btn('关键词速查', 'keywords', {}, 'quiet') +
-        btn('镇店之宝图鉴', 'relicBook', {}, 'quiet') +
-        btn('全卡图鉴', 'collection', {}, 'quiet') +
-        btn('经营记录', 'history', {}, 'quiet') +
-        btn('重新开局', 'reset', {}, 'danger', state.phase === 'business');
+      var relicN = (state.relics || []).length;
+      body =
+        '<div class="menu-status">' +
+          '<span class="menu-stat-pill">第 ' + state.day + ' 天</span>' +
+          '<span class="menu-stat-pill">店铺 Lv.' + state.store + '</span>' +
+          '<span class="menu-stat-pill gold">镇店之宝 ' + relicN + ' 件</span>' +
+        '</div>' +
+        '<div class="menu-grid">' +
+          btn(ico('book') + '<b>茶铺图鉴</b><small>卡牌与镇店之宝</small>', 'album', {}, 'menu-tile amber') +
+          btn(ico('help') + '<b>玩法教程</b><small>营业 / 准备 / 词典</small>', 'help', {}, 'menu-tile quiet') +
+          btn(ico('coin') + '<b>经营记录</b><small>每日营收走势</small>', 'history', {}, 'menu-tile quiet') +
+          btn(ico('settings') + '<b>游戏设置</b><small>音效 / 动效 / 存档</small>', 'settings', {}, 'menu-tile quiet') +
+        '</div>' +
+        '<div class="menu-foot-acts">' +
+          btn(ico('home') + ' 回到主界面', 'home', {}, 'primary') +
+          btn('重新开局', 'reset', {}, 'danger', state.phase === 'business') +
+        '</div>';
     }
 
     var showBack = modalStack.length > 1 && type !== 'choose';
     var backBtn = showBack ? btn(ico('arrow_left'), 'close', {}, 'icon-btn quiet modal-back-btn', false, '返回上一层') : '';
     var headActs = type === 'choose'
-      ? '<div class="modal-head-acts">' + btn(ico('help'), 'keywords', {}, 'icon-btn quiet', false, '查看关键词速查') + '</div>'
+      ? '<div class="modal-head-acts">' + btn(ico('help'), 'help', { page: 2 }, 'icon-btn quiet', false, '查看关键字一览') + '</div>'
       : btn(ico('close'), 'close', {}, 'icon-btn quiet', false, showBack ? '返回上一层' : '关闭弹窗');
 
     panel.innerHTML =
@@ -2420,6 +2738,7 @@
         clearModals();
       }
 
+      syncMetaFromState(state);
       render();
       if (modalStack.length > 0) {
         renderModal();
@@ -2457,6 +2776,7 @@
         } else {
           lastUiAt = 0;
           lastSaveAt = 0;
+          syncMetaFromState(state);
           Core.save(state);
           clearModals();
           render();
@@ -2498,6 +2818,39 @@
     if (action === 'toggleSfx') {
       if (Sfx) Sfx.toggleMute();
       render();
+      if (topModal() && topModal().type === 'settings') renderModal();
+      return;
+    }
+    if (action === 'toggleReducedFx') {
+      prefs.reducedFx = !prefs.reducedFx;
+      savePrefs();
+      applyPrefs();
+      if (Sfx) Sfx.playClick();
+      if (topModal() && topModal().type === 'settings') renderModal();
+      return;
+    }
+    if (action === 'resetTips') {
+      try {
+        if (global.localStorage) {
+          var removeKeys = [];
+          for (var li = 0; li < global.localStorage.length; li += 1) {
+            var lk = global.localStorage.key(li);
+            if (lk && lk.indexOf('tea-pwa-tip-') === 0) removeKeys.push(lk);
+          }
+          removeKeys.forEach(function (rk) { global.localStorage.removeItem(rk); });
+        }
+      } catch (e) {}
+      if (Sfx) Sfx.playClick();
+      showToast('已重置新手引导提示');
+      return;
+    }
+    if (action === 'clearMeta') {
+      clearMeta();
+      if (Sfx) Sfx.playClick();
+      if (topModal() && topModal().type === 'confirmClearMeta') modalStack.pop();
+      render();
+      if (modalStack.length > 0) renderModal();
+      showToast('已清空战绩与图鉴记录');
       return;
     }
     if (action === 'togglePause') {
@@ -2581,12 +2934,12 @@
       return renderModal();
     }
     if (action === 'filter') {
-      filter = arg.kind;
+      if (frame && frame.type === 'roster') filter = arg.kind;
       if (frame) { frame.filter = arg.kind; frame.page = 0; }
       if (Sfx) Sfx.playClick();
       return renderModal();
     }
-    if (['menu', 'detail', 'roster', 'collection', 'relicBook', 'help', 'keywords', 'kwTip', 'focusDetail', 'expansion', 'bill', 'history', 'confirmSell', 'order', 'reset', 'eventDetail', 'relicDetail'].indexOf(action) >= 0) {
+    if (['menu', 'detail', 'roster', 'album', 'records', 'settings', 'confirmClearMeta', 'collection', 'relicBook', 'help', 'keywords', 'kwTip', 'focusDetail', 'expansion', 'bill', 'history', 'confirmSell', 'order', 'reset', 'eventDetail', 'relicDetail'].indexOf(action) >= 0) {
       if (Sfx) Sfx.playClick();
       return openModal(action, arg);
     }
@@ -2673,6 +3026,7 @@
     var notice = loaded && loaded._notice;
     if (notice) delete loaded._notice;
     state = loaded;
+    syncMetaFromState(state);
     screen = 'title';
     render();
     if (notice) showToast(notice);

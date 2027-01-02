@@ -123,7 +123,31 @@
     arrow_left: '<path d="M19 12H5M10.5 6.5L5 12l5.5 5.5"/>',
     pause:
       '<rect x="6" y="4.5" width="4.5" height="15" rx="1.5" fill="#FFCF48"/>' +
-      '<rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5" fill="#FFCF48"/>'
+      '<rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5" fill="#FFCF48"/>',
+
+    settings:
+      '<circle cx="12" cy="12" r="7.5" fill="#EFE0BE"/>' +
+      '<path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7" stroke-width="2.4"/>' +
+      '<circle cx="12" cy="12" r="3.4" fill="#FFCF48"/>',
+
+    trophy:
+      '<path d="M7.5 4.5h9v5.2a4.5 4.5 0 0 1-9 0z" fill="#FFCF48"/>' +
+      '<path d="M7.5 6.5H5a2 2 0 0 0 0 4h2.6M16.5 6.5H19a2 2 0 0 1 0 4h-2.6"/>' +
+      '<path d="M12 14.2V18M8.5 19.5h7" stroke-width="2.3"/>' +
+      '<rect x="9" y="17.2" width="6" height="2.3" rx="0.8" fill="#E89B22" stroke-width="1.6"/>',
+
+    book:
+      '<path d="M5 4.8A2.3 2.3 0 0 1 7.3 2.5H19v16.8H7.3A2.3 2.3 0 0 0 5 21.5z" fill="#FFFBF0"/>' +
+      '<path d="M5 19.3A2.2 2.2 0 0 1 7.2 17H19" fill="none"/>' +
+      '<path d="M5 4.8v14.5" stroke-width="2.2"/>' +
+      '<rect x="8.8" y="6.2" width="6.8" height="4.2" rx="1" fill="#8CCB6E" stroke-width="1.6"/>' +
+      '<path d="M8.8 13.2h6.8" stroke-width="1.8"/>',
+
+    home:
+      '<path d="M4.5 9.5h15v10a1.8 1.8 0 0 1-1.8 1.8H6.3a1.8 1.8 0 0 1-1.8-1.8z" fill="#FFFBF0"/>' +
+      '<path d="M3 9.5l2-5h14l2 5z" fill="#EC5F43"/>' +
+      '<path d="M9.5 4.5L9 9.5M14.5 4.5l.5 5" stroke="#FFFBF0" stroke-width="1.8"/>' +
+      '<rect x="9.5" y="14" width="5" height="7.3" rx="0.8" fill="#FFCF48" stroke-width="1.7"/>'
   };
 
   var RELICS = {
